@@ -54,8 +54,72 @@
           }
         };
 
-        new MutationObserver(update).observe(document.body, { childList: true, subtree: true });
-        addEventListener('hashchange', update);
+        // ---- Text toolbar: the style menu only sets the text size (Paragraph, Heading 2–5);
+        // lists and quote get buttons of their own, and Code Block is left out.
+        const SEPARATE = [
+          { icon: 'format_list_bulleted', label: 'Bulleted List' },
+          { icon: 'format_list_numbered', label: 'Numbered List' },
+          { icon: 'format_quote', label: 'Block Quote' },
+        ];
+        const HIDDEN_ICONS = [...SEPARATE.map((x) => x.icon), 'code_blocks'];
+        const iconOf = (el) => el.querySelector('.material-symbols-outlined')?.textContent.trim();
+
+        // Pick an item of a toolbar's style menu without showing the menu
+        const pickStyle = (styleButton, icon) => {
+          document.body.classList.add('tv-silent-menu');
+          styleButton.click();
+          let tries = 0;
+          const find = () => {
+            const item = [...document.querySelectorAll('[role="menuitemcheckbox"]')].find((i) => iconOf(i) === icon);
+            if (item) {
+              item.click();
+              setTimeout(() => document.body.classList.remove('tv-silent-menu'), 50);
+            } else if (++tries < 20) requestAnimationFrame(find);
+            else document.body.classList.remove('tv-silent-menu');
+          };
+          requestAnimationFrame(find);
+        };
+
+        const textToolbars = () => {
+          for (const styleButton of document.querySelectorAll('button[aria-label="Show Text Style Options"]')) {
+            const bar = styleButton.closest('[role="toolbar"]');
+            const bold = bar?.querySelector('button[aria-label="Bold"]');
+            if (!bar || !bold) continue;
+            let group = bar.querySelector('.tv-block-buttons');
+            if (!group) {
+              group = document.createElement('span');
+              group.className = 'tv-block-buttons';
+              for (const { icon, label } of SEPARATE) {
+                const b = bold.cloneNode(true); // same look as the Bold button
+                b.setAttribute('aria-label', label);
+                b.title = label;
+                b.dataset.icon = icon;
+                b.querySelector('.material-symbols-outlined').textContent = icon;
+                b.addEventListener('mousedown', (e) => e.preventDefault()); // keep the text selection
+                // a second click turns it back into normal text
+                b.addEventListener('click', () =>
+                  pickStyle(styleButton, iconOf(styleButton) === icon ? 'format_paragraph' : icon),
+                );
+                group.append(b);
+              }
+              const boldGroup = bold.parentElement;
+              boldGroup.after(group);
+            }
+            // pressed while the cursor is in a list / quote
+            const current = iconOf(styleButton);
+            for (const b of group.children) b.setAttribute('aria-pressed', String(b.dataset.icon === current));
+          }
+          for (const item of document.querySelectorAll('[role="menuitemcheckbox"]')) {
+            if (HIDDEN_ICONS.includes(iconOf(item))) item.hidden = true;
+          }
+        };
+
+        const updateAll = () => {
+          update();
+          textToolbars();
+        };
+        new MutationObserver(updateAll).observe(document.body, { childList: true, subtree: true, characterData: true });
+        addEventListener('hashchange', updateAll);
       })();
     </script>
     <!-- Always visible: the preview site, and the page that publishes the preview to the live site. -->
@@ -86,7 +150,10 @@
       #publish-live:hover { background: #156a31; }
       /* the 文A buttons that copy one language over the other */
       button[aria-label^="Translate from"] { display: none !important; }
-      [role="menuitem"][hidden] { display: none !important; }
+      [role="menuitem"][hidden], [role="menuitemcheckbox"][hidden] { display: none !important; }
+      .tv-block-buttons { display: inline-flex; margin-left: 4px; }
+      /* while a toolbar button picks a style, the style menu stays out of sight */
+      body.tv-silent-menu .content.menu { visibility: hidden !important; }
       #page-preview {
         margin-right: 8px;
         padding: 5px 14px;
