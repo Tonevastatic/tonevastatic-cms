@@ -16,9 +16,6 @@
         ]
       },
       {
-        "type": "separator"
-      },
-      {
         "type": "gallery",
         "images": [
           "/images/11s_1.webp",
@@ -54,9 +51,6 @@
         "urls": [
           "https://youtu.be/h1BsKIP4uYM?si=nz_F3FKJdrE8McXM"
         ]
-      },
-      {
-        "type": "separator"
       },
       {
         "type": "gallery",
