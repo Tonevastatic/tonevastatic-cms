@@ -79,7 +79,7 @@ collections:
           - name: blocks
             label: Blocks
             label_singular: block
-            hint: "Add blocks and drag them to reorder. To copy everything from the other language, use the 文A button at the top of the column."
+            hint: "Add blocks and drag them to reorder."
             widget: list
             i18n: true
             required: false

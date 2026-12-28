@@ -10,6 +10,54 @@
   <body>
     <!-- The editor (Sveltia CMS). Its settings are in config.yml next to this file. -->
     <script src="https://unpkg.com/@sveltia/cms@5/dist/sveltia-cms.js"></script>
+    <!-- Changes to the editor: a Preview button next to Save, and no copy/translate buttons. -->
+    <script>
+      (() => {
+        // Where each kind of entry lives on the preview site. "p/<page>/" forwards to the page's
+        // real address, whatever section or series it is in (made by site/build.mjs).
+        const pathFor = (hash) => {
+          const m = hash.match(/^#\/collections\/([^/]+)\/entries\/([^/?]+)/);
+          if (!m) return null;
+          const [, collection, name] = m.map(decodeURIComponent);
+          if (collection === 'pages') return `p/${name}/`;
+          if (collection === 'sections') return `${name}/`;
+          if (collection === '_singletons') return name === 'contact' ? 'contact/' : '';
+          return null;
+        };
+
+        const update = () => {
+          // Preview button next to Save
+          const path = pathFor(location.hash);
+          const save = [...document.querySelectorAll('button')].find((b) =>
+            /^(Save|Saving…)$/.test(b.textContent.trim()),
+          );
+          let link = document.getElementById('page-preview');
+          if (path === null || !save) {
+            link?.remove();
+          } else {
+            if (!link || link.nextElementSibling !== save) {
+              link?.remove();
+              link = document.createElement('a');
+              link.id = 'page-preview';
+              link.target = '_blank';
+              link.rel = 'noopener';
+              link.textContent = 'Preview';
+              link.title = 'Open this page on the preview site. It shows the last saved version.';
+              save.before(link);
+            }
+            link.href = `../bg/${path}`;
+          }
+
+          // No "Copy from…" / "Translate from…" in the menus: they overwrite a whole language
+          for (const item of document.querySelectorAll('[role="menuitem"]')) {
+            if (/^(Copy|Translate) from/.test(item.textContent.trim())) item.hidden = true;
+          }
+        };
+
+        new MutationObserver(update).observe(document.body, { childList: true, subtree: true });
+        addEventListener('hashchange', update);
+      })();
+    </script>
     <!-- Always visible: the preview site, and the page that publishes the preview to the live site. -->
     <div id="site-buttons">
       <a id="preview-site" href="../bg/" target="_blank" rel="noopener">Preview site</a>
@@ -36,6 +84,20 @@
       #preview-site:hover { background: #222; }
       #publish-live { background: #1b7f3b; }
       #publish-live:hover { background: #156a31; }
+      /* the 文A buttons that copy one language over the other */
+      button[aria-label^="Translate from"] { display: none !important; }
+      [role="menuitem"][hidden] { display: none !important; }
+      #page-preview {
+        margin-right: 8px;
+        padding: 5px 14px;
+        border: 1px solid #888;
+        border-radius: 4px;
+        color: inherit;
+        font: 600 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      #page-preview:hover { background: rgba(127, 127, 127, 0.15); }
     </style>
   </body>
 </html>
