@@ -25,7 +25,8 @@
         ],
         "right": [
           {
-            "type": "list",
+            "type": "text",
+            "style": "normal",
             "text": "<ul><li>артисти Елена Димитрова и Васил Ряхов</li><li>консултант Василена Радева</li><li>сценография Ралица Тонева</li><li>музика Любомир Брашненков</li><li>конструктор Борислав Тонев</li><li>снимки Joro Aranjoro</li><li>видео Клара Стоянова</li></ul>"
           }
         ]
@@ -72,7 +73,8 @@
         ],
         "right": [
           {
-            "type": "list",
+            "type": "text",
+            "style": "normal",
             "text": "<ul><li>Artists: Elena Dimitrova and Vasil Ryahov</li><li>Consultant: Vasilena Radeva</li><li>Scenography: Ralitza Toneva</li><li>Music: Lyubomir Brashnenkov</li><li>Constructor: Borislav Tonev</li><li>Photography: Joro Aranjoro</li><li>Video: Klara Stoyanova</li></ul>"
           }
         ]

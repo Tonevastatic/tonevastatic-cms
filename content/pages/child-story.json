@@ -20,7 +20,8 @@
         ],
         "right": [
           {
-            "type": "list",
+            "type": "text",
+            "style": "normal",
             "text": "<ul><li>Идея и концепция: Елена Димитрова</li><li>Сценична адаптация на текст и постановка: Елена Димитрова и Явор Костов-Йондин</li><li>С участието на: Явор Костов-Йондин</li><li>Сценография, костюми и дизайн осветление: Ралица Тонева</li><li>Композитор: Любомир Брашненков</li><li>Мултимедия: Клара Стоянова</li><li>Графичен дизайн: Калина Филкова</li><li>Превод: Мария Савова</li><li>Фото: Иван Дончев, Ралица Тонева</li><li>Прoдукция: Сдружение „Форс минор“</li><li>Топлоцентрала, София 2024</li></ul>"
           }
         ]
@@ -65,7 +66,8 @@
         ],
         "right": [
           {
-            "type": "list",
+            "type": "text",
+            "style": "normal",
             "text": "<ul><li>Idea and Concept: Elena Dimitrova</li><li>Stage Adaptation of Text : Elena Dimitrova and Yavor Kostov-Yondin</li><li>Direction: Elena Dimitrova and Yavor Kostov-Yondin</li><li>Actor: Yavor Kostov-Yondin</li><li>Scenography and light design: Ralitza Toneva</li><li>Composer: Lyubomir Brashnenkov</li><li>Multimedia: Klara Stoyanova</li><li>Graphic Design: Kalina Filkova</li><li>Translation: Mariya Savova</li><li>Photos: Ivan Donchev, Ralitza Toneva</li><li>Production: Association “Force Minor”</li><li>Toplocentrala, Sofia 2024</li></ul>"
           }
         ]

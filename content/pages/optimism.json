@@ -14,12 +14,14 @@
         "text": "<p>Серия портретни скици от натура и придружаващи фотографии, създадени в периода октомври-ноември 2022.<br/>\nС благодарност към Сашо, Снежина, Добрина, Васи и Кандо.</p>"
       },
       {
-        "type": "sponsor",
-        "logo": "/images/logo-nfk.webp",
-        "lines": [
-          "С подкрепата на Национален фонд „Култура“",
-          "2022"
-        ]
+        "type": "cards"
+      },
+      {
+        "type": "image",
+        "image": "/images/logo-nfk.webp",
+        "size": "logo",
+        "place": "left",
+        "caption": "С подкрепата на Национален фонд „Култура“\n2022"
       }
     ]
   },
@@ -33,12 +35,14 @@
         "text": "<p>A series of portrait life drawings and accompanying photographs, created in the period October–November 2022.<br/>\nWith gratitude to Sasho, Snejina, Dobrina, Vasi, and Kando.</p>"
       },
       {
-        "type": "sponsor",
-        "logo": "/images/logo-nfk.webp",
-        "lines": [
-          "Supported by National Culture Fund Bulgaria",
-          "2022"
-        ]
+        "type": "cards"
+      },
+      {
+        "type": "image",
+        "image": "/images/logo-nfk.webp",
+        "size": "logo",
+        "place": "left",
+        "caption": "Supported by National Culture Fund Bulgaria\n2022"
       }
     ]
   }

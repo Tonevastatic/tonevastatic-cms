@@ -25,7 +25,8 @@
         ],
         "right": [
           {
-            "type": "list",
+            "type": "text",
+            "style": "normal",
             "text": "<ul><li>Garage-collective : Ирена Цветанова, Александър Георгиев, Жана Пенчева</li><li>Сценография и костюми: Ралица Тонева</li><li>Снимки: Пламен Трифонов, JoroAranjoro</li><li>Университетски театър НБУ, София</li><li>ДНК, София, 2015</li></ul>"
           }
         ]
@@ -83,7 +84,8 @@
         ],
         "right": [
           {
-            "type": "list",
+            "type": "text",
+            "style": "normal",
             "text": "<ul><li>By Garage-collective :Irena Tsvetanova, Aleksandar Georgiev, Zhana Pencheva</li><li>Set and costume design: Ralitza Toneva</li><li>Music: Emilian Gatsov- Elbi</li><li>Photos: Plamen Trifonov, JoroAranjoro</li><li>University Theatre NBU, Sofia</li><li>DNK, Sofia 2015</li></ul>"
           }
         ]

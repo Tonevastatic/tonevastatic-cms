@@ -20,7 +20,8 @@
         ],
         "right": [
           {
-            "type": "list",
+            "type": "text",
+            "style": "normal",
             "text": "<ul><li>Танц, хореография, изпълнение: Александър Георгиев, Жана Пенчева и Дарио Барето Дамас.</li><li>Музика: Цветан Момчилов.</li><li>Костюми, сценa: Ралица Тонева.</li><li>Графика: Гьорги Десподов.</li><li>Фотограф: Орлин Огнянов</li><li>Копродукция: Гараж Колектив, Brain Store Project и Nomad Dance Academy Slovenija.</li><li>ДНК, София 2020</li></ul>"
           }
         ]
@@ -63,7 +64,8 @@
         ],
         "right": [
           {
-            "type": "list",
+            "type": "text",
+            "style": "normal",
             "text": "<ul><li>Dance, choreography, performance: Aleksandar Georgiev, Zhana Pencheva and Darío Barreto Damas aka STEAM ROOM.</li><li>Music: Tsvetan Momchilov.</li><li>Costumes, stage: Ralitza Toneva.</li><li>Graphics: Gjorgji Despodov.</li><li>Photos by: Orlin Ognyanov</li><li>Co-produced with: Garage Collective, Brain Store Project and Nomad Dance Academy Slovenija.</li><li>DNK, Sofia 2020</li></ul>"
           }
         ]

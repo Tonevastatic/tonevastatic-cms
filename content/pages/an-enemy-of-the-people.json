@@ -25,7 +25,8 @@
         ],
         "right": [
           {
-            "type": "list",
+            "type": "text",
+            "style": "normal",
             "text": "<ul><li>театрален спектакъл</li><li>режисьор: Крис Шарков</li><li>Драматично-куклен театър \"Иван Радоев\", Плевен, 2014</li><li>снимки: Георги Енчев, Крис Шарков</li><li>сценография и костюми: Ралица Тонева</li></ul>"
           }
         ]
@@ -72,7 +73,8 @@
         ],
         "right": [
           {
-            "type": "list",
+            "type": "text",
+            "style": "normal",
             "text": "<ul><li>theatre performance</li><li>directed by Kris Sharkov</li><li>Drama and Puppet Theatre \"Ivan Radoev\", Pleven, 2014</li><li>photos by: Georgi Enchev, Kris Sharkov</li><li>Set and costume design: Ralitza Toneva</li></ul>"
           }
         ]

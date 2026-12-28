@@ -87,27 +87,18 @@ collections:
             types:
               - name: text
                 label: Text
-                fields:
-                  - { name: style, label: Style, widget: select, i18n: true, default: normal, options: [{ label: Normal text, value: normal }, { label: "Description (large, light line)", value: description }, { label: "Small line (year, note)", value: small }] }
+                fields: &text_fields
+                  - { name: style, label: Style, widget: select, i18n: true, default: normal, options: [{ label: Normal, value: normal }, { label: Large, value: description }, { label: Small, value: small }] }
+                  - { name: width, label: Width, widget: select, i18n: true, default: full, options: [{ label: Full width, value: full }, { label: Half width, value: half }] }
                   - { name: text, label: Text, widget: richtext, format: html, i18n: true, buttons: [bold, italic, link, bulleted-list, numbered-list] }
               - name: heading
-                label: Subtitle
-                fields:
-                  - { name: style, label: Style, widget: select, i18n: true, default: normal, options: [{ label: Subtitle, value: normal }, { label: Subtitle with more space (video pages), value: subtitle }] }
+                label: Heading
+                fields: &heading_fields
+                  - { name: style, label: Size, widget: select, i18n: true, default: normal, options: [{ label: Normal, value: normal }, { label: Large, value: subtitle }] }
                   - { name: text, label: Text, widget: string, i18n: true }
-              - name: list
-                label: Credits list
-                hint: Each line is one item. Shown without bullets.
-                fields:
-                  - { name: text, label: List, widget: richtext, format: html, i18n: true, buttons: [bold, italic, link, bulleted-list] }
-              - name: video
-                label: Video
-                hint: One link is one large video; several links are shown in rows of three.
-                fields:
-                  - { name: urls, label: Links (YouTube or Vimeo), widget: list, i18n: true, field: { name: url, label: Link, widget: string, i18n: true } }
               - name: columns
-                label: Two columns
-                hint: For example the credits on the left and a video on the right.
+                label: Columns
+                hint: Two columns side by side. Each column can hold text, headings, pictures and videos.
                 fields:
                   - name: left
                     label: Left column
@@ -115,18 +106,15 @@ collections:
                     i18n: true
                     required: false
                     types: &column_types
-                      - name: text
-                        label: Text
-                        fields:
-                          - { name: text, label: Text, widget: richtext, format: html, i18n: true, buttons: [bold, italic, link] }
-                      - name: list
-                        label: Credits list
-                        fields:
-                          - { name: text, label: List, widget: richtext, format: html, i18n: true, buttons: [bold, italic, link, bulleted-list] }
-                      - name: video
-                        label: Video
-                        fields:
-                          - { name: urls, label: Link, widget: list, i18n: true, max: 1, field: { name: url, label: Link, widget: string, i18n: true } }
+                      - { name: text, label: Text, fields: *text_fields }
+                      - { name: heading, label: Heading, fields: *heading_fields }
+                      - { name: image, label: Picture, fields: &image_fields [
+                          { name: image, label: Picture, widget: image, i18n: true },
+                          { name: size, label: Size, widget: select, i18n: true, default: large, options: [{ label: Very small (logo), value: logo }, { label: Small, value: small }, { label: Medium, value: medium }, { label: Large, value: large }] },
+                          { name: place, label: Placement, widget: select, i18n: true, default: center, options: [{ label: Left, value: left }, { label: Center, value: center }, { label: Right, value: right }] },
+                          { name: caption, label: Caption (optional), widget: text, i18n: true, required: false },
+                          { name: alt, label: Picture description (for blind visitors and search engines), widget: string, i18n: true, required: false } ] }
+                      - { name: video, label: Video, fields: &video_fields [ { name: urls, label: Links (YouTube or Vimeo), widget: list, i18n: true, field: { name: url, label: Link, widget: string, i18n: true } } ] }
                   - name: right
                     label: Right column
                     widget: list
@@ -142,21 +130,17 @@ collections:
                   - { name: place, label: Placement (when the pictures do not fill a row), widget: select, i18n: true, default: left, options: [{ label: Left, value: left }, { label: Center, value: center }, { label: Right, value: right }] }
                   - { name: square, label: Crop to squares (even grid only), widget: boolean, i18n: true, default: false, required: false }
               - name: image
-                label: Single picture
-                fields:
-                  - { name: image, label: Picture, widget: image, i18n: true }
-                  - { name: size, label: Size, widget: select, i18n: true, default: large, options: [{ label: Small, value: small }, { label: Medium, value: medium }, { label: Large, value: large }] }
-                  - { name: place, label: Placement, widget: select, i18n: true, default: center, options: [{ label: Left, value: left }, { label: Center, value: center }, { label: Right, value: right }] }
-                  - { name: caption, label: Caption (optional), widget: string, i18n: true, required: false }
-                  - { name: alt, label: Picture description (for blind visitors and search engines), widget: string, i18n: true, required: false }
+                label: Picture
+                fields: *image_fields
+              - name: video
+                label: Video
+                hint: One link shows one large video; several links are shown in rows of three.
+                fields: *video_fields
               - name: separator
-                label: Divider line
-                fields: []
-              - name: sponsor
-                label: Sponsor (shown at the bottom)
-                fields:
-                  - { name: logo, label: Logo, widget: image, i18n: true, required: false }
-                  - { name: lines, label: Lines, widget: list, i18n: true, field: { name: line, label: Line, widget: string, i18n: true } }
+                label: Divider
+              - name: cards
+                label: Sub-page cards
+                hint: For a page that has pages inside it (a series). Shows their cards here. Without this block, the cards are shown at the end of the page.
               - name: html
                 label: HTML code (advanced)
                 fields:

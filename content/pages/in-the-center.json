@@ -25,7 +25,8 @@
         ],
         "right": [
           {
-            "type": "list",
+            "type": "text",
+            "style": "normal",
             "text": "<ul><li>идея: Ралица Тонева и Клара Стоянова</li><li>реж. Клара Стоянова</li></ul>"
           }
         ]
@@ -69,7 +70,8 @@
         ],
         "right": [
           {
-            "type": "list",
+            "type": "text",
+            "style": "normal",
             "text": "<ul><li>idea: Ralitza Toneva and Klara Stoyanova</li><li>dir. Klara Stoyanova</li></ul>"
           }
         ]

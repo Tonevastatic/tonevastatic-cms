@@ -20,7 +20,8 @@
         ],
         "right": [
           {
-            "type": "list",
+            "type": "text",
+            "style": "normal",
             "text": "<ul><li>Участват: Стефан Вълдобрев, Боряна Братоева, Димитър Николов, Димитър Банчев, Симеон Алексиев, Красимира Кузманова</li><li>сценография и костюми Ралица Тонева</li><li>музика Асен Аврамов</li><li>видео дизайн Петко Танчев</li><li>фотограф Георги Вачев</li><li>дизайн плакат Явор Димитров</li><li>трейлър Георги Вачев и Явор Димитров</li></ul>"
           }
         ]
@@ -69,7 +70,8 @@
         ],
         "right": [
           {
-            "type": "list",
+            "type": "text",
+            "style": "normal",
             "text": "<ul><li>Cast: Stefan Valdobrev, Boryana Bratoeva, Dimitar Nikolov, Dimitar Banchev, Simeon Alexiev, Krasimira Kuzmanova</li><li>Scenography and costumes: Ralitza Toneva</li><li>Music: Asen Avramov</li><li>Video design: Petko Tanchev</li><li>Photographer: Georgi Vachev</li><li>Poster design: Yavor Dimitrov</li><li>Trailer: Georgi Vachev and Yavor Dimitrov</li></ul>"
           }
         ]

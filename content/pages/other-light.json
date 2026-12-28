@@ -30,7 +30,8 @@
         ],
         "right": [
           {
-            "type": "list",
+            "type": "text",
+            "style": "normal",
             "text": "<ul><li>Поезия:</li><li>Радослав Чичев „Знам“</li><li>Цвета Софрониева „Интерференция на вини“</li><li>Илко Димитров „Айсбергът“</li><li></li><li>Художници и видеообработка: Ралица Тонева, Спартак Йорданов</li><li>Гласове: Елена Димитрова, Цветан Алексиев, Юлиана Сайска</li><li>Музика: и звукообработка Любомир Брашненков, Ангел Додов</li><li>Графичен дизайн: Георги Шаров</li><li>Продукция: Сдружение “Форс минор” 2022</li><li>Партньори: Културен център на СУ, Дом на киното, Столична библиотека,</li><li>Национален природонаучен музей при БАН и “Литературни срещи”</li></ul>"
           }
         ]
@@ -76,7 +77,8 @@
         ],
         "right": [
           {
-            "type": "list",
+            "type": "text",
+            "style": "normal",
             "text": "<ul><li>Poetry:</li><li>Radoslav Chichev \"Know\"</li><li>Tsveta Sofronieva \"Interference of Guilt\"</li><li>Ilko Dimitrov \"The Iceberg\"</li><li></li><li>Artists and video editing: Ralitza Toneva, Spartak Yordanov</li><li>Voices: Elena Dimitrova, Tsvetan Alexiev, Yuliana Saiska</li><li>Music and sound design: Lyubomir Brashnenkov, Angel Dodov</li><li>Graphic design: Georgi Sharov</li><li>Production: Association “Force Mineure” 2022</li><li>Partners: Sofia University Cultural Center, “House of Cinema”, Sofia City Library,</li><li>National Museum of Natural History at the Bulgarian Academy of Sciences, and “Literary Meetings”</li></ul>"
           }
         ]

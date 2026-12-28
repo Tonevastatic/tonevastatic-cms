@@ -20,7 +20,8 @@
         ],
         "right": [
           {
-            "type": "list",
+            "type": "text",
+            "style": "normal",
             "text": "<ul><li>Идея и реализация: Ива Свещарова</li><li>С: Виолета Витанова и Ива Свещарова</li><li>Драматургичен консултант: Елена Бото (Германия/Португалия)</li><li>Музика: Емилиян Гацов – Елби</li><li>Сценография и осветление: Ралица Тонева</li><li>Пиар: Културна фондация А25</li><li>Дизайнер рекламни материали: Георги Флоров</li><li>Фотограф: Петя Иванова</li></ul>"
           }
         ]
@@ -62,7 +63,8 @@
         ],
         "right": [
           {
-            "type": "list",
+            "type": "text",
+            "style": "normal",
             "text": "<ul><li>Concept and realization: Iva Sveshtarova</li><li>With: Violeta Vitanova and Iva Sveshtarova</li><li>Dramaturgical consultant: Elena Boto (Germany/Portugal)</li><li>Music: Emiliyan Gatsov – Elbi</li><li>Scenography and lighting: Ralitza Toneva</li><li>PR: Cultural Foundation A25</li><li>Promotional materials designer: Georgi Florov</li><li>Photographer: Petya Ivanova</li></ul>"
           }
         ]

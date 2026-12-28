@@ -14,8 +14,10 @@
         "text": "84 е необходимият брой разговори, за да се затвори успешно една сделка в корпоративния свят на продажбите."
       },
       {
-        "type": "list",
-        "text": "<ul><li>С участието на: Стефани Ханджийска и Коста Каркашян</li><li>Хореография: Стефани Ханджийска, Коста Каракашян</li><li>Драматургия: Ясен Василев</li><li>Артистичен консултант :Василия Дребова</li><li>Костюми и осветление Ралица Тонева</li><li>Изработка костюми: Студио Vision Art</li><li>Музика: Георги Атанасов</li><li>Фотография и видео: Никола Гюлмезов</li><li>Със специалното участие на Прея</li><li>Графичен дизайн: Гьорги Десподов</li><li>Продуценти: Фондация \"Човек с шапка\" , Studio Karakashyan</li><li>ДНК - пространство за съвременен танц и пърформанс 2021</li></ul>"
+        "type": "text",
+        "style": "normal",
+        "text": "<ul><li>С участието на: Стефани Ханджийска и Коста Каркашян</li><li>Хореография: Стефани Ханджийска, Коста Каракашян</li><li>Драматургия: Ясен Василев</li><li>Артистичен консултант :Василия Дребова</li><li>Костюми и осветление Ралица Тонева</li><li>Изработка костюми: Студио Vision Art</li><li>Музика: Георги Атанасов</li><li>Фотография и видео: Никола Гюлмезов</li><li>Със специалното участие на Прея</li><li>Графичен дизайн: Гьорги Десподов</li><li>Продуценти: Фондация \"Човек с шапка\" , Studio Karakashyan</li><li>ДНК - пространство за съвременен танц и пърформанс 2021</li></ul>",
+        "width": "half"
       },
       {
         "type": "text",
@@ -47,8 +49,10 @@
         "text": "84 is the necessary number of conversations to successfully close a deal in the corporate world of sales."
       },
       {
-        "type": "list",
-        "text": "<ul><li>With: Stefani Handjiyska and Kosta Karakashian</li><li>Choreography: Stefani Handjiyska, Kosta Karakashian</li><li>Dramaturgy: Yassen Vasilev</li><li>Artistic Consultant: Vasilia Drebova</li><li>Costumes and lighting: Ralitsa Toneva</li><li>Costume realization: Studio Vision Art</li><li>Music: Georgi Atanasov</li><li>Photography and video: Nikola Gyulmezov</li><li>With the special participation of Preyah</li><li>Graphic design: Gyorgy Despodov Producers: \"Man with a Hat\" Foundation, Studio Karakashyan</li><li>DNA - space for contemporary dance and performance 2021</li></ul>"
+        "type": "text",
+        "style": "normal",
+        "text": "<ul><li>With: Stefani Handjiyska and Kosta Karakashian</li><li>Choreography: Stefani Handjiyska, Kosta Karakashian</li><li>Dramaturgy: Yassen Vasilev</li><li>Artistic Consultant: Vasilia Drebova</li><li>Costumes and lighting: Ralitsa Toneva</li><li>Costume realization: Studio Vision Art</li><li>Music: Georgi Atanasov</li><li>Photography and video: Nikola Gyulmezov</li><li>With the special participation of Preyah</li><li>Graphic design: Gyorgy Despodov Producers: \"Man with a Hat\" Foundation, Studio Karakashyan</li><li>DNA - space for contemporary dance and performance 2021</li></ul>",
+        "width": "half"
       },
       {
         "type": "text",

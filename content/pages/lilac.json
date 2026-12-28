@@ -25,7 +25,8 @@
         ],
         "right": [
           {
-            "type": "list",
+            "type": "text",
+            "style": "normal",
             "text": "<ul><li>Идея, реализация и изпълнение: Галина Борисова</li><li>Драматургичен консултант: Боян Манчев</li><li>Музикален консултант: Румен Бальозов</li><li>Сценография и дизайн на осветление: Ралица Тонева</li><li>Репетитор: Елисавета Маринова</li><li>Снимки: Ани Колиер</li><li>ДНК, София 2017</li></ul>"
           }
         ]
@@ -72,7 +73,8 @@
         ],
         "right": [
           {
-            "type": "list",
+            "type": "text",
+            "style": "normal",
             "text": "<ul><li>Concept, realization, and performance: Galina Borisova</li><li>Dramaturgical consultant: Boyan Manchev</li><li>Music consultant: Rumen Balyozov</li><li>Scenography and light design: Ralitza Toneva</li><li>Rehearsal director: Elisaveta Marinova</li><li>Photography: Ani Collier</li><li>DNK, Sofia 2017</li></ul>"
           }
         ]

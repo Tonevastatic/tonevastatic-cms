@@ -14,8 +14,10 @@
         "text": "Театрален спектакъл по филма на Жан-Люк Годар и романа на Алберто Моравия"
       },
       {
-        "type": "list",
-        "text": "<ul><li>Режисьор: Крис Шарков</li><li>Сценография и костюми: Ралица Тонева</li><li>Снимки: Наталия Йорданова</li><li>Театрална работилница \"Сфумато\" София, 2013</li></ul>"
+        "type": "text",
+        "style": "normal",
+        "text": "<ul><li>Режисьор: Крис Шарков</li><li>Сценография и костюми: Ралица Тонева</li><li>Снимки: Наталия Йорданова</li><li>Театрална работилница \"Сфумато\" София, 2013</li></ul>",
+        "width": "half"
       },
       {
         "type": "gallery",
@@ -49,8 +51,10 @@
         "text": "Theatre performance after the film by Jean-Luc Godard and Alberto Moravia's novel"
       },
       {
-        "type": "list",
-        "text": "<ul><li>Directed by Kris Sharkov</li><li>Set and costume design: Ralitza Toneva</li><li>Photos by Natalia Jordanova</li><li>Sfumato Theatre Sofia, 2013</li></ul>"
+        "type": "text",
+        "style": "normal",
+        "text": "<ul><li>Directed by Kris Sharkov</li><li>Set and costume design: Ralitza Toneva</li><li>Photos by Natalia Jordanova</li><li>Sfumato Theatre Sofia, 2013</li></ul>",
+        "width": "half"
       },
       {
         "type": "gallery",

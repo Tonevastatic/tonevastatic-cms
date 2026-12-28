@@ -14,8 +14,10 @@
         "text": "Tанцов пърформанс на Мирослав Йорданов и Валери Миленков"
       },
       {
-        "type": "list",
-        "text": "<ul><li>Участва: Валери Миленков</li><li>Костюм и светлинен дизайн: Ралица Тонева</li><li>Музика: Юрий Бонджуков</li><li>Снимки: Ненчо Балкански, Мирослав Йорданов, Ралица Тонева</li><li>the fridge, София, 2010</li></ul>"
+        "type": "text",
+        "style": "normal",
+        "text": "<ul><li>Участва: Валери Миленков</li><li>Костюм и светлинен дизайн: Ралица Тонева</li><li>Музика: Юрий Бонджуков</li><li>Снимки: Ненчо Балкански, Мирослав Йорданов, Ралица Тонева</li><li>the fridge, София, 2010</li></ul>",
+        "width": "half"
       },
       {
         "type": "text",
@@ -70,8 +72,10 @@
         "text": "Dance performance by Miroslav Jordanov and Valeri Milenkov"
       },
       {
-        "type": "list",
-        "text": "<ul><li>Dance :Valeri Milenkov</li><li>Costume and light design by Ralitza Toneva</li><li>Music: Yuriy Bondzhukov</li><li>Photos by Nencho Balkansky, Miroslav Jordanov, Ralitza Toneva</li><li>the fridge, Sofia, 2010</li></ul>"
+        "type": "text",
+        "style": "normal",
+        "text": "<ul><li>Dance :Valeri Milenkov</li><li>Costume and light design by Ralitza Toneva</li><li>Music: Yuriy Bondzhukov</li><li>Photos by Nencho Balkansky, Miroslav Jordanov, Ralitza Toneva</li><li>the fridge, Sofia, 2010</li></ul>",
+        "width": "half"
       },
       {
         "type": "text",
