@@ -34,7 +34,46 @@ function previewBanner(c, rel) {
   const where = c.draft
     ? '<strong>Draft</strong> · not on the real site'
     : `<strong>Preview</strong><span class="long"> · this is not the real site</span> · <a href="${esc(live)}"><span class="long">See this page on the </span>real site</a>`;
-  return `\n<div class="preview-banner${c.draft ? ' is-draft' : ''}" role="note"><span>${where}</span><a class="publish" href="${rel('admin/publish.html')}">Publish…</a></div>`;
+  return `\n<div class="preview-banner${c.draft ? ' is-draft' : ''}" role="note"><span>${where}</span><a class="publish" href="${rel('admin/publish.html')}">Publish…</a></div>${c.build ? previewWatcher(c.build) : ''}`;
+}
+
+/**
+ * Preview site only. Asks GitHub about the latest preview build:
+ * - one is still running (you just saved) → the banner says so, and the page reloads when it's done;
+ * - a newer one has finished than the one this page came from (the browser kept an old copy) →
+ *   the page reloads at once with a fresh address.
+ */
+function previewWatcher({ repo, sha }) {
+  return `
+<script>
+(() => {
+  const built = ${JSON.stringify(sha)};
+  const api = 'https://api.github.com/repos/${repo}/actions/workflows/publish.yml/runs?branch=main&per_page=1';
+  const banner = document.querySelector('.preview-banner > span');
+  const reload = (v) => {
+    const tries = +(sessionStorage.getItem('preview-reload:' + v) || 0);
+    if (tries >= 3) return; // the new version may take a moment to reach GitHub's servers
+    sessionStorage.setItem('preview-reload:' + v, tries + 1);
+    const u = new URL(location.href);
+    u.searchParams.set('v', v + '-' + tries);
+    location.replace(u);
+  };
+  const check = async () => {
+    let run;
+    try {
+      run = (await (await fetch(api, { cache: 'no-store' })).json()).workflow_runs[0];
+    } catch { return; }
+    if (!run) return;
+    if (run.status !== 'completed') {
+      banner.innerHTML = '<strong>Updating</strong> · your latest changes appear in about a minute; this page reloads by itself';
+      setTimeout(check, 10000);
+    } else if (run.conclusion === 'success' && run.head_sha !== built) {
+      reload(run.head_sha.slice(0, 7));
+    }
+  };
+  check();
+})();
+</script>`;
 }
 
 export function page(c) {
@@ -349,12 +388,14 @@ const LIGHTBOX = `
 	</nav>
 </dialog>`;
 
-export function redirect(to, title) {
+export function redirect(to, title, { fresh = false } = {}) {
+  // fresh: add a unique ?v= so the browser loads the page anew instead of an old copy it kept
+  const go = fresh ? `\n\t<script>location.replace(${JSON.stringify(to)} + '?v=' + Date.now());</script>` : '';
   return `<!DOCTYPE html>
 <html lang="bg">
 <head>
 	<meta charset="UTF-8">
-	<title>${esc(title)}</title>
+	<title>${esc(title)}</title>${go}
 	<meta http-equiv="refresh" content="0; url=${to}">
 	<link rel="icon" href="assets/favicon.ico">
 </head>

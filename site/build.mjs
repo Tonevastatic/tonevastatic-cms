@@ -189,7 +189,9 @@ async function build() {
   const version = (fs.existsSync(path.join(ROOT, 'site', 'style.css')) ? crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, 'site', 'style.css'))).digest('hex').slice(0, 8) : '1');
 
   for (const lang of LANGS) {
-    const ctx = { lang, t: t.words[lang], footer, repo, version, link, urls, picture, preview: !LIVE };
+    // preview only: which build this is, so a page can tell when the browser shows an old copy of it
+    const build = !LIVE && repo && process.env.GITHUB_SHA ? { repo, sha: process.env.GITHUB_SHA } : null;
+    const ctx = { lang, t: t.words[lang], footer, repo, version, link, urls, picture, preview: !LIVE, build };
 
     /** Everything shared by all pages of this language: header and footer. */
     const frame = (here, title, body, { description, image, translations, home: isHome, draft } = {}) =>
@@ -265,7 +267,7 @@ async function build() {
       for (const page of pages) {
         const target = inLang(page, lang).hasLang ? urls.page(lang, page) : urls.section(lang, page.bg.section);
         const here = `${lang}/p/${page.slug}/`;
-        write(here, t.redirect(link(here, target), inLang(page, lang).title || page.slug));
+        write(here, t.redirect(link(here, target), inLang(page, lang).title || page.slug, { fresh: true }));
       }
     }
   }
