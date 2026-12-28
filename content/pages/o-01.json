@@ -10,6 +10,12 @@
     "description": "#1",
     "blocks": [
       {
+        "type": "text",
+        "style": "small",
+        "width": "full",
+        "text": ""
+      },
+      {
         "type": "gallery",
         "layout": "mosaic",
         "columns": 3,

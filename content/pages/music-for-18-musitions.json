@@ -62,6 +62,12 @@
           }
         ],
         "right": []
+      },
+      {
+        "type": "text",
+        "style": "normal",
+        "width": "full",
+        "text": ""
       }
     ]
   }

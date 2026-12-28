@@ -70,6 +70,12 @@
         "columns": 3,
         "place": "left",
         "square": false
+      },
+      {
+        "type": "text",
+        "style": "normal",
+        "width": "full",
+        "text": ""
       }
     ],
     "description": ""

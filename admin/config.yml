@@ -79,7 +79,7 @@ collections:
           - name: blocks
             label: Blocks
             label_singular: block
-            hint: "Add blocks and drag them to reorder."
+            hint: "Add, remove and reorder blocks in the Bulgarian column: the English column follows. Pictures, videos and layout are the same in both languages; only the words are separate."
             widget: list
             i18n: true
             required: false
@@ -88,13 +88,13 @@ collections:
               - name: text
                 label: Text
                 fields: &text_fields
-                  - { name: style, label: Style, widget: select, i18n: true, default: normal, options: [{ label: Normal, value: normal }, { label: Large, value: description }, { label: Small, value: small }] }
-                  - { name: width, label: Width, widget: select, i18n: true, default: full, options: [{ label: Full width, value: full }, { label: Half width, value: half }] }
+                  - { name: style, label: Style, widget: select, i18n: duplicate_if_empty, default: normal, options: [{ label: Normal, value: normal }, { label: Large, value: description }, { label: Small, value: small }] }
+                  - { name: width, label: Width, widget: select, i18n: duplicate_if_empty, default: full, options: [{ label: Full width, value: full }, { label: Half width, value: half }] }
                   - { name: text, label: Text, widget: richtext, format: html, i18n: true, buttons: [bold, italic, link, bulleted-list, numbered-list] }
               - name: heading
                 label: Heading
                 fields: &heading_fields
-                  - { name: style, label: Size, widget: select, i18n: true, default: normal, options: [{ label: Normal, value: normal }, { label: Large, value: subtitle }] }
+                  - { name: style, label: Size, widget: select, i18n: duplicate_if_empty, default: normal, options: [{ label: Normal, value: normal }, { label: Large, value: subtitle }] }
                   - { name: text, label: Text, widget: string, i18n: true }
               - name: columns
                 label: Columns
@@ -109,12 +109,12 @@ collections:
                       - { name: text, label: Text, fields: *text_fields }
                       - { name: heading, label: Heading, fields: *heading_fields }
                       - { name: image, label: Picture, fields: &image_fields [
-                          { name: image, label: Picture, widget: image, i18n: true },
-                          { name: size, label: Size, widget: select, i18n: true, default: large, options: [{ label: Very small (logo), value: logo }, { label: Small, value: small }, { label: Medium, value: medium }, { label: Large, value: large }] },
-                          { name: place, label: Placement, widget: select, i18n: true, default: center, options: [{ label: Left, value: left }, { label: Center, value: center }, { label: Right, value: right }] },
+                          { name: image, label: Picture, widget: image, i18n: sync },
+                          { name: size, label: Size, widget: select, i18n: sync, default: large, options: [{ label: Very small (logo), value: logo }, { label: Small, value: small }, { label: Medium, value: medium }, { label: Large, value: large }] },
+                          { name: place, label: Placement, widget: select, i18n: sync, default: center, options: [{ label: Left, value: left }, { label: Center, value: center }, { label: Right, value: right }] },
                           { name: caption, label: Caption (optional), widget: text, i18n: true, required: false },
                           { name: alt, label: Picture description (for blind visitors and search engines), widget: string, i18n: true, required: false } ] }
-                      - { name: video, label: Video, fields: &video_fields [ { name: urls, label: Links (YouTube or Vimeo), widget: list, i18n: true, field: { name: url, label: Link, widget: string, i18n: true } } ] }
+                      - { name: video, label: Video, fields: &video_fields [ { name: urls, label: Links (YouTube or Vimeo), widget: list, i18n: sync, field: { name: url, label: Link, widget: string } } ] }
                   - name: right
                     label: Right column
                     widget: list
@@ -124,11 +124,11 @@ collections:
               - name: gallery
                 label: Gallery
                 fields:
-                  - { name: images, label: Pictures, widget: image, multiple: true, i18n: true, hint: Drag the pictures to reorder them. }
-                  - { name: layout, label: Layout, widget: select, i18n: true, default: mosaic, options: [{ label: Mosaic, value: mosaic }, { label: Even grid, value: grid }, { label: One row, value: row }, { label: One under another (large), value: large }] }
-                  - { name: columns, label: Columns, widget: select, i18n: true, default: 3, options: [{ label: "1", value: 1 }, { label: "2", value: 2 }, { label: "3", value: 3 }, { label: "4", value: 4 }] }
-                  - { name: place, label: Placement (when the pictures do not fill a row), widget: select, i18n: true, default: left, options: [{ label: Left, value: left }, { label: Center, value: center }, { label: Right, value: right }] }
-                  - { name: square, label: Crop to squares (even grid only), widget: boolean, i18n: true, default: false, required: false }
+                  - { name: images, label: Pictures, widget: image, multiple: true, i18n: sync, hint: Drag the pictures to reorder them. }
+                  - { name: layout, label: Layout, widget: select, i18n: sync, default: mosaic, options: [{ label: Mosaic, value: mosaic }, { label: Even grid, value: grid }, { label: One row, value: row }, { label: One under another (large), value: large }] }
+                  - { name: columns, label: Columns, widget: select, i18n: sync, default: 3, options: [{ label: "1", value: 1 }, { label: "2", value: 2 }, { label: "3", value: 3 }, { label: "4", value: 4 }] }
+                  - { name: place, label: Placement (when the pictures do not fill a row), widget: select, i18n: sync, default: left, options: [{ label: Left, value: left }, { label: Center, value: center }, { label: Right, value: right }] }
+                  - { name: square, label: Crop to squares (even grid only), widget: boolean, i18n: sync, default: false, required: false }
               - name: image
                 label: Picture
                 fields: *image_fields

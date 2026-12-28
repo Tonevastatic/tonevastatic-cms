@@ -52,6 +52,12 @@
         "text": "<p>scenography project </p>"
       },
       {
+        "type": "text",
+        "style": "description",
+        "width": "full",
+        "text": ""
+      },
+      {
         "type": "gallery",
         "layout": "mosaic",
         "columns": 3,

@@ -235,6 +235,7 @@ async function renderBlocks(blocks, c) {
   };
   for (const raw of blocks || []) {
     const b = upgrade(raw);
+    if (isEmpty(b)) continue;
     if (b.type === 'text' && (b.style || 'normal') === 'normal' && b.width !== 'half') {
       prose += lists((b.text || '').trim());
       continue;
@@ -248,6 +249,12 @@ async function renderBlocks(blocks, c) {
   flush();
   return { main, cardsPlaced };
 }
+
+/** A text or heading block with no words in it yet, e.g. an English block still to be translated. */
+const isEmpty = (b) =>
+  (b.type === 'text' || b.type === 'heading') &&
+  !/<(img|iframe|video|hr)\b/i.test(b.text || '') &&
+  !String(b.text || '').replace(/<[^>]*>|&nbsp;|\s/g, '');
 
 /** Blocks saved by earlier versions of the editor, in today's terms. */
 function upgrade(b) {
