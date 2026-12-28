@@ -1247,22 +1247,55 @@ a.card:focus-visible .card-title h3 {
 }
 
 /* Preview site only (site/build.mjs): a label on every page, and drafts marked. */
-.preview-badge {
+/* Preview site only: banner across the top */
+.preview-banner {
   position: fixed;
-  left: 12px;
-  bottom: 12px;
+  top: 0;
+  left: 0;
+  right: 0;
   z-index: 1000;
-  padding: 4px 10px;
-  border-radius: 999px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25em;
+  padding: 0 1rem;
   background: #222;
   color: #fff;
-  font-size: 12px;
-  line-height: 1.4;
-  text-decoration: none;
-  opacity: 0.85;
+  font-size: 14px;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
 }
-.preview-badge.is-draft {
+.preview-banner.is-draft {
   background: #c0392b;
+}
+.preview-banner > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.preview-banner a {
+  color: inherit;
+  text-decoration: underline;
+}
+.preview-banner a.publish {
+  flex: none;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: #1b7f3b;
+  text-decoration: none;
+  font-weight: 600;
+}
+@media (max-width: 600px) {
+  .preview-banner .long {
+    display: none;
+  }
+}
+body.is-preview {
+  padding-top: 36px;
+}
+body.is-preview .section-header {
+  top: 36px;
 }
 .card.is-draft {
   position: relative;

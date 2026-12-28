@@ -27,6 +27,16 @@ const srcset = (img, rel) => img.sizes.map((s) => `${rel(s.url)} ${s.w}w`).join(
 
 /* ------------------------------------------------------------ the frame */
 
+/** Preview site only: the banner across the top of every page. */
+const LIVE_SITE = 'https://tonevastatic.github.io/tonevastatic/';
+function previewBanner(c, rel) {
+  const live = LIVE_SITE + c.here.replace(/index\.html$/, '');
+  const where = c.draft
+    ? '<strong>Draft</strong> · not on the real site'
+    : `<strong>Preview</strong><span class="long"> · this is not the real site</span> · <a href="${esc(live)}"><span class="long">See this page on the </span>real site</a>`;
+  return `\n<div class="preview-banner${c.draft ? ' is-draft' : ''}" role="note"><span>${where}</span><a class="publish" href="${rel('admin/publish.html')}">Publish…</a></div>`;
+}
+
 export function page(c) {
   const rel = (to) => c.link(c.here, to);
   const desc = c.description ? `\t<meta name="description" content="${esc(c.description)}">\n\t<meta property="og:description" content="${esc(c.description)}">\n` : '';
@@ -52,7 +62,7 @@ ${desc}	<meta property="og:type" content="website">
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 	<link rel="stylesheet" href="${rel('style.css')}?v=${c.version}">
 </head>
-<body${c.isHome ? ' class="home-page"' : ''}>${c.preview ? `\n<a class="preview-badge${c.draft ? ' is-draft' : ''}" href="${rel('admin/publish.html')}" title="Publish to the live site">${c.draft ? 'Draft · ' : ''}Preview · not live · Publish…</a>` : ''}
+<body${((cls) => cls ? ` class="${cls}"` : '')([c.isHome && 'home-page', c.preview && 'is-preview'].filter(Boolean).join(' '))}>${c.preview ? previewBanner(c, rel) : ''}
 <header class="section section-header">
 	<h1 class="site-title">
 		<a href="${rel(c.urls.home(c.lang))}">${esc(c.t.name)}</a>
