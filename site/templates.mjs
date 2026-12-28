@@ -52,7 +52,7 @@ ${desc}	<meta property="og:type" content="website">
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 	<link rel="stylesheet" href="${rel('style.css')}?v=${c.version}">
 </head>
-<body${c.isHome ? ' class="home-page"' : ''}>${c.preview ? `\n<a class="preview-badge${c.draft ? ' is-draft' : ''}" href="${rel('admin/publish.html')}" title="Publish to the live site">${c.draft ? 'Draft · ' : ''}Preview · not live</a>` : ''}
+<body${c.isHome ? ' class="home-page"' : ''}>${c.preview ? `\n<a class="preview-badge${c.draft ? ' is-draft' : ''}" href="${rel('admin/publish.html')}" title="Publish to the live site">${c.draft ? 'Draft · ' : ''}Preview · not live · Publish…</a>` : ''}
 <header class="section section-header">
 	<h1 class="site-title">
 		<a href="${rel(c.urls.home(c.lang))}">${esc(c.t.name)}</a>
