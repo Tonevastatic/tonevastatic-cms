@@ -258,6 +258,18 @@ async function build() {
     }
   }
 
+  // ---- preview only: a short address for every page, /bg/p/<page>/, which forwards to the
+  // page's real address. The editor's "open on website" link uses it (admin/config.yml).
+  if (!LIVE) {
+    for (const lang of LANGS) {
+      for (const page of pages) {
+        const target = inLang(page, lang).hasLang ? urls.page(lang, page) : urls.section(lang, page.bg.section);
+        const here = `${lang}/p/${page.slug}/`;
+        write(here, t.redirect(link(here, target), inLang(page, lang).title || page.slug));
+      }
+    }
+  }
+
   // ---- the site's root address goes to the Bulgarian home page
   write('index.html', t.redirect('bg/', t.words.bg.name));
   write('404.html', t.notFound());
