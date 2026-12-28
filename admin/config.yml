@@ -9,14 +9,14 @@ backend:
   branch: main
   # The message of the last save is shown in the website's footer.
   commit_messages:
-    create: "Нова страница: {{slug}}"
-    update: "Промяна: {{slug}}"
-    delete: "Изтрита: {{slug}}"
-    uploadMedia: "Качена снимка: {{path}}"
-    updateMedia: "Промяна на снимка: {{path}}"
-    deleteMedia: "Изтрита снимка: {{path}}"
+    create: "New page: {{slug}}"
+    update: "Update: {{slug}}"
+    delete: "Deleted: {{slug}}"
+    uploadMedia: "New picture: {{path}}"
+    updateMedia: "Updated picture: {{path}}"
+    deleteMedia: "Deleted picture: {{path}}"
 
-app_title: Ралица Тонева · редактор
+app_title: Ralitza Toneva · Editor
 site_url: https://tonevastatic.github.io/tonevastatic-cms
 media_folder: images
 public_folder: /images
@@ -40,10 +40,10 @@ editor:
 collections:
   # ------------------------------------------------------------ pages
   - name: pages
-    label: Страници
-    label_singular: Страница
+    label: Pages
+    label_singular: Page
     icon: article
-    description: Всички страници на сайта, на български и английски.
+    description: All pages of the website, in Bulgarian and English.
     folder: content/pages
     format: json
     extension: json
@@ -52,16 +52,16 @@ collections:
     identifier_field: title
     slug:
       template: "{{title}}"
-      hint: Адресът на страницата (латински малки букви, без интервали), например `new-show`.
-    summary: "{{title}}{{draft | ternary(' · чернова', '')}}"
+      hint: "The page address: lowercase Latin letters and dashes, no spaces, for example `new-show`."
+    summary: "{{title}}{{draft | ternary(' · draft', '')}}"
     sortable_fields: [title, order]
     view_groups:
       - name: section
-        label: Раздел
+        label: Section
         field: section
     view_filters:
       - name: drafts
-        label: Чернови
+        label: Drafts
         field: draft
         pattern: true
     reorder:
@@ -70,127 +70,127 @@ collections:
     # Two tabs: the content (both languages side by side) and the page's settings.
     field_groups:
       - name: content
-        label: Съдържание
+        label: Content
         fields:
           - name: title
-            label: Заглавие
+            label: Title
             widget: string
             i18n: true
           - name: blocks
-            label: Съдържание
-            label_singular: блок
-            hint: Добавете блокове и ги подредете с влачене.
+            label: Blocks
+            label_singular: block
+            hint: Add blocks and drag them to reorder.
             widget: list
             i18n: true
             required: false
             collapsed: auto
             types:
               - name: text
-                label: Текст
+                label: Text
                 fields:
-                  - { name: style, label: Вид, widget: select, i18n: true, default: normal, options: [{ label: Обикновен текст, value: normal }, { label: "Описание (едър, блед ред)", value: description }, { label: "Малък ред (година, бележка)", value: small }] }
-                  - { name: text, label: Текст, widget: richtext, format: html, i18n: true, buttons: [bold, italic, link, bulleted-list, numbered-list] }
+                  - { name: style, label: Style, widget: select, i18n: true, default: normal, options: [{ label: Normal text, value: normal }, { label: "Description (large, light line)", value: description }, { label: "Small line (year, note)", value: small }] }
+                  - { name: text, label: Text, widget: richtext, format: html, i18n: true, buttons: [bold, italic, link, bulleted-list, numbered-list] }
               - name: heading
-                label: Подзаглавие
+                label: Subtitle
                 fields:
-                  - { name: style, label: Вид, widget: select, i18n: true, default: normal, options: [{ label: Подзаглавие, value: normal }, { label: Подзаглавие с повече място (видео страници), value: subtitle }] }
-                  - { name: text, label: Текст, widget: string, i18n: true }
+                  - { name: style, label: Style, widget: select, i18n: true, default: normal, options: [{ label: Subtitle, value: normal }, { label: Subtitle with more space (video pages), value: subtitle }] }
+                  - { name: text, label: Text, widget: string, i18n: true }
               - name: list
-                label: Списък (екип, участници)
-                hint: Всеки ред е отделна точка. Показва се без точки отпред.
+                label: Credits list
+                hint: Each line is one item. Shown without bullets.
                 fields:
-                  - { name: text, label: Списък, widget: richtext, format: html, i18n: true, buttons: [bold, italic, link, bulleted-list] }
+                  - { name: text, label: List, widget: richtext, format: html, i18n: true, buttons: [bold, italic, link, bulleted-list] }
               - name: video
-                label: Видео
-                hint: Един линк е едно голямо видео; няколко линка се показват в ред по три.
+                label: Video
+                hint: One link is one large video; several links are shown in rows of three.
                 fields:
-                  - { name: urls, label: Линкове (YouTube или Vimeo), widget: list, i18n: true, field: { name: url, label: Линк, widget: string, i18n: true } }
+                  - { name: urls, label: Links (YouTube or Vimeo), widget: list, i18n: true, field: { name: url, label: Link, widget: string, i18n: true } }
               - name: columns
-                label: Две колони
-                hint: Например списък с екипа вляво и видео вдясно.
+                label: Two columns
+                hint: For example the credits on the left and a video on the right.
                 fields:
                   - name: left
-                    label: Лява колона
+                    label: Left column
                     widget: list
                     i18n: true
                     required: false
                     types: &column_types
                       - name: text
-                        label: Текст
+                        label: Text
                         fields:
-                          - { name: text, label: Текст, widget: richtext, format: html, i18n: true, buttons: [bold, italic, link] }
+                          - { name: text, label: Text, widget: richtext, format: html, i18n: true, buttons: [bold, italic, link] }
                       - name: list
-                        label: Списък
+                        label: Credits list
                         fields:
-                          - { name: text, label: Списък, widget: richtext, format: html, i18n: true, buttons: [bold, italic, link, bulleted-list] }
+                          - { name: text, label: List, widget: richtext, format: html, i18n: true, buttons: [bold, italic, link, bulleted-list] }
                       - name: video
-                        label: Видео
+                        label: Video
                         fields:
-                          - { name: urls, label: Линк, widget: list, i18n: true, max: 1, field: { name: url, label: Линк, widget: string, i18n: true } }
+                          - { name: urls, label: Link, widget: list, i18n: true, max: 1, field: { name: url, label: Link, widget: string, i18n: true } }
                   - name: right
-                    label: Дясна колона
+                    label: Right column
                     widget: list
                     i18n: true
                     required: false
                     types: *column_types
               - name: gallery
-                label: Снимки (само за този език)
-                hint: Обикновено снимките са в частта „Снимки и видео за двата езика“ по-долу.
+                label: Gallery (this language only)
+                hint: Galleries usually go in "Images and videos for both languages" below.
                 fields: &gallery_fields
-                  - { name: images, label: Снимки, widget: image, multiple: true, i18n: true, hint: Подредете снимките с влачене. }
-                  - { name: layout, label: Подредба, widget: select, i18n: true, default: mosaic, options: [{ label: Мозайка, value: mosaic }, { label: Равна мрежа, value: grid }, { label: Един ред, value: row }, { label: Една под друга (големи), value: large }] }
-                  - { name: columns, label: Колони, widget: select, i18n: true, default: 3, options: [{ label: "1", value: 1 }, { label: "2", value: 2 }, { label: "3", value: 3 }, { label: "4", value: 4 }] }
-                  - { name: place, label: Разположение (когато снимките не запълват реда), widget: select, i18n: true, default: left, options: [{ label: Ляво, value: left }, { label: Център, value: center }, { label: Дясно, value: right }] }
-                  - { name: square, label: Изрязване до квадрати (за равна мрежа), widget: boolean, i18n: true, default: false, required: false }
+                  - { name: images, label: Pictures, widget: image, multiple: true, i18n: true, hint: Drag the pictures to reorder them. }
+                  - { name: layout, label: Layout, widget: select, i18n: true, default: mosaic, options: [{ label: Mosaic, value: mosaic }, { label: Even grid, value: grid }, { label: One row, value: row }, { label: One under another (large), value: large }] }
+                  - { name: columns, label: Columns, widget: select, i18n: true, default: 3, options: [{ label: "1", value: 1 }, { label: "2", value: 2 }, { label: "3", value: 3 }, { label: "4", value: 4 }] }
+                  - { name: place, label: Placement (when the pictures do not fill a row), widget: select, i18n: true, default: left, options: [{ label: Left, value: left }, { label: Center, value: center }, { label: Right, value: right }] }
+                  - { name: square, label: Crop to squares (even grid only), widget: boolean, i18n: true, default: false, required: false }
               - name: image
-                label: Една снимка
+                label: Single picture
                 fields:
-                  - { name: image, label: Снимка, widget: image, i18n: true }
-                  - { name: size, label: Размер, widget: select, i18n: true, default: large, options: [{ label: Малка, value: small }, { label: Средна, value: medium }, { label: Голяма, value: large }] }
-                  - { name: place, label: Разположение, widget: select, i18n: true, default: center, options: [{ label: Ляво, value: left }, { label: Център, value: center }, { label: Дясно, value: right }] }
-                  - { name: caption, label: Надпис (по желание), widget: string, i18n: true, required: false }
-                  - { name: alt, label: Описание на снимката (за незрящи и търсачки), widget: string, i18n: true, required: false }
+                  - { name: image, label: Picture, widget: image, i18n: true }
+                  - { name: size, label: Size, widget: select, i18n: true, default: large, options: [{ label: Small, value: small }, { label: Medium, value: medium }, { label: Large, value: large }] }
+                  - { name: place, label: Placement, widget: select, i18n: true, default: center, options: [{ label: Left, value: left }, { label: Center, value: center }, { label: Right, value: right }] }
+                  - { name: caption, label: Caption (optional), widget: string, i18n: true, required: false }
+                  - { name: alt, label: Picture description (for blind visitors and search engines), widget: string, i18n: true, required: false }
               - name: separator
-                label: Разделителна линия
+                label: Divider line
                 fields: []
               - name: sponsor
-                label: Спонсор (показва се най-долу)
+                label: Sponsor (shown at the bottom)
                 fields:
-                  - { name: logo, label: Лого, widget: image, i18n: true, required: false }
-                  - { name: lines, label: Редове, widget: list, i18n: true, field: { name: line, label: Ред, widget: string, i18n: true } }
+                  - { name: logo, label: Logo, widget: image, i18n: true, required: false }
+                  - { name: lines, label: Lines, widget: list, i18n: true, field: { name: line, label: Line, widget: string, i18n: true } }
               - name: html
-                label: HTML код (за напреднали)
+                label: HTML code (advanced)
                 fields:
                   - { name: html, label: HTML, widget: code, i18n: true, default_language: html, output_code_only: true }
           - name: shared
-            label: Снимки и видео за двата езика
-            label_singular: блок
-            hint: Показват се след текста и на двата езика. Добавят се само веднъж, тук.
+            label: Images and videos for both languages
+            label_singular: block
+            hint: Shown after the text, in both languages. Add them once, here.
             widget: list
             i18n: duplicate
             required: false
             collapsed: auto
             types:
               - name: gallery
-                label: Снимки
+                label: Gallery
                 fields: *gallery_fields
               - name: video
-                label: Видео
+                label: Video
                 fields:
-                  - { name: urls, label: Линкове (YouTube или Vimeo), widget: list, field: { name: url, label: Линк, widget: string } }
+                  - { name: urls, label: Links (YouTube or Vimeo), widget: list, field: { name: url, label: Link, widget: string } }
       - name: settings
-        label: Настройки
+        label: Settings
         fields:
           - name: section
-            label: Раздел
+            label: Section
             widget: relation
             collection: sections
             value_field: "{{slug}}"
             display_fields: [title]
             search_fields: [title]
           - name: parent
-            label: Част от серия (по избор)
-            hint: Само за страници в серия, например „Трудно обясним оптимизъм“. Иначе оставете празно.
+            label: Part of a series (optional)
+            hint: "Only for pages inside a series, such as Optimism. Otherwise leave empty."
             widget: relation
             collection: pages
             value_field: "{{slug}}"
@@ -198,37 +198,37 @@ collections:
             search_fields: [title]
             required: false
           - name: draft
-            label: Чернова
-            hint: Докато е включено, страницата не се показва на сайта.
+            label: Draft
+            hint: While this is on, the page is not shown on the website.
             widget: boolean
             default: true
           - name: narrow
-            label: Тясна колона
-            hint: По-тясно оформление с път „Раздел / Серия“ над заглавието (за рисунки и страници в серия).
+            label: Narrow layout
+            hint: "A narrower page with Section / Series above the title (for drawings and pages in a series)."
             widget: boolean
             default: false
           - name: card_image
-            label: Снимка за картата
-            hint: Снимката, която се показва в раздела.
+            label: Card picture
+            hint: The picture shown for this page in its section, and when the page is shared.
             widget: image
             required: false
           - name: description
-            label: Кратко описание (по желание)
-            hint: За търсачките и при споделяне във Facebook.
+            label: Short description (optional)
+            hint: For search engines and for sharing on Facebook.
             widget: text
             i18n: true
             required: false
           - name: url
-            label: Адрес
+            label: Address
             widget: hidden
 
 
   # ------------------------------------------------------------ sections
   - name: sections
-    label: Раздели (меню)
-    label_singular: Раздел
+    label: Sections (menu)
+    label_singular: Section
     icon: menu
-    description: Разделите в менюто на сайта. Подредете ги с влачене.
+    description: The sections in the website menu. Drag them to reorder.
     folder: content/sections
     format: json
     extension: json
@@ -237,23 +237,23 @@ collections:
     identifier_field: title
     slug:
       template: "{{title}}"
-      hint: Адресът на раздела (латински малки букви), например `ceramics`.
+      hint: "The section address: lowercase Latin letters, for example `ceramics`."
     reorder: true
     fields:
-      - { name: title, label: Име, widget: string, i18n: true }
-      - { name: hidden, label: Скрит от менюто, widget: boolean, default: false, required: false, hint: "Страниците му остават запазени, но разделът не се показва на сайта." }
-      - { name: intro, label: Въведение (по желание), widget: richtext, format: html, i18n: true, required: false, buttons: [bold, italic, link] }
+      - { name: title, label: Name, widget: string, i18n: true }
+      - { name: hidden, label: Hidden from the menu, widget: boolean, default: false, required: false, hint: "Its pages are kept, but the section is not shown on the website." }
+      - { name: intro, label: Introduction (optional), widget: richtext, format: html, i18n: true, required: false, buttons: [bold, italic, link] }
 
 # ------------------------------------------------------------ settings
 singletons:
   - name: home
-    label: Начална страница
+    label: Home Page
     icon: home
     file: content/settings/home.json
     fields:
       - name: featured
-        label: Страница на началната страница
-        hint: Показва се на цял екран, с нейното заглавие.
+        label: Featured page
+        hint: Shown full screen on the home page, with its title.
         widget: relation
         collection: pages
         value_field: "{{slug}}"
@@ -262,38 +262,38 @@ singletons:
         required: false
         filters:
           - { field: draft, values: [false] }
-      - { name: image, label: Снимка (по желание), hint: "Ако е празно, се използва снимката за картата на избраната страница.", widget: image, required: false }
+      - { name: image, label: Picture (optional), hint: "If empty, the card picture of the featured page is used.", widget: image, required: false }
   - name: contact
-    label: Контакт
+    label: Contact Page
     icon: mail
     file: content/settings/contact.json
     i18n: true
     fields:
-      - { name: title, label: Заглавие, widget: string, i18n: true }
-      - { name: text, label: Текст над формата, widget: richtext, format: html, i18n: true, buttons: [bold, italic, link] }
+      - { name: title, label: Title, widget: string, i18n: true }
+      - { name: text, label: Text above the form, widget: richtext, format: html, i18n: true, buttons: [bold, italic, link] }
   - name: footer
-    label: Футър
+    label: Footer
     icon: bottom_navigation
     file: content/settings/footer.json
     fields:
-      - { name: artists_label_bg, label: Надпис „колеги артисти“ (BG), widget: string }
-      - { name: artists_label_en, label: Надпис „fellow artists“ (EN), widget: string }
+      - { name: artists_label_bg, label: "Fellow artists label (BG)", widget: string }
+      - { name: artists_label_en, label: "Fellow artists label (EN)", widget: string }
       - name: artists
-        label: Колеги артисти
+        label: Fellow artists
         widget: list
         summary: "{{name_bg}}"
         fields:
-          - { name: name_bg, label: Име (BG), widget: string }
-          - { name: name_en, label: Име (EN), widget: string }
-          - { name: url, label: Линк, widget: string }
+          - { name: name_bg, label: Name (BG), widget: string }
+          - { name: name_en, label: Name (EN), widget: string }
+          - { name: url, label: Link, widget: string }
       - { name: facebook, label: Facebook, widget: string, required: false }
       - { name: instagram, label: Instagram, widget: string, required: false }
-      - { name: email, label: Имейл за формата за контакт, widget: string }
-      - { name: show_upload, label: Показвай съобщението от последното запазване, widget: boolean, default: true, hint: "Вляво от иконата на Facebook. Изключете, когато сайтът е завършен." }
+      - { name: email, label: Email for the contact form, widget: string }
+      - { name: show_upload, label: Show the message of the last save, widget: boolean, default: true, hint: "Left of the Facebook icon. Turn it off when the website is finished." }
   - name: site
-    label: Описание на сайта
+    label: Site Description
     icon: info
     file: content/settings/site.json
     fields:
-      - { name: description_bg, label: Описание по подразбиране (BG), widget: text, hint: За страници без собствено описание. }
-      - { name: description_en, label: Описание по подразбиране (EN), widget: text }
+      - { name: description_bg, label: Default description (BG), widget: text, hint: For pages without their own description. }
+      - { name: description_en, label: Default description (EN), widget: text }
