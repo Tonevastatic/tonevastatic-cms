@@ -165,6 +165,8 @@
       button[aria-expanded][aria-label="Expand"] { pointer-events: none; }
       button[aria-expanded][aria-label="Collapse"] > .material-symbols-outlined,
       button[aria-expanded][aria-label="Expand"] > .material-symbols-outlined { display: none; }
+      /* Text block: no line between Width and the text */
+      section.field[data-typed-key-path$="<text>.width"]::after { display: none !important; }
       .tv-block-buttons { display: inline-flex; margin-left: 4px; }
       /* while a toolbar button picks a style, the style menu stays out of sight */
       body.tv-silent-menu .content.menu { visibility: hidden !important; }
