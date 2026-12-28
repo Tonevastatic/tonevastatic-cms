@@ -1,0 +1,10 @@
+{
+  "bg": {
+    "title": "Видео",
+    "order": 3,
+    "hidden": false
+  },
+  "en": {
+    "title": "Video"
+  }
+}

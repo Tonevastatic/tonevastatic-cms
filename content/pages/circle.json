@@ -1,0 +1,47 @@
+{
+  "bg": {
+    "title": "Тесен Кръг",
+    "section": "portraits",
+    "order": 1,
+    "draft": false,
+    "narrow": false,
+    "card_image": "/images/circle-series-cover.webp",
+    "description": "",
+    "blocks": [
+      {
+        "type": "text",
+        "style": "normal",
+        "text": "<p>Серията се състои от фрагменти, които гравитират около една развиваща се представа за другия човек - имагинерен образ, основан на действителни парчета: портретни рисунки от натура, намерени фотографии и заснети изображения.<br/>\nС благодарност към Мария, Елица, Медо, Деси. Работите са създадени в периода май-юли 2021.</p>"
+      },
+      {
+        "type": "sponsor",
+        "logo": "/images/logo-nfk.webp",
+        "lines": [
+          "с подкрепата на Национален фонд „Култура“",
+          "2021"
+        ]
+      }
+    ],
+    "shared": []
+  },
+  "en": {
+    "title": "A Narrow Circle",
+    "description": "",
+    "blocks": [
+      {
+        "type": "text",
+        "style": "normal",
+        "text": "<p>The series consists of fragments that gravitate around an evolving idea of the other person – a fiction, based on real pieces : portrait life drawings and photographs.<br/>\nWith gratitude to Maria, Elitza, Medo, and Desi.The works were created in the period May–July 2021.</p>"
+      },
+      {
+        "type": "sponsor",
+        "logo": "/images/logo-nfk.webp",
+        "lines": [
+          "supported by National Culture Fund, Bulgaria",
+          "2021"
+        ]
+      }
+    ],
+    "shared": []
+  }
+}

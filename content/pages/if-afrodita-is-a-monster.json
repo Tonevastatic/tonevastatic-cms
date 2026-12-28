@@ -1,0 +1,81 @@
+{
+  "bg": {
+    "title": "Ако Афродита е чудовище",
+    "section": "stage",
+    "order": 4,
+    "draft": false,
+    "narrow": false,
+    "card_image": "/images/afrodita-2.webp",
+    "description": "Ако Афродита е чудовище",
+    "blocks": [
+      {
+        "type": "list",
+        "text": "<ul><li>Концепция, хореография и режисура: Ива Свещарова</li><li>Изпълнители: Ана Петкова, Василия Дребова, Ива Свещарова</li><li>Драматург: Ангелина Георгиева</li><li>Музика: Цветан Момчилов</li><li>Костюми: Пола Попова</li><li>Осветление и сценография: Ралица Тонева</li><li>Снимки: Клара Стоянова, Теодора Симова (Луноход Студио)</li></ul>"
+      },
+      {
+        "type": "video",
+        "urls": [
+          "https://www.facebook.com/facebook/videos/1041453531038335"
+        ]
+      },
+      {
+        "type": "text",
+        "style": "normal",
+        "text": "<p>„Ако Афродита е чудовище“ се вдъхновява от естетиката на карнавалното и от гротесковите образи на жената като възможност за освобождаване потенциала на женското тяло в експлозия на неговата излизаща извън контрол, завихряща всичко около себе си, едновременно привлекателна, но и заплашителна сила.</p><p>Топлоцентрала, София 2024</p>"
+      }
+    ],
+    "shared": [
+      {
+        "type": "gallery",
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "images": [
+          "/images/afrodita-1.webp",
+          "/images/afrodita-2.webp",
+          "/images/afrodita-3.webp",
+          "/images/afrodita-4.webp",
+          "/images/afrodita-5.webp",
+          "/images/afrodita-6.webp"
+        ]
+      }
+    ]
+  },
+  "en": {
+    "title": "If Aphrodite was a Monster",
+    "description": "If Aphrodite was a Monster",
+    "blocks": [
+      {
+        "type": "list",
+        "text": "<ul><li>Concept, Choreography, and Direction: Iva Sveshtarova</li><li>Performers: Ana Petkova, Vasiliya Drebova, Iva Sveshtarova</li><li>Dramaturge: Angelina Georgieva</li><li>Music: Tsvetan Momchilov</li><li>Costumes: Pola Popova</li><li>Lighting and Scenography: Ralitza Toneva</li><li>Photos: Klara Stoyanova, Teodora Simova (Lunohod Studio)</li></ul>"
+      },
+      {
+        "type": "video",
+        "urls": [
+          "https://www.facebook.com/facebook/videos/1041453531038335"
+        ]
+      },
+      {
+        "type": "text",
+        "style": "normal",
+        "text": "<p>“If Aphrodite Is a Monster” is inspired by the aesthetics of the carnival and the grotesque images of woman as a possibility for unleashing the potential of the female body in an explosion of its simultaneously attractive and threatening force-a force that spirals out of control and engulfs everything around it.</p><p>Toplocentrala, Sofia 2024</p>"
+      }
+    ],
+    "shared": [
+      {
+        "type": "gallery",
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "images": [
+          "/images/afrodita-1.webp",
+          "/images/afrodita-2.webp",
+          "/images/afrodita-3.webp",
+          "/images/afrodita-4.webp",
+          "/images/afrodita-5.webp",
+          "/images/afrodita-6.webp"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "bg": {
+    "title": "Народен враг, 2014",
+    "section": "drawings",
+    "order": 3,
+    "draft": false,
+    "narrow": true,
+    "card_image": "/images/enemy-1-1.webp",
+    "description": "Сценографска рисунка за представление с режисьор Крис Шарков",
+    "blocks": [
+      {
+        "type": "text",
+        "style": "description",
+        "text": "<p><em> режисьор Крис Шарков </em></p>"
+      },
+      {
+        "type": "text",
+        "style": "description",
+        "text": "<p>проект за сценография</p>"
+      },
+      {
+        "type": "text",
+        "style": "description",
+        "text": "<p></p>"
+      }
+    ],
+    "shared": [
+      {
+        "type": "gallery",
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "images": [
+          "/images/enemy-1-1.webp",
+          "/images/enemy-2-1.webp",
+          "/images/enemy-3.webp",
+          "/images/enemy-4.webp"
+        ]
+      }
+    ]
+  },
+  "en": {
+    "title": "An enemy of the people, 2014",
+    "description": "Scenography project for a performance, director Kris Sharkov",
+    "blocks": [
+      {
+        "type": "text",
+        "style": "description",
+        "text": "<p><em>director Kris Sharkov</em></p>"
+      },
+      {
+        "type": "text",
+        "style": "normal",
+        "text": "<p>scenography project </p>"
+      }
+    ],
+    "shared": [
+      {
+        "type": "gallery",
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "images": [
+          "/images/enemy-1-1.webp",
+          "/images/enemy-2-1.webp",
+          "/images/enemy-3.webp",
+          "/images/enemy-4.webp"
+        ]
+      }
+    ]
+  }
+}

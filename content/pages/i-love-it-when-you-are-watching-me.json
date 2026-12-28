@@ -1,0 +1,77 @@
+{
+  "bg": {
+    "title": "Обичам, когато ме гледаш",
+    "section": "stage",
+    "order": 2,
+    "draft": false,
+    "narrow": false,
+    "card_image": "/images/watch-1.webp",
+    "description": "Танцова работа на Жана Пенчева",
+    "blocks": [
+      {
+        "type": "heading",
+        "style": "normal",
+        "text": "Танцова работа на Жана Пенчева"
+      },
+      {
+        "type": "list",
+        "text": "<ul><li>Танц: Жана Пенчева</li><li>Музика: Цветан Момчилов</li><li>Светлинен дизайн и сцена: Ралица Тонева</li><li>Фото и видео документация: Гергели Офнер</li><li>Копродукция: Гараж Колектив, ICC и Жана Пенчева</li><li>С партньорството на Топлоцентрала, София</li><li>Weld, Стокхолм 2025</li></ul>"
+      },
+      {
+        "type": "text",
+        "style": "normal",
+        "text": "<p>“В „Обичам, когато ме гледаш“ танцувам соло в интимна връзка с тишината, музиката, танца, себе си и публиката, родена от желанието да отворя пространства на игрива интимност, където можеш да обитаваш и да се разтваряш в ефимерност. Мога лесно да се появявам и изчезвам, като същевременно винаги съм тук.<br/>\nВ „Обичам, когато ме гледаш“ празнувам това да бъда видяна и усетена в сурова ми уязвимост. Това кани възможност за провал и изгражда връзки чрез чувствени и деликатни взаимодействия”<br/>\nЖана Пенчева</p>"
+      }
+    ],
+    "shared": [
+      {
+        "type": "gallery",
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "images": [
+          "/images/watch-1.webp",
+          "/images/watch-2.webp",
+          "/images/watch-3.webp",
+          "/images/watch-4.webp",
+          "/images/watch-5.webp"
+        ]
+      }
+    ]
+  },
+  "en": {
+    "title": "I Love When You’re Watching Me",
+    "description": "a dance work by Zhana Penkova Pencheva",
+    "blocks": [
+      {
+        "type": "heading",
+        "style": "normal",
+        "text": "a dance work by Zhana Penkova Pencheva"
+      },
+      {
+        "type": "list",
+        "text": "<ul><li>Dance: Zhana Pencheva</li><li>Music: Tsvetan Momchilov</li><li>Light Design &amp; stage: Ralitsa Toneva</li><li>Photo &amp; Video Documentation: Gergely</li><li>Co-Production by Garage Collective, ICC and Zhana Pencheva.</li><li>With the partnership of Toplocentrala, Sofia</li><li>Weld, Stockholm 2025</li></ul>"
+      },
+      {
+        "type": "text",
+        "style": "normal",
+        "text": "<p>“In “ I Love When You’re Watching Me”, I dance solo in an intimate connection with silence, music, dance, myself, and the audience, born out of a desire to open spaces of playful intimacy, where you can dwell and dissolve in ephemerality. I can easily appear and disappear, while at the same time always being here.“\nZhana Pencheva</p>"
+      }
+    ],
+    "shared": [
+      {
+        "type": "gallery",
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "images": [
+          "/images/watch-1.webp",
+          "/images/watch-2.webp",
+          "/images/watch-3.webp",
+          "/images/watch-4.webp",
+          "/images/watch-5.webp"
+        ]
+      }
+    ]
+  }
+}

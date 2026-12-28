@@ -1,0 +1,89 @@
+{
+  "bg": {
+    "title": "Clusters",
+    "section": "video",
+    "order": 2,
+    "draft": false,
+    "narrow": false,
+    "card_image": "/images/clusters-1.jpg",
+    "description": "",
+    "blocks": [
+      {
+        "type": "text",
+        "style": "small",
+        "text": "<p>2016</p>"
+      },
+      {
+        "type": "text",
+        "style": "normal",
+        "text": "<p>Късометражно видео- рисуване под камера</p><p><em>В сътрудничество със Спартак Йорданов</em></p>"
+      },
+      {
+        "type": "columns",
+        "left": [
+          {
+            "type": "video",
+            "urls": [
+              "https://vimeo.com/164928013"
+            ]
+          }
+        ],
+        "right": []
+      }
+    ],
+    "shared": [
+      {
+        "type": "gallery",
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "images": [
+          "/images/clusters-1.jpg",
+          "/images/clusters-2.webp",
+          "/images/clusters-3.webp"
+        ]
+      }
+    ]
+  },
+  "en": {
+    "title": "Clusters",
+    "description": "",
+    "blocks": [
+      {
+        "type": "text",
+        "style": "small",
+        "text": "<p>2016</p>"
+      },
+      {
+        "type": "text",
+        "style": "normal",
+        "text": "<p>Short video- painting under camera</p><p><em> In collaboration with Spartak Yordanov</em></p>"
+      },
+      {
+        "type": "columns",
+        "left": [
+          {
+            "type": "video",
+            "urls": [
+              "https://vimeo.com/164928013"
+            ]
+          }
+        ],
+        "right": []
+      }
+    ],
+    "shared": [
+      {
+        "type": "gallery",
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "images": [
+          "/images/clusters-1.jpg",
+          "/images/clusters-2.webp",
+          "/images/clusters-3.webp"
+        ]
+      }
+    ]
+  }
+}

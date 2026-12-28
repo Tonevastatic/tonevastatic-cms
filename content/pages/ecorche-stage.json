@@ -1,0 +1,122 @@
+{
+  "bg": {
+    "title": "Екорше",
+    "section": "stage",
+    "order": 26,
+    "draft": false,
+    "narrow": false,
+    "card_image": "/images/B2.webp",
+    "description": "Tанцов пърформанс на Мирослав Йорданов и Валери Миленков",
+    "blocks": [
+      {
+        "type": "heading",
+        "style": "normal",
+        "text": "Tанцов пърформанс на Мирослав Йорданов и Валери Миленков"
+      },
+      {
+        "type": "list",
+        "text": "<ul><li>Участва: Валери Миленков</li><li>Костюм и светлинен дизайн: Ралица Тонева</li><li>Музика: Юрий Бонджуков</li><li>Снимки: Ненчо Балкански, Мирослав Йорданов, Ралица Тонева</li><li>the fridge, София, 2010</li></ul>"
+      },
+      {
+        "type": "text",
+        "style": "normal",
+        "text": "<p><em>Участия в Изложби:\n„Иновативният костюм на XXI век: следващото поколение“\nТеатрален музей А. А. Бахрушин, Москва</em></p>"
+      }
+    ],
+    "shared": [
+      {
+        "type": "gallery",
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "images": [
+          "/images/MG_7309.jpg",
+          "/images/MG_7317.webp",
+          "/images/MG_7332.webp",
+          "/images/MG_7337.webp",
+          "/images/MG_7341.webp",
+          "/images/MG_7342.webp",
+          "/images/MG_7348.webp",
+          "/images/MG_7355.webp",
+          "/images/MG_7358.webp",
+          "/images/MG_7363.webp",
+          "/images/MG_7368.webp",
+          "/images/MG_7372.webp",
+          "/images/MG_7373.webp",
+          "/images/MG_7463.webp",
+          "/images/MG_7529.webp",
+          "/images/MG_7568.webp",
+          "/images/B1.webp",
+          "/images/B2.webp",
+          "/images/m1.webp",
+          "/images/m2.webp",
+          "/images/m3.webp",
+          "/images/m4.webp",
+          "/images/m5.webp",
+          "/images/m6.webp",
+          "/images/m7.webp",
+          "/images/r1.webp",
+          "/images/r5.webp"
+        ]
+      }
+    ],
+    "url": "ecorche"
+  },
+  "en": {
+    "title": "Écorché",
+    "description": "Dance performance by Miroslav Jordanov and Valeri Milenkov",
+    "blocks": [
+      {
+        "type": "heading",
+        "style": "normal",
+        "text": "Dance performance by Miroslav Jordanov and Valeri Milenkov"
+      },
+      {
+        "type": "list",
+        "text": "<ul><li>Dance :Valeri Milenkov</li><li>Costume and light design by Ralitza Toneva</li><li>Music: Yuriy Bondzhukov</li><li>Photos by Nencho Balkansky, Miroslav Jordanov, Ralitza Toneva</li><li>the fridge, Sofia, 2010</li></ul>"
+      },
+      {
+        "type": "text",
+        "style": "normal",
+        "text": "<p><em>Exhibition participations: “Innovative costume of the 21st century: the next generation” A.A. Bakhrushin Theater Museum, Moscow</em></p>"
+      }
+    ],
+    "shared": [
+      {
+        "type": "gallery",
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "images": [
+          "/images/MG_7309.jpg",
+          "/images/MG_7317.webp",
+          "/images/MG_7332.webp",
+          "/images/MG_7337.webp",
+          "/images/MG_7341.webp",
+          "/images/MG_7342.webp",
+          "/images/MG_7348.webp",
+          "/images/MG_7355.webp",
+          "/images/MG_7358.webp",
+          "/images/MG_7363.webp",
+          "/images/MG_7368.webp",
+          "/images/MG_7372.webp",
+          "/images/MG_7373.webp",
+          "/images/MG_7463.webp",
+          "/images/MG_7529.webp",
+          "/images/MG_7568.webp",
+          "/images/B1.webp",
+          "/images/B2.webp",
+          "/images/m1.webp",
+          "/images/m2.webp",
+          "/images/m3.webp",
+          "/images/m4.webp",
+          "/images/m5.webp",
+          "/images/m6.webp",
+          "/images/m7.webp",
+          "/images/r1.webp",
+          "/images/r5.webp"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "artists_label_bg": "колеги артисти",
+  "artists_label_en": "fellow artists",
+  "artists": [
+    {
+      "name_bg": "Форс минор",
+      "name_en": "Force Mineure",
+      "url": "https://www.facebook.com/forcemineurebg"
+    },
+    {
+      "name_bg": "Emergency Theater",
+      "name_en": "Emergency Theater",
+      "url": "https://www.facebook.com/profile.php?id=100068320391391"
+    }
+  ],
+  "facebook": "https://www.facebook.com/profile.php?id=100031517552629",
+  "instagram": "https://www.instagram.com/ralitza.toneva",
+  "email": "contact@ralitzatoneva.com",
+  "show_upload": true
+}

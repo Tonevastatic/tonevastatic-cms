@@ -1,0 +1,48 @@
+{
+  "bg": {
+    "title": "3",
+    "section": "portraits",
+    "parent": "optimism",
+    "order": 3,
+    "draft": false,
+    "narrow": true,
+    "card_image": "/images/ff2-gallery.jpg",
+    "description": "",
+    "blocks": [],
+    "shared": [
+      {
+        "type": "gallery",
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "images": [
+          "/images/ff2-1.webp",
+          "/images/ff2-2.webp",
+          "/images/ff2-3.webp",
+          "/images/ff2-4.webp",
+          "/images/new-d4-600.webp"
+        ]
+      }
+    ]
+  },
+  "en": {
+    "title": "3",
+    "description": "",
+    "blocks": [],
+    "shared": [
+      {
+        "type": "gallery",
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "images": [
+          "/images/ff2-1.webp",
+          "/images/ff2-2.webp",
+          "/images/ff2-3.webp",
+          "/images/ff2-4.webp",
+          "/images/new-d4-600.webp"
+        ]
+      }
+    ]
+  }
+}

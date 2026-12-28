@@ -1,0 +1,89 @@
+{
+  "bg": {
+    "title": "Сестри",
+    "section": "stage",
+    "order": 27,
+    "draft": false,
+    "narrow": false,
+    "card_image": "/images/sestri-16.webp",
+    "description": "от Людмила Разумовска",
+    "blocks": [
+      {
+        "type": "heading",
+        "style": "normal",
+        "text": "от Людмила Разумовска"
+      },
+      {
+        "type": "list",
+        "text": "<ul><li>Режисьор: Василена Радева</li><li>Сценография и костюми: Ралица Тонева</li><li>Снимки: Христо Христов</li><li>Драматично-куклен театър Шумен, 2008</li></ul>"
+      }
+    ],
+    "shared": [
+      {
+        "type": "gallery",
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "images": [
+          "/images/sestri-4.webp",
+          "/images/sestri-2.webp",
+          "/images/sestri-7.webp",
+          "/images/sestri-3.webp",
+          "/images/sestri-5.webp",
+          "/images/sestri-1.jpg",
+          "/images/sestri-6.webp",
+          "/images/sestri-9.webp",
+          "/images/sestri-10.webp",
+          "/images/sestri-16.webp",
+          "/images/sestri-8.webp",
+          "/images/sestri-11.webp",
+          "/images/sestri-13.webp",
+          "/images/sestri-14.webp",
+          "/images/sestri-15.webp",
+          "/images/sestri-12.webp"
+        ]
+      }
+    ]
+  },
+  "en": {
+    "title": "Sisters",
+    "description": "by Ludmila Razumovska",
+    "blocks": [
+      {
+        "type": "heading",
+        "style": "normal",
+        "text": "by Ludmila Razumovska"
+      },
+      {
+        "type": "list",
+        "text": "<ul><li>Directed by Vasilena Radeva</li><li>Set and costume design by Ralitza Toneva</li><li>Photos by Hristo Hristov</li><li>Drama Puppet Theatre Shumen, 2008</li></ul>"
+      }
+    ],
+    "shared": [
+      {
+        "type": "gallery",
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "images": [
+          "/images/sestri-4.webp",
+          "/images/sestri-2.webp",
+          "/images/sestri-7.webp",
+          "/images/sestri-3.webp",
+          "/images/sestri-5.webp",
+          "/images/sestri-1.jpg",
+          "/images/sestri-6.webp",
+          "/images/sestri-9.webp",
+          "/images/sestri-10.webp",
+          "/images/sestri-16.webp",
+          "/images/sestri-8.webp",
+          "/images/sestri-11.webp",
+          "/images/sestri-13.webp",
+          "/images/sestri-14.webp",
+          "/images/sestri-15.webp",
+          "/images/sestri-12.webp"
+        ]
+      }
+    ]
+  }
+}

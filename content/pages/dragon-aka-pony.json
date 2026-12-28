@@ -1,0 +1,97 @@
+{
+  "bg": {
+    "title": "dragON aka PONY",
+    "section": "stage",
+    "order": 12,
+    "draft": false,
+    "narrow": false,
+    "card_image": "/images/Orlin-Ogn4jpg.webp",
+    "description": "",
+    "blocks": [
+      {
+        "type": "columns",
+        "left": [
+          {
+            "type": "video",
+            "urls": [
+              "https://vimeo.com/542345787"
+            ]
+          }
+        ],
+        "right": [
+          {
+            "type": "list",
+            "text": "<ul><li>Танц, хореография, изпълнение: Александър Георгиев, Жана Пенчева и Дарио Барето Дамас.</li><li>Музика: Цветан Момчилов.</li><li>Костюми, сценa: Ралица Тонева.</li><li>Графика: Гьорги Десподов.</li><li>Фотограф: Орлин Огнянов</li><li>Копродукция: Гараж Колектив, Brain Store Project и Nomad Dance Academy Slovenija.</li><li>ДНК, София 2020</li></ul>"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "style": "normal",
+        "text": "<p>dragON aka PONY е първата творба от проекта dragON – хореографска трилогия, съавторство на Александър Георгиев, Жана Пенчева и Дарио Барето Дамас (STEAM ROOM). Проектът изследва тялото на протеста и празника в drag сцените и тяхната връзка с танца и хореографията.</p><p>dragON aka PONY е хореографска творба, която представя игрално поле, заредено с множество танцови препратки от миналото и настоящето, идващи от Западна и Източна Европа, създавайки пространство на постоянен преход, разгръщаща интимност и разкриваща скромно съжителство. В рамките на съвременния поп, творбата възражда геометричната хореография през призмата на класицизма и използването на фолклора като ритуална форма. dragON aka PONY има малко от Айседора и много от MTV или VH1.</p><p><em>dragON aka PONY е номиниран за наградата ИКАР 2020 на Съюза на артистите в България в категория „Съвременен танц и пърформанс“.</em></p>"
+      }
+    ],
+    "shared": [
+      {
+        "type": "gallery",
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "images": [
+          "/images/OO13.webp",
+          "/images/Orlin-Ogn1.jpg",
+          "/images/Orlin-Ogn4jpg.webp",
+          "/images/87325007_4305710099455229_1946658171309260800_o.webp",
+          "/images/87373909_4305709709455268_1960779375238447104_o.webp",
+          "/images/88108983_4305709212788651_8306132236936151040_o.webp",
+          "/images/88166285_4305708386122067_2980262044164423680_o.webp"
+        ]
+      }
+    ]
+  },
+  "en": {
+    "title": "dragON aka PONY",
+    "description": "",
+    "blocks": [
+      {
+        "type": "columns",
+        "left": [
+          {
+            "type": "video",
+            "urls": [
+              "https://vimeo.com/542345787"
+            ]
+          }
+        ],
+        "right": [
+          {
+            "type": "list",
+            "text": "<ul><li>Dance, choreography, performance: Aleksandar Georgiev, Zhana Pencheva and Darío Barreto Damas aka STEAM ROOM.</li><li>Music: Tsvetan Momchilov.</li><li>Costumes, stage: Ralitza Toneva.</li><li>Graphics: Gjorgji Despodov.</li><li>Photos by: Orlin Ognyanov</li><li>Co-produced with: Garage Collective, Brain Store Project and Nomad Dance Academy Slovenija.</li><li>DNK, Sofia 2020</li></ul>"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "style": "normal",
+        "text": "<p>dragON aka PONY is the first work of the project dragON, a choreographic trilogy coauthored by Aleksandar Georgiev, Zhana Pencheva and Darío Barreto Damas, (aka STEAM ROOM). The project deals with the protest and celebration body in dragging scenes, exploring their relation within dance and choreography.</p><p>dragON aka PONY is a choreographic work that presents a playground charged with multiple dance references from the past and present arriving from Western and Eastern Europe, creating a space of constant transition, unfolding intimacy and exposing humble co-existence. Within a frame of contemporary POP, the work revives geometrical choreography through the prism of classicism and the usage of folklore as a ritualistic form. dragON aka PONY has a little bit of Isadora and a lot of MTV or VH1.</p><p><em>dragON aka PONY is nominated to IKAR prize 2020 of the Union of Artist in Bulgaria in the category “Contemporary Dance and Performance”</em></p>"
+      }
+    ],
+    "shared": [
+      {
+        "type": "gallery",
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "images": [
+          "/images/OO13.webp",
+          "/images/Orlin-Ogn1.jpg",
+          "/images/Orlin-Ogn4jpg.webp",
+          "/images/87325007_4305710099455229_1946658171309260800_o.webp",
+          "/images/87373909_4305709709455268_1960779375238447104_o.webp",
+          "/images/88108983_4305709212788651_8306132236936151040_o.webp",
+          "/images/88166285_4305708386122067_2980262044164423680_o.webp"
+        ]
+      }
+    ]
+  }
+}

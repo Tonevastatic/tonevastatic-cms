@@ -1,0 +1,127 @@
+{
+  "bg": {
+    "title": "Неон",
+    "section": "stage",
+    "order": 19,
+    "draft": false,
+    "narrow": false,
+    "card_image": "/images/neon-1.webp",
+    "description": "Бурлеска пърформанс",
+    "blocks": [
+      {
+        "type": "heading",
+        "style": "normal",
+        "text": "Бурлеска пърформанс"
+      },
+      {
+        "type": "columns",
+        "left": [
+          {
+            "type": "video",
+            "urls": [
+              "https://www.youtube.com/watch?v=EJZTQvWruf4"
+            ]
+          }
+        ],
+        "right": [
+          {
+            "type": "list",
+            "text": "<ul><li>Garage-collective : Ирена Цветанова, Александър Георгиев, Жана Пенчева</li><li>Сценография и костюми: Ралица Тонева</li><li>Снимки: Пламен Трифонов, JoroAranjoro</li><li>Университетски театър НБУ, София</li><li>ДНК, София, 2015</li></ul>"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "style": "normal",
+        "text": "<p>Сценично произведение, изпълнено през нощта, фасилитатор на поетични пространства, сестра на бурлеската и крехка и остра атмосфера на празненство и протест. … флирт, елитизъм, гротеска, съпротива, сарказъм и секс пара.</p><p>Номинация ИКАР 2016 за съвременен танц и пърформанс</p>"
+      }
+    ],
+    "shared": [
+      {
+        "type": "gallery",
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "images": [
+          "/images/neon-1.webp",
+          "/images/neon-2.webp",
+          "/images/neon-3.webp",
+          "/images/neon-4.webp",
+          "/images/neon-5.webp",
+          "/images/neon-6.webp",
+          "/images/neon-7.webp",
+          "/images/neon-8.webp",
+          "/images/neon-9.webp",
+          "/images/neon-10.webp",
+          "/images/neon-11.webp",
+          "/images/neon-12.webp",
+          "/images/neon-13.webp",
+          "/images/neon-14.webp",
+          "/images/neon-15.webp",
+          "/images/neon-16.webp",
+          "/images/neon-17.webp"
+        ]
+      }
+    ]
+  },
+  "en": {
+    "title": "Neon",
+    "description": "Burlesque performance",
+    "blocks": [
+      {
+        "type": "heading",
+        "style": "normal",
+        "text": "Burlesque performance"
+      },
+      {
+        "type": "columns",
+        "left": [
+          {
+            "type": "video",
+            "urls": [
+              "https://www.youtube.com/watch?v=EJZTQvWruf4"
+            ]
+          }
+        ],
+        "right": [
+          {
+            "type": "list",
+            "text": "<ul><li>By Garage-collective :Irena Tsvetanova, Aleksandar Georgiev, Zhana Pencheva</li><li>Set and costume design: Ralitza Toneva</li><li>Music: Emilian Gatsov- Elbi</li><li>Photos: Plamen Trifonov, JoroAranjoro</li><li>University Theatre NBU, Sofia</li><li>DNK, Sofia 2015</li></ul>"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "style": "normal",
+        "text": "<p>A stage work performed in the night, facilitator of poetic spaces, sister of burlesque and a fragile and edgy atmosphere of celebration and protest. …flirtyness, elitism, grotesque, resistance, sarcasm and sex steam.</p><p>Nomination Ikar 2016 for contemporary dance and performance</p>"
+      }
+    ],
+    "shared": [
+      {
+        "type": "gallery",
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "images": [
+          "/images/neon-1.webp",
+          "/images/neon-2.webp",
+          "/images/neon-3.webp",
+          "/images/neon-4.webp",
+          "/images/neon-5.webp",
+          "/images/neon-6.webp",
+          "/images/neon-7.webp",
+          "/images/neon-8.webp",
+          "/images/neon-9.webp",
+          "/images/neon-10.webp",
+          "/images/neon-11.webp",
+          "/images/neon-12.webp",
+          "/images/neon-13.webp",
+          "/images/neon-14.webp",
+          "/images/neon-15.webp",
+          "/images/neon-16.webp",
+          "/images/neon-17.webp"
+        ]
+      }
+    ]
+  }
+}

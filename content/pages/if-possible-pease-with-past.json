@@ -1,0 +1,141 @@
+{
+  "bg": {
+    "title": "Ако е възможен мир с миналото",
+    "section": "exhibition",
+    "order": 1,
+    "draft": false,
+    "narrow": false,
+    "card_image": "/images/Varna25_11.webp",
+    "description": "имерсивна инсталация на Ралица Тонева",
+    "blocks": [
+      {
+        "type": "heading",
+        "style": "normal",
+        "text": "имерсивна инсталация на Ралица Тонева"
+      },
+      {
+        "type": "columns",
+        "left": [
+          {
+            "type": "video",
+            "urls": [
+              "https://www.youtube.com/watch?v=pncN1Z0xDp8"
+            ]
+          }
+        ],
+        "right": [
+          {
+            "type": "text",
+            "style": "normal",
+            "text": "<p>Прожекция на архивни фото кадри на хора върху водна мъгла. Изображението се анимира от движението на ситните водни капки и лицата от миналото „оживяват“. Светлината се пречупва през миниатюрните призми на водата и при преминаване през завесата, картината се разлага спектрално. Създава се илюзия за обем и примитивна мъглива холограма . При преминаване водната мъгла докосва голата кожа и създава физическо усещане за тръпки и охлаждане .</p><p><br/>*Инсталацията е предвидена за горещ период от годината.</p><p>Екип:<br/>Техническа поддръжка: Сава Кисьов, ReBonkers<br/>Фото и видео: Клара Стоянова, Анабел Могадам</p>"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "style": "normal",
+        "text": "<p>Доколко паметта, която служи да ни дефинира идентичност е илюзорна - контролирана ре-анимация на фрагменти? Преживяваме ли реална актуализация на паметта или илюзионистичното краткосрочно сензорно облекчение е единствено възможно в нашата култура? Как отделяме виртуалното от реалното по отношение на репрезентацията, колко банално е удобството на илюзията? Инсталацията се занимава тематично с когнитивната амбивалентност и паметта като фундаментална градивна единица на реалността.<br/>*Фотографиите в прожекцията са личен архив</p><p>*Почетно споменаване – Буна.3 Форум за съвременно изкуство<br/>С финансовата подкрепа на Национален фонд „Култура“<br/>Партньори – Сдружение „Форс минор“, Emergency Theater, ReBonkers*</p>"
+      }
+    ],
+    "shared": [
+      {
+        "type": "gallery",
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "images": [
+          "/images/19s-1.webp",
+          "/images/20s-1.webp",
+          "/images/21s-1.jpg",
+          "/images/22s-1.webp",
+          "/images/23s-1.webp",
+          "/images/24s-1.webp",
+          "/images/26s-1.webp",
+          "/images/27s-1.webp",
+          "/images/28s-1.webp",
+          "/images/29s-1.webp",
+          "/images/30s-1.webp",
+          "/images/31s-1.webp",
+          "/images/33s-1.webp",
+          "/images/Varna25_11.webp",
+          "/images/Varna25_16.webp",
+          "/images/Varna25_19.webp",
+          "/images/Varna25_27.webp",
+          "/images/Varna25_28.webp",
+          "/images/Varna25_29.webp",
+          "/images/Varna25_30.webp",
+          "/images/Varna25_35.webp",
+          "/images/Varna25_36.webp",
+          "/images/Varna25_46.webp"
+        ]
+      }
+    ]
+  },
+  "en": {
+    "title": "If Possible a Peace with the Past",
+    "description": "immersive installation by Ralitza Toneva",
+    "blocks": [
+      {
+        "type": "heading",
+        "style": "normal",
+        "text": "immersive installation by Ralitza Toneva"
+      },
+      {
+        "type": "columns",
+        "left": [
+          {
+            "type": "video",
+            "urls": [
+              "https://www.youtube.com/watch?v=pncN1Z0xDp8"
+            ]
+          }
+        ],
+        "right": [
+          {
+            "type": "text",
+            "style": "normal",
+            "text": "<p>Projection of archival photos of people onto water mist. The images get animated by the movement of the tiny water drops and faces from the past come to life. The light is refracted through the miniature prisms of the water and when passing through the screen, the picture gets decomposed. An illusion of volume and a primitive misty hologram are created. When the spectator passes through the screen, the water mist touches the bare skin and creates a physical sensation of shivers and cooling that accompanies the illusion of touching the image.</p><p><br/>*The installation has a maximum impact in the hot period of the year due to its sensory effect.</p><p>Team:<br/>Technical support : Sava Kisiov, ReBonkers<br/>Photo &amp; video : Klara Stoyanova, Anabelle Moghadam</p>"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "style": "normal",
+        "text": "<p>To what extent is the memory that serves to define our identity illusory - a controlled re-animation of fragments? Is the process of actualization of memory real and palpable, or is just illusionistic short-term relief? How do we separate the virtual from the real, in terms or representation, how banal is the convenience of illusion? The installation thematically revolves around cognitive ambivalence and memory as a fundamental building unit of reality.<br/>*The photographs in the projection are personal archive.</p><p>*Honorable Mention at BUNA vol.3 - Forum for Contemporary Art<br/>With the financial support of National Culture Fund of Bulgaria<br/>partners- Association “Force Minor”, Emergency Theater, ReBonkers*</p>"
+      }
+    ],
+    "shared": [
+      {
+        "type": "gallery",
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "images": [
+          "/images/19s-1.webp",
+          "/images/20s-1.webp",
+          "/images/21s-1.jpg",
+          "/images/22s-1.webp",
+          "/images/23s-1.webp",
+          "/images/24s-1.webp",
+          "/images/26s-1.webp",
+          "/images/27s-1.webp",
+          "/images/28s-1.webp",
+          "/images/29s-1.webp",
+          "/images/30s-1.webp",
+          "/images/31s-1.webp",
+          "/images/33s-1.webp",
+          "/images/Varna25_11.webp",
+          "/images/Varna25_16.webp",
+          "/images/Varna25_19.webp",
+          "/images/Varna25_27.webp",
+          "/images/Varna25_28.webp",
+          "/images/Varna25_29.webp",
+          "/images/Varna25_30.webp",
+          "/images/Varna25_35.webp",
+          "/images/Varna25_36.webp",
+          "/images/Varna25_46.webp"
+        ]
+      }
+    ]
+  }
+}

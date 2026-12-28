@@ -1,0 +1,97 @@
+{
+  "bg": {
+    "title": "Хеда Габлер",
+    "section": "stage",
+    "order": 18,
+    "draft": false,
+    "narrow": false,
+    "card_image": "/images/hedda-3.jpg",
+    "description": "от Хенрик Ибсен",
+    "blocks": [
+      {
+        "type": "heading",
+        "style": "normal",
+        "text": "от Хенрик Ибсен"
+      },
+      {
+        "type": "list",
+        "text": "<ul><li>Режисьор: Крис Шарков</li><li>Сценография: Ралица Тонева</li><li>Kостюми: Илияна Кънчева</li><li>Снимки: Славян Костов, Ралица Тонева</li><li>Драматично-куклен театър „Иван Димов“, Хасково, 2016</li></ul>"
+      }
+    ],
+    "shared": [
+      {
+        "type": "gallery",
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "images": [
+          "/images/hedda-1.webp",
+          "/images/hedda-2.webp",
+          "/images/hedda-3.jpg",
+          "/images/hedda-4.webp",
+          "/images/hedda-5.webp",
+          "/images/hedda-6.webp",
+          "/images/hedda-7.webp",
+          "/images/hedda-8.webp",
+          "/images/hedda-9.webp",
+          "/images/hedda-10.webp",
+          "/images/hedda-11.webp",
+          "/images/hedda-12.webp",
+          "/images/hedda-13.webp",
+          "/images/hedda-14.webp",
+          "/images/hedda-15.webp",
+          "/images/hedda-16.webp",
+          "/images/hedda-17.webp",
+          "/images/hedda-18.webp",
+          "/images/hedda-19.webp",
+          "/images/hedda-20.webp"
+        ]
+      }
+    ]
+  },
+  "en": {
+    "title": "Hedda Gabler",
+    "description": "by Henrik Ibsen",
+    "blocks": [
+      {
+        "type": "heading",
+        "style": "normal",
+        "text": "by Henrik Ibsen"
+      },
+      {
+        "type": "list",
+        "text": "<ul><li>Directed by Kris Sharkov</li><li>Set design Ralitza Toneva</li><li>Costume design Iliyana Kancheva</li><li>Photos by Slavyan Kostov, Ralitza Toneva</li><li>Drama and Puppet Theatre “Ivan Dimov, Haskovo, 2016</li></ul>"
+      }
+    ],
+    "shared": [
+      {
+        "type": "gallery",
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "images": [
+          "/images/hedda-1.webp",
+          "/images/hedda-2.webp",
+          "/images/hedda-3.jpg",
+          "/images/hedda-4.webp",
+          "/images/hedda-5.webp",
+          "/images/hedda-6.webp",
+          "/images/hedda-7.webp",
+          "/images/hedda-8.webp",
+          "/images/hedda-9.webp",
+          "/images/hedda-10.webp",
+          "/images/hedda-11.webp",
+          "/images/hedda-12.webp",
+          "/images/hedda-13.webp",
+          "/images/hedda-14.webp",
+          "/images/hedda-15.webp",
+          "/images/hedda-16.webp",
+          "/images/hedda-17.webp",
+          "/images/hedda-18.webp",
+          "/images/hedda-19.webp",
+          "/images/hedda-20.webp"
+        ]
+      }
+    ]
+  }
+}

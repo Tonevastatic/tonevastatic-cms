@@ -1,0 +1,10 @@
+{
+  "bg": {
+    "title": "Рисунки",
+    "order": 5,
+    "hidden": false
+  },
+  "en": {
+    "title": "Drawings"
+  }
+}

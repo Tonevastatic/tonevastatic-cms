@@ -1,0 +1,10 @@
+{
+  "bg": {
+    "title": "Изложби",
+    "order": 1,
+    "hidden": false
+  },
+  "en": {
+    "title": "Exhibitions"
+  }
+}

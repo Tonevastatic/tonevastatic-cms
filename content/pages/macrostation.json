@@ -1,0 +1,135 @@
+{
+  "bg": {
+    "title": "МакроСтанция",
+    "section": "video",
+    "order": 6,
+    "draft": false,
+    "narrow": false,
+    "card_image": "/images/macrostation-cover-1024x768.jpg",
+    "description": "аудио-визуален пърформанс",
+    "blocks": [
+      {
+        "type": "heading",
+        "style": "subtitle",
+        "text": "аудио-визуален пърформанс"
+      },
+      {
+        "type": "list",
+        "text": "<ul><li>визия – Спартак Йорданов, Ралица Тонева</li><li>звук – Венцислав Диков</li></ul>"
+      },
+      {
+        "type": "video",
+        "urls": [
+          "https://vimeo.com/53973196",
+          "https://vimeo.com/54029733",
+          "https://vimeo.com/54907223",
+          "https://vimeo.com/54910563",
+          "https://vimeo.com/53979756",
+          "https://vimeo.com/40987195"
+        ]
+      },
+      {
+        "type": "text",
+        "style": "normal",
+        "text": "<p>Macrostation е аудио-визуален проект, фокусиран върху живото взаимодействие между звук и образ. Той изследва динамичната връзка между двете медии, създавайки постоянно развиващи се композиции, в които всеки елемент реагира на другия. Чрез комбиниране на дигитални медии с живо изпълнение, Macrostation усилва акта на създаване на образ и звуков експеримент, превръщайки ги в потапящо, непрекъснато променящо се изживяване.</p>"
+      }
+    ],
+    "shared": [
+      {
+        "type": "gallery",
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "images": [
+          "/images/macrostation-1.webp",
+          "/images/macrostation-2.webp",
+          "/images/macrostation-3.webp",
+          "/images/macrostation-4.webp",
+          "/images/macrostation-5.webp",
+          "/images/macrostation-6.webp",
+          "/images/macrostation-7.webp",
+          "/images/macrostation-8.webp",
+          "/images/macrostation-9.webp",
+          "/images/macrostation-10.webp",
+          "/images/macrostation-11.webp",
+          "/images/macrostation-12.webp",
+          "/images/macrostation-13.webp",
+          "/images/macrostation-14.webp",
+          "/images/macrostation-15.webp",
+          "/images/macrostation-16.webp",
+          "/images/macrostation-17.webp",
+          "/images/macrostation-18.webp",
+          "/images/macrostation-19.webp",
+          "/images/macrostation-20.webp",
+          "/images/macrostation-21.webp",
+          "/images/macrostation-22.webp",
+          "/images/macrostation-23.webp"
+        ]
+      }
+    ]
+  },
+  "en": {
+    "title": "MacroStation",
+    "description": "audio-visual performance",
+    "blocks": [
+      {
+        "type": "heading",
+        "style": "subtitle",
+        "text": "audio-visual performance"
+      },
+      {
+        "type": "list",
+        "text": "<ul><li>vision - Spartak Yordanov, Ralitza Toneva</li><li>sound - Ventzislav Dikov</li></ul>"
+      },
+      {
+        "type": "video",
+        "urls": [
+          "https://vimeo.com/53973196",
+          "https://vimeo.com/54029733",
+          "https://vimeo.com/54907223",
+          "https://vimeo.com/54910563",
+          "https://vimeo.com/53979756",
+          "https://vimeo.com/40987195"
+        ]
+      },
+      {
+        "type": "text",
+        "style": "normal",
+        "text": "<p>Macrostation is an audio- visual project, which is based on the live interaction of sound and vision.It explores the process of reaction between the two media and creates constantly evolving audiovisual compositions. Digital media combines with live performance to magnify the act of image creation and sound experiment.</p>"
+      }
+    ],
+    "shared": [
+      {
+        "type": "gallery",
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "images": [
+          "/images/macrostation-1.webp",
+          "/images/macrostation-2.webp",
+          "/images/macrostation-3.webp",
+          "/images/macrostation-4.webp",
+          "/images/macrostation-5.webp",
+          "/images/macrostation-6.webp",
+          "/images/macrostation-7.webp",
+          "/images/macrostation-8.webp",
+          "/images/macrostation-9.webp",
+          "/images/macrostation-10.webp",
+          "/images/macrostation-11.webp",
+          "/images/macrostation-12.webp",
+          "/images/macrostation-13.webp",
+          "/images/macrostation-14.webp",
+          "/images/macrostation-15.webp",
+          "/images/macrostation-16.webp",
+          "/images/macrostation-17.webp",
+          "/images/macrostation-18.webp",
+          "/images/macrostation-19.webp",
+          "/images/macrostation-20.webp",
+          "/images/macrostation-21.webp",
+          "/images/macrostation-22.webp",
+          "/images/macrostation-23.webp"
+        ]
+      }
+    ]
+  }
+}

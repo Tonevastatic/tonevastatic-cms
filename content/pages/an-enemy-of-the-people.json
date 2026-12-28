@@ -1,0 +1,105 @@
+{
+  "bg": {
+    "title": "Народен враг",
+    "section": "stage",
+    "order": 21,
+    "draft": false,
+    "narrow": false,
+    "card_image": "/images/enemy-4-1.webp",
+    "description": "от Хенрик Ибсен",
+    "blocks": [
+      {
+        "type": "heading",
+        "style": "normal",
+        "text": "от Хенрик Ибсен"
+      },
+      {
+        "type": "columns",
+        "left": [
+          {
+            "type": "video",
+            "urls": [
+              "https://www.youtube.com/watch?v=hAsMGpdMp30"
+            ]
+          }
+        ],
+        "right": [
+          {
+            "type": "list",
+            "text": "<ul><li>театрален спектакъл</li><li>режисьор: Крис Шарков</li><li>Драматично-куклен театър \"Иван Радоев\", Плевен, 2014</li><li>снимки: Георги Енчев, Крис Шарков</li><li>сценография и костюми: Ралица Тонева</li></ul>"
+          }
+        ]
+      }
+    ],
+    "shared": [
+      {
+        "type": "gallery",
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "images": [
+          "/images/enemy-1.webp",
+          "/images/enemy-2.webp",
+          "/images/enemy-3-1.webp",
+          "/images/enemy-4-1.webp",
+          "/images/enemy-5.webp",
+          "/images/enemy-6.webp",
+          "/images/enemy-7.webp",
+          "/images/enemy-4.webp",
+          "/images/enemy-3.webp",
+          "/images/enemy-2-1.webp",
+          "/images/enemy-1-1.webp"
+        ]
+      }
+    ]
+  },
+  "en": {
+    "title": "An Enemy of the People",
+    "description": "by Henrik Ibsen",
+    "blocks": [
+      {
+        "type": "heading",
+        "style": "normal",
+        "text": "by Henrik Ibsen"
+      },
+      {
+        "type": "columns",
+        "left": [
+          {
+            "type": "video",
+            "urls": [
+              "https://www.youtube.com/watch?v=hAsMGpdMp30"
+            ]
+          }
+        ],
+        "right": [
+          {
+            "type": "list",
+            "text": "<ul><li>theatre performance</li><li>directed by Kris Sharkov</li><li>Drama and Puppet Theatre \"Ivan Radoev\", Pleven, 2014</li><li>photos by: Georgi Enchev, Kris Sharkov</li><li>Set and costume design: Ralitza Toneva</li></ul>"
+          }
+        ]
+      }
+    ],
+    "shared": [
+      {
+        "type": "gallery",
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "images": [
+          "/images/enemy-1.webp",
+          "/images/enemy-2.webp",
+          "/images/enemy-3-1.webp",
+          "/images/enemy-4-1.webp",
+          "/images/enemy-5.webp",
+          "/images/enemy-6.webp",
+          "/images/enemy-7.webp",
+          "/images/enemy-4.webp",
+          "/images/enemy-3.webp",
+          "/images/enemy-2-1.webp",
+          "/images/enemy-1-1.webp"
+        ]
+      }
+    ]
+  }
+}

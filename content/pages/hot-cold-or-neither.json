@@ -1,0 +1,89 @@
+{
+  "bg": {
+    "title": "Топло, студено или нито едно от двете",
+    "section": "exhibition",
+    "order": 2,
+    "draft": false,
+    "narrow": true,
+    "card_image": "/images/3s_1.webp",
+    "description": "стъкло, клони, коприна, процесорен вентилатор, диодно осветление",
+    "blocks": [
+      {
+        "type": "heading",
+        "style": "normal",
+        "text": "стъкло, клони, коприна, процесорен вентилатор, диодно осветление"
+      },
+      {
+        "type": "video",
+        "urls": [
+          "https://www.youtube.com/watch?v=Adu-dfjqC2k"
+        ]
+      },
+      {
+        "type": "text",
+        "style": "normal",
+        "text": "<p>Когато стъклата са счупени, формата им става неправилна и ги връща една крачка към природата, копие на която са. Меките разклонения и фаланги на ореховите клони имитират линиите на натрошеното стъкло, или по-скоро е обратното. Кога се появява подобието? Бутафорният копринен огън е наивен прародител на екрана. В зоната на периферното зрение тази частична сензорна заблуда работи, независимо от трогателната си несъстоятелност.</p><p><em>Буна.3 Форум за съвременно изкуство\nС финансовата подкрепа на Национален фонд „Култура“\nПартньори – Сдружение „Форс минор“, Emergency Theater, ReBonkers</em></p>"
+      }
+    ],
+    "shared": [
+      {
+        "type": "gallery",
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "images": [
+          "/images/3s_1.webp",
+          "/images/5s_1.webp",
+          "/images/6Vs_1.webp",
+          "/images/8s_1.webp",
+          "/images/9s_1.webp",
+          "/images/10s_1.webp",
+          "/images/11s_1.webp",
+          "/images/14s_1.webp",
+          "/images/15s_1.webp"
+        ]
+      }
+    ]
+  },
+  "en": {
+    "title": "Hot, Cold or Neither",
+    "description": "Found glass, silk, processor ventilator, wood, led lights",
+    "blocks": [
+      {
+        "type": "heading",
+        "style": "normal",
+        "text": "Found glass, silk, processor ventilator, wood, led lights"
+      },
+      {
+        "type": "video",
+        "urls": [
+          "https://www.youtube.com/watch?v=Adu-dfjqC2k"
+        ]
+      },
+      {
+        "type": "text",
+        "style": "normal",
+        "text": "<p>When glass is broken, its shape becomes irregular and takes it one step back to nature, of which it is a copy. The soft branches and phalanges of the walnut branches imitate the lines of broken glass, or rather the reverse. When does the resemblance appear? The fake silk fire is a naive ancestor of the screen. In the zone of peripheral vision this partial sensory illusion works, despite its poignant deficiency.</p><p><em>Presented at BUNA vol.3 - Forum for Contemporary Art\nWith the financial support of National Culture Fund of Bulgaria\npartners- Association “Force Minor”, Emergency Theater, ReBonkers</em></p>"
+      }
+    ],
+    "shared": [
+      {
+        "type": "gallery",
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "images": [
+          "/images/3s_1.webp",
+          "/images/5s_1.webp",
+          "/images/6Vs_1.webp",
+          "/images/8s_1.webp",
+          "/images/9s_1.webp",
+          "/images/10s_1.webp",
+          "/images/11s_1.webp",
+          "/images/14s_1.webp",
+          "/images/15s_1.webp"
+        ]
+      }
+    ]
+  }
+}

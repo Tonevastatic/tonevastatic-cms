@@ -1,0 +1,261 @@
+/**
+ * Builds the whole website into _site/ from the content files.
+ *
+ *   content/pages/*.json      pages (Bulgarian and English in one file)
+ *   content/sections/*.json   menu sections
+ *   content/settings/*.json   home page, footer, contact, descriptions
+ *   images/                   uploaded pictures (full size)
+ *
+ * Every run builds every page, so menus, section pages and the home page
+ * always match the content. Smaller copies of the pictures are kept in
+ * .cache/images between runs, so only new pictures are resized.
+ *
+ * Run: npm run build      (GitHub does this after every save in the editor)
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import sharp from 'sharp';
+import * as t from './templates.mjs';
+
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const OUT = path.join(ROOT, '_site');
+const CACHE = path.join(ROOT, '.cache', 'images');
+const LANGS = ['bg', 'en'];
+const WIDTHS = [300, 768, 1024, 1536, 2048]; // smaller copies for srcset
+const FULL = 2560; // the viewer's picture is at most this wide
+const problems = [];
+
+/* ------------------------------------------------------------ content */
+
+const readJson = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
+const readFolder = (folder) =>
+  fs.existsSync(folder)
+    ? fs.readdirSync(folder).filter((f) => f.endsWith('.json')).map((f) => ({ slug: f.slice(0, -5), ...readJson(path.join(folder, f)) }))
+    : [];
+const setting = (name) => {
+  const file = path.join(ROOT, 'content', 'settings', name + '.json');
+  return fs.existsSync(file) ? readJson(file) : {};
+};
+
+/** A page or section in one language: that language's fields over the shared ones. */
+function inLang(entry, lang) {
+  const base = entry.bg || {};
+  const own = entry[lang] || {};
+  return { ...base, ...own, slug: entry.slug, lang, hasLang: lang === 'bg' || Boolean(own.title) };
+}
+
+const sections = readFolder(path.join(ROOT, 'content', 'sections'))
+  .filter((s) => !s.bg?.hidden)
+  .sort((a, b) => (a.bg?.order ?? 999) - (b.bg?.order ?? 999));
+const sectionSlugs = new Set(sections.map((s) => s.slug));
+const allPages = readFolder(path.join(ROOT, 'content', 'pages'));
+const bySlug = new Map(allPages.map((p) => [p.slug, p]));
+
+/** Published pages: not drafts, in a visible section, and every parent published too. */
+function published(page, seen = new Set()) {
+  const b = page.bg || {};
+  if (b.draft || !sectionSlugs.has(b.section) || seen.has(page.slug)) return false;
+  if (!b.parent) return true;
+  const parent = bySlug.get(b.parent);
+  if (!parent) {
+    problems.push(`${page.slug}: its series "${b.parent}" does not exist; shown in its section instead`);
+    return true;
+  }
+  return published(parent, new Set([...seen, page.slug]));
+}
+const pages = allPages.filter((p) => published(p));
+const childrenOf = (slug) =>
+  pages.filter((p) => (p.bg.parent || null) === slug && (slug || true)).sort((a, b) => (a.bg.order ?? 999) - (b.bg.order ?? 999));
+
+/* ------------------------------------------------------------ addresses */
+
+/** Folder of a page, e.g. ['stage', 'medea'] or ['portraits', 'optimism', 'o-01']. */
+function pagePath(page) {
+  const b = page.bg;
+  const own = b.url || page.slug;
+  if (b.parent && bySlug.get(b.parent) && pages.includes(bySlug.get(b.parent))) return [...pagePath(bySlug.get(b.parent)), own];
+  return [b.section, own];
+}
+const urls = {
+  home: (lang) => `${lang}/`,
+  section: (lang, slug) => `${lang}/${slug}/`,
+  page: (lang, page) => `${lang}/${pagePath(page).join('/')}/`,
+  contact: (lang) => `${lang}/contact/`,
+};
+/** Link from one page's folder to another's, like "../../stage/index.html". */
+function link(from, to) {
+  if (/^(https?:|mailto:)/.test(to)) return to;
+  const rel = path.posix.relative(path.posix.dirname(from + 'x'), to);
+  return (to.endsWith('/') ? (rel ? rel + '/' : '') + 'index.html' : rel) || 'index.html';
+}
+
+/* ------------------------------------------------------------ pictures */
+
+const imageCache = new Map();
+fs.mkdirSync(CACHE, { recursive: true });
+
+/** Smaller copies of a picture; returns its sizes and addresses (from the site root). */
+async function picture(src) {
+  if (!src) return null;
+  if (imageCache.has(src)) return imageCache.get(src);
+  const file = path.join(ROOT, src.replace(/^\//, ''));
+  if (!fs.existsSync(file)) {
+    problems.push(`missing picture ${src}`);
+    imageCache.set(src, null);
+    return null;
+  }
+  const data = fs.readFileSync(file);
+  const hash = crypto.createHash('sha1').update(data).digest('hex').slice(0, 10);
+  const ext = path.extname(file).toLowerCase();
+  const outExt = ext === '.png' || ext === '.gif' ? '.webp' : ext === '.jpeg' ? '.jpg' : ext;
+  const stem = path.basename(file, path.extname(file));
+  const meta = await sharp(data).rotate().metadata();
+  let { width, height } = meta;
+  if (meta.orientation >= 5) [width, height] = [height, width];
+  const make = async (w) => {
+    const name = w ? `${stem}-${w}${outExt}` : `${stem}${outExt}`;
+    const cached = path.join(CACHE, `${hash}-${name}`);
+    if (!fs.existsSync(cached)) {
+      let img = sharp(data).rotate();
+      if (w) img = img.resize({ width: w });
+      else if (width > FULL || height > FULL) img = img.resize({ width: FULL, height: FULL, fit: 'inside' });
+      img = outExt === '.webp' ? img.webp({ quality: 85 }) : img.jpeg({ quality: 85, mozjpeg: true });
+      await img.toFile(cached);
+    }
+    fs.mkdirSync(path.join(OUT, 'images'), { recursive: true });
+    fs.copyFileSync(cached, path.join(OUT, 'images', name));
+    return `images/${name}`;
+  };
+  const sizes = [];
+  for (const w of WIDTHS) if (w < width) sizes.push({ w, h: Math.round((height * w) / width), url: await make(w) });
+  const full = { w: Math.min(width, FULL), h: Math.round((height * Math.min(width, FULL)) / width), url: await make(0) };
+  if (width > FULL) { full.w = width >= height ? FULL : Math.round((width * FULL) / height); full.h = width >= height ? Math.round((height * FULL) / width) : FULL; }
+  const result = {
+    width, height, ratio: height / width, full,
+    sizes: [...sizes, full],
+    /** The copy closest to a given width (at least that wide when there is one). */
+    pick(w) { return this.sizes.find((s) => s.w >= w) || this.sizes[this.sizes.length - 1]; },
+  };
+  imageCache.set(src, result);
+  return result;
+}
+
+/* ------------------------------------------------------------ writing */
+
+let written = 0;
+function write(rel, html) {
+  const file = path.join(OUT, rel.endsWith('/') ? rel + 'index.html' : rel);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, html.replace(/\u2014/g, '-')); // no long dashes on this site
+  written++;
+}
+
+function copyDir(from, to) {
+  fs.mkdirSync(to, { recursive: true });
+  for (const f of fs.readdirSync(from, { withFileTypes: true })) {
+    if (f.isDirectory()) copyDir(path.join(from, f.name), path.join(to, f.name));
+    else fs.copyFileSync(path.join(from, f.name), path.join(to, f.name));
+  }
+}
+
+/* ------------------------------------------------------------ build */
+
+async function build() {
+  fs.rmSync(OUT, { recursive: true, force: true });
+  fs.mkdirSync(OUT, { recursive: true });
+  copyDir(path.join(ROOT, 'site', 'assets'), path.join(OUT, 'assets'));
+  copyDir(path.join(ROOT, 'site', 'fonts'), path.join(OUT, 'fonts'));
+  fs.copyFileSync(path.join(ROOT, 'site', 'style.css'), path.join(OUT, 'style.css'));
+  if (fs.existsSync(path.join(ROOT, 'admin'))) copyDir(path.join(ROOT, 'admin'), path.join(OUT, 'admin'));
+  fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
+  if (fs.existsSync(path.join(ROOT, 'CNAME'))) fs.copyFileSync(path.join(ROOT, 'CNAME'), path.join(OUT, 'CNAME'));
+
+  const footer = setting('footer');
+  const site = setting('site');
+  const home = setting('home');
+  const contact = setting('contact');
+  const repo = process.env.GITHUB_REPOSITORY || setting('site').repo || '';
+  const version = (fs.existsSync(path.join(ROOT, 'site', 'style.css')) ? crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, 'site', 'style.css'))).digest('hex').slice(0, 8) : '1');
+
+  for (const lang of LANGS) {
+    const ctx = { lang, t: t.words[lang], footer, repo, version, link, urls, picture };
+
+    /** Everything shared by all pages of this language: header and footer. */
+    const frame = (here, title, body, { description, image, translations, home: isHome } = {}) =>
+      t.page({
+        ...ctx, here, title, body, isHome,
+        description: description || site['description_' + lang] || '',
+        image,
+        menu: sections.map((s) => ({ href: urls.section(lang, s.slug), title: inLang(s, lang).title })),
+        translations,
+        contactHref: urls.contact(lang),
+      });
+
+    // ---- home page
+    const featured = home.featured && bySlug.get(home.featured);
+    let feature = '';
+    if (home.featured && !(featured && pages.includes(featured))) problems.push(`home page: the chosen page "${home.featured}" is not published`);
+    if (featured && pages.includes(featured)) {
+      const f = inLang(featured, lang);
+      const img = await picture(home.image || f.card_image);
+      feature = t.homeFeature({ ...ctx, here: urls.home(lang), href: urls.page(lang, featured), title: f.title, img });
+    }
+    write(urls.home(lang), frame(urls.home(lang), t.words[lang].name, feature, {
+      home: true,
+      translations: Object.fromEntries(LANGS.map((l) => [l, urls.home(l)])),
+    }));
+
+    // ---- contact page
+    const c = contact[lang] || {};
+    write(urls.contact(lang), frame(urls.contact(lang), c.title || t.words[lang].contact, t.contact({ ...ctx, title: c.title || t.words[lang].contact, text: c.text || '', email: footer.email || '' }), {
+      translations: Object.fromEntries(LANGS.map((l) => [l, urls.contact(l)])),
+    }));
+
+    // ---- sections
+    for (const s of sections) {
+      const here = urls.section(lang, s.slug);
+      const list = childrenOf(null).filter((p) => p.bg.section === s.slug && inLang(p, lang).hasLang);
+      const cards = await t.cards({ ...ctx, here, items: await Promise.all(list.map(async (p) => ({ href: urls.page(lang, p), title: inLang(p, lang).title, img: await picture(p.bg.card_image) }))) });
+      const intro = inLang(s, lang).intro || '';
+      write(here, frame(here, inLang(s, lang).title, t.sectionPage({ title: inLang(s, lang).title, intro, cards, empty: !list.length && !intro, words: t.words[lang] }), {
+        translations: Object.fromEntries(LANGS.map((l) => [l, urls.section(l, s.slug)])),
+      }));
+    }
+
+    // ---- pages
+    for (const page of pages) {
+      const p = inLang(page, lang);
+      if (!p.hasLang) continue; // no English yet: only the Bulgarian page is published
+      const here = urls.page(lang, page);
+      const section = sections.find((s) => s.slug === page.bg.section);
+      const chain = []; // series the page is in, outermost first
+      for (let up = page.bg.parent && bySlug.get(page.bg.parent); up && pages.includes(up); up = up.bg.parent && bySlug.get(up.bg.parent)) chain.unshift(up);
+      const crumbs = [{ href: urls.section(lang, section.slug), title: inLang(section, lang).title }, ...chain.map((u) => ({ href: urls.page(lang, u), title: inLang(u, lang).title }))];
+      const kids = childrenOf(page.slug).filter((k) => inLang(k, lang).hasLang);
+      const cards = kids.length
+        ? await t.cards({ ...ctx, here, items: await Promise.all(kids.map(async (k) => ({ href: urls.page(lang, k), title: inLang(k, lang).title, img: await picture(k.bg.card_image) }))) })
+        : '';
+      const blocks = [...(p.blocks || []), ...(page.bg.shared || [])];
+      const body = await t.postPage({ ...ctx, here, title: p.title, blocks, crumbs, narrow: Boolean(page.bg.narrow), cards, series: kids.length > 0 });
+      const card = await picture(page.bg.card_image);
+      write(here, frame(here, p.title, body, {
+        description: p.description,
+        image: card ? card.pick(1024).url : '',
+        translations: Object.fromEntries(LANGS.map((l) => [l, inLang(page, l).hasLang ? urls.page(l, page) : urls.section(l, section.slug)])),
+      }));
+    }
+  }
+
+  // ---- the site's root address goes to the Bulgarian home page
+  write('index.html', t.redirect('bg/', t.words.bg.name));
+  write('404.html', t.notFound());
+
+  console.log(`Built ${written} pages, ${imageCache.size} pictures.`);
+  if (problems.length) console.log('Check:\n  ' + [...new Set(problems)].join('\n  '));
+}
+
+build().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});

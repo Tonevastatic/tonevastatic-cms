@@ -1,0 +1,53 @@
+{
+  "bg": {
+    "title": "Екорше, 2010",
+    "section": "drawings",
+    "order": 4,
+    "draft": false,
+    "narrow": true,
+    "card_image": "/images/4c.jpg",
+    "description": "Дизайн на костюм за представление на Мирослав Йорданов",
+    "blocks": [
+      {
+        "type": "text",
+        "style": "description",
+        "text": "<p>Дизайн на костюм за представление на Мирослав Йорданов</p>"
+      }
+    ],
+    "shared": [
+      {
+        "type": "gallery",
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "images": [
+          "/images/4c.jpg",
+          "/images/3c.webp"
+        ]
+      }
+    ]
+  },
+  "en": {
+    "title": "Écorché, 2010",
+    "description": "Costume design for a performance by Miroslav Yordanov",
+    "blocks": [
+      {
+        "type": "text",
+        "style": "description",
+        "text": "<p>Costume design for a performance by Miroslav Yordanov</p>"
+      }
+    ],
+    "shared": [
+      {
+        "type": "gallery",
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "images": [
+          "/images/4c.jpg",
+          "/images/3c.webp"
+        ]
+      }
+    ]
+  }
+}

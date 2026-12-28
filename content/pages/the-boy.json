@@ -1,0 +1,109 @@
+{
+  "bg": {
+    "title": "Момчето от последния чин",
+    "section": "stage",
+    "order": 15,
+    "draft": false,
+    "narrow": false,
+    "card_image": "/images/the-boy-cover.jpg",
+    "description": "",
+    "blocks": [
+      {
+        "type": "columns",
+        "left": [
+          {
+            "type": "video",
+            "urls": [
+              "https://vimeo.com/249576761"
+            ]
+          }
+        ],
+        "right": [
+          {
+            "type": "list",
+            "text": "<ul><li>Участват: Стефан Вълдобрев, Боряна Братоева, Димитър Николов, Димитър Банчев, Симеон Алексиев, Красимира Кузманова</li><li>сценография и костюми Ралица Тонева</li><li>музика Асен Аврамов</li><li>видео дизайн Петко Танчев</li><li>фотограф Георги Вачев</li><li>дизайн плакат Явор Димитров</li><li>трейлър Георги Вачев и Явор Димитров</li></ul>"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "style": "normal",
+        "text": "<p>Награда „Пловдив 2018“ в раздел „Театър“ за екипа на спектакъла „Момчето от последния чин“</p><p>“Хората имат нужда някой да им разправя истории. Без разкази животът нищо не струва.”\n“Изкуството трябва да озарява света, не да подхранва хаоса.”</p><p>МОМЧЕТО ОТ ПОСЛЕДНИЯ ЧИН\nот Хуан Майорга, превод Нева Мичева</p><p>Херман е учител по литература, който започва да носи вкъщи и да чете на съпругата си домашните на своя талантлив ученик Клаудио. Проблемът е, че всяко от съчиненията е всъщност “документално”. Клаудио е обсебен от нормалния живот на семейството на съученика си Рафаел Артола и под предлог, че ще си помагат взаимно в ученето, прониква в дома му, откъдето пише все по-обезпокоителни “хроники”. Докато манипулаторът Клаудио от гост постепенно се превръща във фактор за семейство Артола, а Херман се изживява като откривател на таланти, останалите герои в тази история преминават през необратими душевни трансформации.</p>"
+      }
+    ],
+    "shared": [
+      {
+        "type": "gallery",
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "images": [
+          "/images/the-boy-cover.jpg",
+          "/images/the-boy-1.webp",
+          "/images/the-boy-2.webp",
+          "/images/the-boy-5.webp",
+          "/images/the-boy-3.webp",
+          "/images/the-boy-4.webp",
+          "/images/the-boy-6.webp",
+          "/images/the-boy-7.webp",
+          "/images/the-boy-8.webp",
+          "/images/the-boy-9.webp",
+          "/images/the-boy-10.webp",
+          "/images/the-boy-11.webp",
+          "/images/new-6a9a9630.webp"
+        ]
+      }
+    ]
+  },
+  "en": {
+    "title": "The Boy in the Last Row",
+    "description": "",
+    "blocks": [
+      {
+        "type": "columns",
+        "left": [
+          {
+            "type": "video",
+            "urls": [
+              "https://vimeo.com/249576761"
+            ]
+          }
+        ],
+        "right": [
+          {
+            "type": "list",
+            "text": "<ul><li>Cast: Stefan Valdobrev, Boryana Bratoeva, Dimitar Nikolov, Dimitar Banchev, Simeon Alexiev, Krasimira Kuzmanova</li><li>Scenography and costumes: Ralitza Toneva</li><li>Music: Asen Avramov</li><li>Video design: Petko Tanchev</li><li>Photographer: Georgi Vachev</li><li>Poster design: Yavor Dimitrov</li><li>Trailer: Georgi Vachev and Yavor Dimitrov</li></ul>"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "style": "normal",
+        "text": "<p>“Plovdiv 2018” Award in the “Theatre” category for the team of the performance “The Boy in the Last Row”</p><p>“People need someone to tell them stories. Without stories, life is worth nothing.”\n“Art should illuminate the world, not feed the chaos.”</p><p>THE BOY IN THE LAST ROW<br/>\nby Juan Mayorga, translated by Neva Micheva</p><p>Hermann is a literature teacher who starts bringing home and reading to his wife the homework of his talented student Claudio. The problem is that each of the essays is actually “documentary.” Claudio is obsessed with the normal life of his classmate Rafael Artola’s family and, under the pretext of helping each other with their studies, infiltrates their home, from where he writes increasingly disturbing “chronicles.” As the manipulator Claudio gradually turns from a guest into a factor for the Artola family, and Hermann sees himself as a talent discoverer, the other characters in this story undergo irreversible inner transformations.</p>"
+      }
+    ],
+    "shared": [
+      {
+        "type": "gallery",
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "images": [
+          "/images/the-boy-cover.jpg",
+          "/images/the-boy-1.webp",
+          "/images/the-boy-2.webp",
+          "/images/the-boy-5.webp",
+          "/images/the-boy-3.webp",
+          "/images/the-boy-4.webp",
+          "/images/the-boy-6.webp",
+          "/images/the-boy-7.webp",
+          "/images/the-boy-8.webp",
+          "/images/the-boy-9.webp",
+          "/images/the-boy-10.webp",
+          "/images/the-boy-11.webp",
+          "/images/new-6a9a9630.webp"
+        ]
+      }
+    ]
+  }
+}

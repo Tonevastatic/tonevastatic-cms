@@ -1,0 +1,59 @@
+{
+  "bg": {
+    "title": "84 Разговора, 2021",
+    "section": "drawings",
+    "order": 5,
+    "draft": false,
+    "narrow": true,
+    "card_image": "/images/1zaglawna.webp",
+    "description": "Костюмни скици за представление на Стефани Ханджийска и Коста Каркашян",
+    "blocks": [
+      {
+        "type": "text",
+        "style": "description",
+        "text": "<p>Костюмни скици за представление на Стефани Ханджийска и Коста Каркашян</p>"
+      }
+    ],
+    "shared": [
+      {
+        "type": "gallery",
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "images": [
+          "/images/1zaglawna.webp",
+          "/images/2.webp",
+          "/images/3.webp",
+          "/images/4.webp",
+          "/images/5.webp"
+        ]
+      }
+    ]
+  },
+  "en": {
+    "title": "84 Talks, 2021",
+    "description": "Costume drawings for a performance by Stephanie Handjiiska & Kosta Karakashyan",
+    "blocks": [
+      {
+        "type": "text",
+        "style": "description",
+        "text": "<p>Costume drawings for a performance by Stephanie Handjiiska & Kosta Karakashyan</p>"
+      }
+    ],
+    "shared": [
+      {
+        "type": "gallery",
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "images": [
+          "/images/1zaglawna.webp",
+          "/images/2.webp",
+          "/images/3.webp",
+          "/images/4.webp",
+          "/images/5.webp"
+        ]
+      }
+    ]
+  }
+}

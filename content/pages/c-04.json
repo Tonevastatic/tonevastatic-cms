@@ -1,0 +1,60 @@
+{
+  "bg": {
+    "title": "4",
+    "section": "portraits",
+    "parent": "circle",
+    "order": 4,
+    "draft": false,
+    "narrow": true,
+    "card_image": "/images/f3-gallery.jpg",
+    "description": "",
+    "blocks": [],
+    "shared": [
+      {
+        "type": "gallery",
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "images": [
+          "/images/f3-featured.webp",
+          "/images/f3-1.webp",
+          "/images/f3-2.webp",
+          "/images/f3-3.webp",
+          "/images/f3-4.webp",
+          "/images/f3-5.webp",
+          "/images/f3-6.webp",
+          "/images/f3-7.webp",
+          "/images/f3-8.webp",
+          "/images/f3-9.webp",
+          "/images/f3-10.webp"
+        ]
+      }
+    ]
+  },
+  "en": {
+    "title": "4",
+    "description": "",
+    "blocks": [],
+    "shared": [
+      {
+        "type": "gallery",
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "images": [
+          "/images/f3-featured.webp",
+          "/images/f3-1.webp",
+          "/images/f3-2.webp",
+          "/images/f3-3.webp",
+          "/images/f3-4.webp",
+          "/images/f3-5.webp",
+          "/images/f3-6.webp",
+          "/images/f3-7.webp",
+          "/images/f3-8.webp",
+          "/images/f3-9.webp",
+          "/images/f3-10.webp"
+        ]
+      }
+    ]
+  }
+}

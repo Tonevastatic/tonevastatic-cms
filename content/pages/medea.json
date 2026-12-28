@@ -1,0 +1,67 @@
+{
+  "bg": {
+    "title": "Медея",
+    "section": "stage",
+    "order": 24,
+    "draft": false,
+    "narrow": false,
+    "card_image": "/images/medea-5.webp",
+    "description": "Танцов пърформанс на Мирослав Йорданов",
+    "blocks": [
+      {
+        "type": "heading",
+        "style": "normal",
+        "text": "Танцов пърформанс на Мирослав Йорданов"
+      },
+      {
+        "type": "list",
+        "text": "<ul><li>Участват: Мирослава Захова, Никола Борисов, Зигфрид</li><li>Музика: Юрий Бонджуков</li><li>Асистент: Елена Димитрова</li><li>Светлинен дизайн: Ралица Тонева</li><li>Снимки: Росен Донев</li><li>Галерия Графит, Варна, 2012</li></ul>"
+      }
+    ],
+    "shared": [
+      {
+        "type": "gallery",
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "images": [
+          "/images/medea-1.webp",
+          "/images/medea-2.webp",
+          "/images/medea-3.webp",
+          "/images/medea-4.webp",
+          "/images/medea-5.webp"
+        ]
+      }
+    ]
+  },
+  "en": {
+    "title": "Medea",
+    "description": "Dance performance by Miroslav Jordanov",
+    "blocks": [
+      {
+        "type": "heading",
+        "style": "normal",
+        "text": "Dance performance by Miroslav Jordanov"
+      },
+      {
+        "type": "list",
+        "text": "<ul><li>With: Miroslava Zakhova, Nikola Borisov, Siegfrid</li><li>Music: Yuriy Bondzhukov</li><li>Assistant: Elena Dimitrova</li><li>Light design: Ralitza Toneva</li><li>Photos by Rossen Donev</li><li>Graffit Gallery, Varna, 2012</li></ul>"
+      }
+    ],
+    "shared": [
+      {
+        "type": "gallery",
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "images": [
+          "/images/medea-1.webp",
+          "/images/medea-2.webp",
+          "/images/medea-3.webp",
+          "/images/medea-4.webp",
+          "/images/medea-5.webp"
+        ]
+      }
+    ]
+  }
+}

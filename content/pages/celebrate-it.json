@@ -1,0 +1,65 @@
+{
+  "bg": {
+    "title": "Отпразнувай го!",
+    "section": "stage",
+    "order": 17,
+    "draft": false,
+    "narrow": false,
+    "card_image": "/images/celebrate-1.jpg",
+    "description": "",
+    "blocks": [
+      {
+        "type": "list",
+        "text": "<ul><li>Хореографска творба на Жана Пенчева и Александър Георгиев (платформа за независими артисти Garage-collective)</li><li>с участието на хора със специални нужди от Социален център Бургас</li><li>снимки: Мирослава Бачева</li><li>Сценография и костюми: Ралица Тонева</li><li>Младежки културен център, Бургас / 2016</li></ul>"
+      }
+    ],
+    "shared": [
+      {
+        "type": "gallery",
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "images": [
+          "/images/celebrate-1.jpg",
+          "/images/celebrate-2.webp",
+          "/images/celebrate-3.webp",
+          "/images/celebrate-4.webp",
+          "/images/celebrate-5.webp",
+          "/images/celebrate-6.webp",
+          "/images/celebrate-7.webp",
+          "/images/celebrate-8.webp",
+          "/images/celebrate-9.webp"
+        ]
+      }
+    ]
+  },
+  "en": {
+    "title": "Celebrate It!",
+    "description": "",
+    "blocks": [
+      {
+        "type": "list",
+        "text": "<ul><li>Choreographic work by Zhana Pencheva and Aleksandar Georgiev (Garage-collective platform for independent artists)</li><li>with the participation of  people with special needs from Social Center Burgas</li><li>photos @ Miroslava Bacheva</li><li>Set and costume design Ralitza Toneva</li><li>Youth Cultural Center, Burgas / 2016</li></ul>"
+      }
+    ],
+    "shared": [
+      {
+        "type": "gallery",
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "images": [
+          "/images/celebrate-1.jpg",
+          "/images/celebrate-2.webp",
+          "/images/celebrate-3.webp",
+          "/images/celebrate-4.webp",
+          "/images/celebrate-5.webp",
+          "/images/celebrate-6.webp",
+          "/images/celebrate-7.webp",
+          "/images/celebrate-8.webp",
+          "/images/celebrate-9.webp"
+        ]
+      }
+    ]
+  }
+}

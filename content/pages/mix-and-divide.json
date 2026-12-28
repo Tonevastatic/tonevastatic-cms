@@ -1,0 +1,89 @@
+{
+  "bg": {
+    "title": "Mix and Divide",
+    "section": "video",
+    "order": 3,
+    "draft": false,
+    "narrow": false,
+    "card_image": "/images/mix-1.jpg",
+    "description": "",
+    "blocks": [
+      {
+        "type": "text",
+        "style": "small",
+        "text": "<p>2016</p>"
+      },
+      {
+        "type": "text",
+        "style": "normal",
+        "text": "<p>Късометражно видео- рисуване под камера </p><p><em>В сътрудничество със Спартак Йорданов</em></p>"
+      },
+      {
+        "type": "columns",
+        "left": [
+          {
+            "type": "video",
+            "urls": [
+              "https://vimeo.com/165080704"
+            ]
+          }
+        ],
+        "right": []
+      }
+    ],
+    "shared": [
+      {
+        "type": "gallery",
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "images": [
+          "/images/mix-1.jpg",
+          "/images/mix-2.webp",
+          "/images/mix-3.webp"
+        ]
+      }
+    ]
+  },
+  "en": {
+    "title": "Mix and Divide",
+    "description": "",
+    "blocks": [
+      {
+        "type": "text",
+        "style": "small",
+        "text": "<p>2016</p>"
+      },
+      {
+        "type": "text",
+        "style": "normal",
+        "text": "<p>Short video- painting under camera </p><p><em>In collaboration with Spartak Yordanov</em></p>"
+      },
+      {
+        "type": "columns",
+        "left": [
+          {
+            "type": "video",
+            "urls": [
+              "https://vimeo.com/165080704"
+            ]
+          }
+        ],
+        "right": []
+      }
+    ],
+    "shared": [
+      {
+        "type": "gallery",
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "images": [
+          "/images/mix-1.jpg",
+          "/images/mix-2.webp",
+          "/images/mix-3.webp"
+        ]
+      }
+    ]
+  }
+}

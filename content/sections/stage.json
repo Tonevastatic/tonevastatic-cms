@@ -1,0 +1,10 @@
+{
+  "bg": {
+    "title": "Сцена",
+    "order": 2,
+    "hidden": false
+  },
+  "en": {
+    "title": "Stage"
+  }
+}

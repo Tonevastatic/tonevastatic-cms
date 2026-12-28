@@ -1,0 +1,12 @@
+{
+  "name": "ralitzatoneva-site",
+  "private": true,
+  "type": "module",
+  "description": "Website of Ralitza Toneva: content edited at /admin/, pages built by site/build.mjs",
+  "scripts": {
+    "build": "node site/build.mjs"
+  },
+  "dependencies": {
+    "sharp": "^0.34.0"
+  }
+}

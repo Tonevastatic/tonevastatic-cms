@@ -1,0 +1,75 @@
+{
+  "bg": {
+    "title": "Сън в лятна нощ",
+    "section": "stage",
+    "order": 20,
+    "draft": false,
+    "narrow": false,
+    "card_image": "/images/dream-9.webp",
+    "description": "от Уилям Шекспир",
+    "blocks": [
+      {
+        "type": "heading",
+        "style": "normal",
+        "text": "от Уилям Шекспир"
+      },
+      {
+        "type": "list",
+        "text": "<ul><li>Независим театрален спектакъл</li><li>режисьор: Юлиян Петров</li><li>„I Am Studio“, София, 2015</li><li>Костюми и визуална адаптация на пространството: Ралица Тонева</li><li>снимки: JoroAranjoro</li></ul>"
+      }
+    ],
+    "shared": [
+      {
+        "type": "gallery",
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "images": [
+          "/images/dream-1.webp",
+          "/images/dream-2.webp",
+          "/images/dream-3.webp",
+          "/images/dream-4.webp",
+          "/images/dream-5.webp",
+          "/images/dream-6.webp",
+          "/images/dream-7.webp",
+          "/images/dream-8.webp",
+          "/images/dream-9.webp"
+        ]
+      }
+    ]
+  },
+  "en": {
+    "title": "Midsummer Night’s Dream",
+    "description": "by William Shakespeare",
+    "blocks": [
+      {
+        "type": "heading",
+        "style": "normal",
+        "text": "by William Shakespeare"
+      },
+      {
+        "type": "list",
+        "text": "<ul><li>Independent theatre performance</li><li>directed by Julian Petrov</li><li>“I Am Studio”, Sofia, 2015</li><li>Costume design and visual adaptation of the space: Ralitza Toneva</li><li>photos by JoroAranjoro</li></ul>"
+      }
+    ],
+    "shared": [
+      {
+        "type": "gallery",
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "images": [
+          "/images/dream-1.webp",
+          "/images/dream-2.webp",
+          "/images/dream-3.webp",
+          "/images/dream-4.webp",
+          "/images/dream-5.webp",
+          "/images/dream-6.webp",
+          "/images/dream-7.webp",
+          "/images/dream-8.webp",
+          "/images/dream-9.webp"
+        ]
+      }
+    ]
+  }
+}

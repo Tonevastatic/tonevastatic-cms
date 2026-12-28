@@ -1,0 +1,79 @@
+{
+  "bg": {
+    "title": "Безсърдечно",
+    "section": "stage",
+    "order": 25,
+    "draft": false,
+    "narrow": false,
+    "card_image": "/images/heartless-2.jpg",
+    "description": "от Здрава Каменова",
+    "blocks": [
+      {
+        "type": "heading",
+        "style": "normal",
+        "text": "от Здрава Каменова"
+      },
+      {
+        "type": "list",
+        "text": "<ul><li>Режисьор: Василена Радева</li><li>Сценография и костюми: Ралица Тонева</li><li>Снимки: Христо Христов</li><li>Драматично-куклен театър Шумен, 2012</li></ul>"
+      }
+    ],
+    "shared": [
+      {
+        "type": "gallery",
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "images": [
+          "/images/heartless-1.webp",
+          "/images/heartless-2.jpg",
+          "/images/heartless-3.webp",
+          "/images/heartless-4.webp",
+          "/images/heartless-5.webp",
+          "/images/heartless-6.webp",
+          "/images/heartless-7.webp",
+          "/images/heartless-8.webp",
+          "/images/heartless-9.webp",
+          "/images/heartless-10.webp",
+          "/images/heartless-11.webp"
+        ]
+      }
+    ]
+  },
+  "en": {
+    "title": "Heartless",
+    "description": "by Zdrava Kamenova",
+    "blocks": [
+      {
+        "type": "heading",
+        "style": "normal",
+        "text": "by Zdrava Kamenova"
+      },
+      {
+        "type": "list",
+        "text": "<ul><li>Directed by Vasilena Radeva</li><li>Set and costume design by Ralitza Toneva</li><li>Photos by Hristo Hristov</li><li>Drama Puppet Theatre Shumen, 2012</li></ul>"
+      }
+    ],
+    "shared": [
+      {
+        "type": "gallery",
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "images": [
+          "/images/heartless-1.webp",
+          "/images/heartless-2.jpg",
+          "/images/heartless-3.webp",
+          "/images/heartless-4.webp",
+          "/images/heartless-5.webp",
+          "/images/heartless-6.webp",
+          "/images/heartless-7.webp",
+          "/images/heartless-8.webp",
+          "/images/heartless-9.webp",
+          "/images/heartless-10.webp",
+          "/images/heartless-11.webp"
+        ]
+      }
+    ]
+  }
+}

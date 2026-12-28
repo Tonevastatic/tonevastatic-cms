@@ -1,0 +1,105 @@
+{
+  "bg": {
+    "title": "Тук долу всички люляци умират",
+    "section": "stage",
+    "order": 16,
+    "draft": false,
+    "narrow": false,
+    "card_image": "/images/lilac-cover.jpg",
+    "description": "Струва ми се тук бих могла да спра",
+    "blocks": [
+      {
+        "type": "heading",
+        "style": "normal",
+        "text": "Струва ми се тук бих могла да спра"
+      },
+      {
+        "type": "columns",
+        "left": [
+          {
+            "type": "video",
+            "urls": [
+              "https://www.facebook.com/facebook/videos/1585649968140986"
+            ]
+          }
+        ],
+        "right": [
+          {
+            "type": "list",
+            "text": "<ul><li>Идея, реализация и изпълнение: Галина Борисова</li><li>Драматургичен консултант: Боян Манчев</li><li>Музикален консултант: Румен Бальозов</li><li>Сценография и дизайн на осветление: Ралица Тонева</li><li>Репетитор: Елисавета Маринова</li><li>Снимки: Ани Колиер</li><li>ДНК, София 2017</li></ul>"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "style": "normal",
+        "text": "<p>“Идеите са наследници на тъгата, когато тъгата се превърне в идея, тя вече няма силата да наранява сърцето.” Марсел Пруст</p><p>“Бих могла да ви кажа какво съм изследвала, ако не бях чела Марсел Пруст и не бях oбсебена от музиката на Рихард Вагнер и Ленард Коен. Сега се чувствам толкова несигурно танцуваща, че несигурността ми принадлежи на един друг свят. Бих могла да ви кажа какво съм изследвала, ако знаех. Но тъй като всичките ми предположения могат да бъдат оспорвани, няма да ви напрягам с обяснения дали “обектът се връща от дълъг път през тясната рамка на половинчато отворена врата, безкрайно отдалечен, в цвят съвсем различен, кадифен, със сияние на някаква намеса на светлина, или се появява, танцува, но принадлежи към един друг свят”.<br/>\nБих искала да говоря за любовта, ако знаех и бих могла да я опиша. Бих искала да зная повече за смъртта, която често ни тормози поради несигурността си да се случи в идеалния за нас вариант. Няма да мога да ви кажа и какво е за мен тъгата, тъй като съм я изоставила дотам, че да не ми се мярка повече пред очите, и не допускам за дълго да се завръща. Бих могла да кажа и какво е за мен изкуството, въпреки че, не е скромно да изказвам преценката си за което и да е произведение.”<br/>\nГалина Борисова</p>"
+      }
+    ],
+    "shared": [
+      {
+        "type": "gallery",
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "images": [
+          "/images/lilac-cover.jpg",
+          "/images/lilac-4.webp",
+          "/images/lilac-3.webp",
+          "/images/lilac-2.webp",
+          "/images/lilac-1.webp",
+          "/images/lilac-5.webp"
+        ]
+      }
+    ]
+  },
+  "en": {
+    "title": "Down Here All the Lilacs Die",
+    "description": "It seems to me I could stop here",
+    "blocks": [
+      {
+        "type": "heading",
+        "style": "normal",
+        "text": "It seems to me I could stop here"
+      },
+      {
+        "type": "columns",
+        "left": [
+          {
+            "type": "video",
+            "urls": [
+              "https://www.facebook.com/facebook/videos/1585649968140986"
+            ]
+          }
+        ],
+        "right": [
+          {
+            "type": "list",
+            "text": "<ul><li>Concept, realization, and performance: Galina Borisova</li><li>Dramaturgical consultant: Boyan Manchev</li><li>Music consultant: Rumen Balyozov</li><li>Scenography and light design: Ralitza Toneva</li><li>Rehearsal director: Elisaveta Marinova</li><li>Photography: Ani Collier</li><li>DNK, Sofia 2017</li></ul>"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "style": "normal",
+        "text": "<p>“Ideas are the heirs of sorrow; when sorrow becomes an idea, it no longer has the power to wound the heart.” Marcel Proust</p><p>“I could tell you what I have explored if I hadn’t read Marcel Proust and hadn’t been obsessed with the music of Richard Wagner and Leonard Cohen. Now I feel so insecure in my dancing that my insecurity belongs to another world. I could tell you what I have explored if I knew. But since all my assumptions can be challenged, I won’t burden you with explanations of whether ‘the object returns from a long journey through the narrow frame of a half-open door, infinitely distant, in a completely different color, velvety, with the glow of some intervention of light, or appears, dances, but belongs to another world.’<br/>\nI would like to speak about love, if I knew and could describe it. I would like to know more about death, which often torments us because of its uncertainty to happen in the ideal way for us. I won’t be able to tell you what sorrow is for me, since I have abandoned it to the point that it no longer appears before my eyes, and I do not allow it to return for long. I could also say what art is for me, although it is not modest to express my judgment about any work.”<br/>\nGalina Borisova</p>"
+      }
+    ],
+    "shared": [
+      {
+        "type": "gallery",
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "images": [
+          "/images/lilac-cover.jpg",
+          "/images/lilac-4.webp",
+          "/images/lilac-3.webp",
+          "/images/lilac-2.webp",
+          "/images/lilac-1.webp",
+          "/images/lilac-5.webp"
+        ]
+      }
+    ]
+  }
+}

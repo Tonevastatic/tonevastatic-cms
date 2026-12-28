@@ -1,0 +1,81 @@
+{
+  "bg": {
+    "title": "Презрението",
+    "section": "stage",
+    "order": 23,
+    "draft": false,
+    "narrow": false,
+    "card_image": "/images/contempt-11.webp",
+    "description": "Театрален спектакъл по филма на Жан-Люк Годар и романа на Алберто Моравия",
+    "blocks": [
+      {
+        "type": "heading",
+        "style": "normal",
+        "text": "Театрален спектакъл по филма на Жан-Люк Годар и романа на Алберто Моравия"
+      },
+      {
+        "type": "list",
+        "text": "<ul><li>Режисьор: Крис Шарков</li><li>Сценография и костюми: Ралица Тонева</li><li>Снимки: Наталия Йорданова</li><li>Театрална работилница \"Сфумато\" София, 2013</li></ul>"
+      }
+    ],
+    "shared": [
+      {
+        "type": "gallery",
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "images": [
+          "/images/contempt-1.jpg",
+          "/images/contempt-2.webp",
+          "/images/contempt-3.webp",
+          "/images/contempt-4.webp",
+          "/images/contempt-5.webp",
+          "/images/contempt-6.webp",
+          "/images/contempt-7.webp",
+          "/images/contempt-8.webp",
+          "/images/contempt-9.webp",
+          "/images/contempt-10.webp",
+          "/images/contempt-11.webp",
+          "/images/contempt-12.webp"
+        ]
+      }
+    ]
+  },
+  "en": {
+    "title": "Contempt",
+    "description": "Theatre performance after the film by Jean-Luc Godard and Alberto Moravia's novel",
+    "blocks": [
+      {
+        "type": "heading",
+        "style": "normal",
+        "text": "Theatre performance after the film by Jean-Luc Godard and Alberto Moravia's novel"
+      },
+      {
+        "type": "list",
+        "text": "<ul><li>Directed by Kris Sharkov</li><li>Set and costume design: Ralitza Toneva</li><li>Photos by Natalia Jordanova</li><li>Sfumato Theatre Sofia, 2013</li></ul>"
+      }
+    ],
+    "shared": [
+      {
+        "type": "gallery",
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "images": [
+          "/images/contempt-1.jpg",
+          "/images/contempt-2.webp",
+          "/images/contempt-3.webp",
+          "/images/contempt-4.webp",
+          "/images/contempt-5.webp",
+          "/images/contempt-6.webp",
+          "/images/contempt-7.webp",
+          "/images/contempt-8.webp",
+          "/images/contempt-9.webp",
+          "/images/contempt-10.webp",
+          "/images/contempt-11.webp",
+          "/images/contempt-12.webp"
+        ]
+      }
+    ]
+  }
+}
