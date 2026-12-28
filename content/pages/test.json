@@ -1,0 +1,47 @@
+{
+  "bg": {
+    "order": 28,
+    "title": "Test",
+    "blocks": [
+      {
+        "type": "text",
+        "style": "normal",
+        "text": "<p>Test</p>"
+      }
+    ],
+    "shared": [
+      {
+        "type": "video",
+        "urls": [
+          "https://youtu.be/h1BsKIP4uYM?si=nz_F3FKJdrE8McXM"
+        ]
+      }
+    ],
+    "section": "video",
+    "parent": "",
+    "draft": true,
+    "narrow": false,
+    "card_image": "",
+    "description": ""
+  },
+  "en": {
+    "order": 28,
+    "title": "Test",
+    "blocks": [
+      {
+        "type": "text",
+        "style": "normal",
+        "text": "<p>Test</p>"
+      }
+    ],
+    "shared": [
+      {
+        "type": "video",
+        "urls": [
+          "https://youtu.be/h1BsKIP4uYM?si=nz_F3FKJdrE8McXM"
+        ]
+      }
+    ],
+    "description": ""
+  }
+}
