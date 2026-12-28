@@ -10,6 +10,47 @@
   <body>
     <!-- The editor (Sveltia CMS). Its settings are in config.yml next to this file. -->
     <script src="https://unpkg.com/@sveltia/cms@5/dist/sveltia-cms.js"></script>
+    <!-- "Preview" buttons next to Save: open the page being edited on the preview site. -->
+    <script>
+      (() => {
+        // Where each kind of entry lives on the preview site. "p/<page>/" forwards to the page's
+        // real address, whatever section or series it is in (made by site/build.mjs).
+        const pathFor = (hash) => {
+          const m = hash.match(/^#\/collections\/([^/]+)\/entries\/([^/?]+)/);
+          if (!m) return null;
+          const [, collection, name] = m.map(decodeURIComponent);
+          if (collection === 'pages') return `p/${name}/`;
+          if (collection === 'sections') return `${name}/`;
+          if (collection === '_singletons') return name === 'contact' ? 'contact/' : '';
+          return null;
+        };
+
+        const update = () => {
+          const path = pathFor(location.hash);
+          const save = [...document.querySelectorAll('button')].find((b) =>
+            /^(Save|Saving…)$/.test(b.textContent.trim()),
+          );
+          let box = document.getElementById('page-preview');
+          if (path === null || !save) {
+            box?.remove();
+            return;
+          }
+          if (!box || box.nextElementSibling !== save) {
+            box?.remove();
+            box = document.createElement('span');
+            box.id = 'page-preview';
+            box.innerHTML =
+              '<a data-lang="bg" target="_blank" rel="noopener" title="Open this page on the preview site, in Bulgarian. Shows the last saved version.">Preview BG</a>' +
+              '<a data-lang="en" target="_blank" rel="noopener" title="Open this page on the preview site, in English. Shows the last saved version.">EN</a>';
+            save.before(box);
+          }
+          for (const a of box.querySelectorAll('a')) a.href = `../${a.dataset.lang}/${path}`;
+        };
+
+        new MutationObserver(update).observe(document.body, { childList: true, subtree: true });
+        addEventListener('hashchange', update);
+      })();
+    </script>
     <!-- Always visible: the preview site, and the page that publishes the preview to the live site. -->
     <div id="site-buttons">
       <a id="preview-site" href="../bg/" target="_blank" rel="noopener">Preview site</a>
@@ -36,6 +77,18 @@
       #preview-site:hover { background: #222; }
       #publish-live { background: #1b7f3b; }
       #publish-live:hover { background: #156a31; }
+      #page-preview { display: inline-flex; margin-right: 8px; }
+      #page-preview a {
+        padding: 5px 12px;
+        border: 1px solid #888;
+        color: inherit;
+        font: 600 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      #page-preview a:first-child { border-radius: 4px 0 0 4px; }
+      #page-preview a + a { border-left: 0; border-radius: 0 4px 4px 0; }
+      #page-preview a:hover { background: rgba(127, 127, 127, 0.15); }
     </style>
   </body>
 </html>

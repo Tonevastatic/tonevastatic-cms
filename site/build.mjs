@@ -259,7 +259,7 @@ async function build() {
   }
 
   // ---- preview only: a short address for every page, /bg/p/<page>/, which forwards to the
-  // page's real address. The editor's "open on website" link uses it (admin/config.yml).
+  // page's real address. The editor's Preview buttons next to Save use it (admin/index.html).
   if (!LIVE) {
     for (const lang of LANGS) {
       for (const page of pages) {

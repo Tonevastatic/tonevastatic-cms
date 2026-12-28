@@ -67,8 +67,6 @@ collections:
     reorder:
       key: order
       group: section
-    # "Open on website": the preview site's short address of the page, in each language
-    preview_path: "{{locale}}/p/{{slug}}/"
     # Two tabs: the content (both languages side by side) and the page's settings.
     field_groups:
       - name: content
@@ -208,7 +206,6 @@ collections:
       template: "{{title}}"
       hint: "The section address: lowercase Latin letters, for example `ceramics`."
     reorder: true
-    preview_path: "{{locale}}/{{slug}}/"
     fields:
       - { name: title, label: Name, widget: string, i18n: true }
       - { name: hidden, label: Hidden from the menu, widget: boolean, default: false, required: false, hint: "Its pages are kept, but the section is not shown on the website." }
@@ -220,7 +217,6 @@ singletons:
     label: Home Page
     icon: home
     file: content/settings/home.json
-    preview_path: bg/
     fields:
       - name: featured
         label: Featured page
@@ -238,7 +234,6 @@ singletons:
     label: Contact Page
     icon: mail
     file: content/settings/contact.json
-    preview_path: "{{locale}}/contact/"
     i18n: true
     fields:
       - { name: title, label: Title, widget: string, i18n: true }
