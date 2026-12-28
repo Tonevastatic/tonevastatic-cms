@@ -21,9 +21,7 @@
         "type": "text",
         "style": "normal",
         "text": "<p><em>Участия в Изложби:\n„Иновативният костюм на XXI век: следващото поколение“\nТеатрален музей А. А. Бахрушин, Москва</em></p>"
-      }
-    ],
-    "shared": [
+      },
       {
         "type": "gallery",
         "layout": "mosaic",
@@ -79,9 +77,7 @@
         "type": "text",
         "style": "normal",
         "text": "<p><em>Exhibition participations: “Innovative costume of the 21st century: the next generation” A.A. Bakhrushin Theater Museum, Moscow</em></p>"
-      }
-    ],
-    "shared": [
+      },
       {
         "type": "gallery",
         "layout": "mosaic",

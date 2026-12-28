@@ -236,7 +236,7 @@ async function build() {
       const cards = kids.length
         ? await t.cards({ ...ctx, here, items: await Promise.all(kids.map(async (k) => ({ href: urls.page(lang, k), title: inLang(k, lang).title, img: await picture(k.bg.card_image) }))) })
         : '';
-      const blocks = [...(p.blocks || []), ...(page.bg.shared || [])];
+      const blocks = p.blocks || [];
       const body = await t.postPage({ ...ctx, here, title: p.title, blocks, crumbs, narrow: Boolean(page.bg.narrow), cards, series: kids.length > 0 });
       const card = await picture(page.bg.card_image);
       write(here, frame(here, p.title, body, {

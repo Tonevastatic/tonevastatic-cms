@@ -16,9 +16,7 @@
       {
         "type": "list",
         "text": "<ul><li>Режисьор: Крис Шарков</li><li>Сценография: Ралица Тонева</li><li>Kостюми: Илияна Кънчева</li><li>Снимки: Славян Костов, Ралица Тонева</li><li>Драматично-куклен театър „Иван Димов“, Хасково, 2016</li></ul>"
-      }
-    ],
-    "shared": [
+      },
       {
         "type": "gallery",
         "layout": "mosaic",
@@ -61,9 +59,7 @@
       {
         "type": "list",
         "text": "<ul><li>Directed by Kris Sharkov</li><li>Set design Ralitza Toneva</li><li>Costume design Iliyana Kancheva</li><li>Photos by Slavyan Kostov, Ralitza Toneva</li><li>Drama and Puppet Theatre “Ivan Dimov, Haskovo, 2016</li></ul>"
-      }
-    ],
-    "shared": [
+      },
       {
         "type": "gallery",
         "layout": "mosaic",

@@ -16,9 +16,7 @@
       {
         "type": "list",
         "text": "<ul><li>Режисьор: Василена Радева</li><li>Сценография и костюми: Ралица Тонева</li><li>Снимки: Христо Христов</li><li>Драматично-куклен театър Шумен, 2012</li></ul>"
-      }
-    ],
-    "shared": [
+      },
       {
         "type": "gallery",
         "layout": "mosaic",
@@ -52,9 +50,7 @@
       {
         "type": "list",
         "text": "<ul><li>Directed by Vasilena Radeva</li><li>Set and costume design by Ralitza Toneva</li><li>Photos by Hristo Hristov</li><li>Drama Puppet Theatre Shumen, 2012</li></ul>"
-      }
-    ],
-    "shared": [
+      },
       {
         "type": "gallery",
         "layout": "mosaic",

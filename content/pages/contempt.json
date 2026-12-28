@@ -16,9 +16,7 @@
       {
         "type": "list",
         "text": "<ul><li>Режисьор: Крис Шарков</li><li>Сценография и костюми: Ралица Тонева</li><li>Снимки: Наталия Йорданова</li><li>Театрална работилница \"Сфумато\" София, 2013</li></ul>"
-      }
-    ],
-    "shared": [
+      },
       {
         "type": "gallery",
         "layout": "mosaic",
@@ -53,9 +51,7 @@
       {
         "type": "list",
         "text": "<ul><li>Directed by Kris Sharkov</li><li>Set and costume design: Ralitza Toneva</li><li>Photos by Natalia Jordanova</li><li>Sfumato Theatre Sofia, 2013</li></ul>"
-      }
-    ],
-    "shared": [
+      },
       {
         "type": "gallery",
         "layout": "mosaic",

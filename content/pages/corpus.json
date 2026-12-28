@@ -7,8 +7,7 @@
     "narrow": true,
     "card_image": "/images/corpus-1.jpg",
     "description": "",
-    "blocks": [],
-    "shared": [
+    "blocks": [
       {
         "type": "gallery",
         "layout": "mosaic",
@@ -28,8 +27,7 @@
   "en": {
     "title": "Corpus, 2010",
     "description": "",
-    "blocks": [],
-    "shared": [
+    "blocks": [
       {
         "type": "gallery",
         "layout": "mosaic",

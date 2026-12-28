@@ -12,9 +12,7 @@
         "type": "text",
         "style": "description",
         "text": "<p>Рисунки за проект на Мирослав Йорданов</p>"
-      }
-    ],
-    "shared": [
+      },
       {
         "type": "gallery",
         "layout": "mosaic",
@@ -39,9 +37,7 @@
         "type": "text",
         "style": "description",
         "text": "<p>Drawings for a project by Miroslav Yordanov</p>"
-      }
-    ],
-    "shared": [
+      },
       {
         "type": "gallery",
         "layout": "mosaic",

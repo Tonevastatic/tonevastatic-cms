@@ -32,9 +32,7 @@
         "type": "text",
         "style": "normal",
         "text": "<p>Macrostation е аудио-визуален проект, фокусиран върху живото взаимодействие между звук и образ. Той изследва динамичната връзка между двете медии, създавайки постоянно развиващи се композиции, в които всеки елемент реагира на другия. Чрез комбиниране на дигитални медии с живо изпълнение, Macrostation усилва акта на създаване на образ и звуков експеримент, превръщайки ги в потапящо, непрекъснато променящо се изживяване.</p>"
-      }
-    ],
-    "shared": [
+      },
       {
         "type": "gallery",
         "layout": "mosaic",
@@ -96,9 +94,7 @@
         "type": "text",
         "style": "normal",
         "text": "<p>Macrostation is an audio- visual project, which is based on the live interaction of sound and vision.It explores the process of reaction between the two media and creates constantly evolving audiovisual compositions. Digital media combines with live performance to magnify the act of image creation and sound experiment.</p>"
-      }
-    ],
-    "shared": [
+      },
       {
         "type": "gallery",
         "layout": "mosaic",

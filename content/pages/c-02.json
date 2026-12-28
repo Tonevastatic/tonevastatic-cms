@@ -8,8 +8,7 @@
     "narrow": true,
     "card_image": "/images/f2-gallery.jpg",
     "description": "",
-    "blocks": [],
-    "shared": [
+    "blocks": [
       {
         "type": "gallery",
         "layout": "mosaic",
@@ -35,8 +34,7 @@
   "en": {
     "title": "2",
     "description": "",
-    "blocks": [],
-    "shared": [
+    "blocks": [
       {
         "type": "gallery",
         "layout": "mosaic",

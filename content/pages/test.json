@@ -7,9 +7,7 @@
         "type": "text",
         "style": "normal",
         "text": "<p>Test</p>"
-      }
-    ],
-    "shared": [
+      },
       {
         "type": "video",
         "urls": [
@@ -32,9 +30,7 @@
         "type": "text",
         "style": "normal",
         "text": "<p>Test</p>"
-      }
-    ],
-    "shared": [
+      },
       {
         "type": "video",
         "urls": [

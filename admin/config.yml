@@ -79,7 +79,7 @@ collections:
           - name: blocks
             label: Blocks
             label_singular: block
-            hint: Add blocks and drag them to reorder.
+            hint: "Add blocks and drag them to reorder. To copy everything from the other language, use the 文A button at the top of the column."
             widget: list
             i18n: true
             required: false
@@ -134,9 +134,8 @@ collections:
                     required: false
                     types: *column_types
               - name: gallery
-                label: Gallery (this language only)
-                hint: Galleries usually go in "Images and videos for both languages" below.
-                fields: &gallery_fields
+                label: Gallery
+                fields:
                   - { name: images, label: Pictures, widget: image, multiple: true, i18n: true, hint: Drag the pictures to reorder them. }
                   - { name: layout, label: Layout, widget: select, i18n: true, default: mosaic, options: [{ label: Mosaic, value: mosaic }, { label: Even grid, value: grid }, { label: One row, value: row }, { label: One under another (large), value: large }] }
                   - { name: columns, label: Columns, widget: select, i18n: true, default: 3, options: [{ label: "1", value: 1 }, { label: "2", value: 2 }, { label: "3", value: 3 }, { label: "4", value: 4 }] }
@@ -162,22 +161,6 @@ collections:
                 label: HTML code (advanced)
                 fields:
                   - { name: html, label: HTML, widget: code, i18n: true, default_language: html, output_code_only: true }
-          - name: shared
-            label: Images and videos for both languages
-            label_singular: block
-            hint: Shown after the text, in both languages. Add them once, here.
-            widget: list
-            i18n: duplicate
-            required: false
-            collapsed: auto
-            types:
-              - name: gallery
-                label: Gallery
-                fields: *gallery_fields
-              - name: video
-                label: Video
-                fields:
-                  - { name: urls, label: Links (YouTube or Vimeo), widget: list, field: { name: url, label: Link, widget: string } }
       - name: settings
         label: Settings
         fields:

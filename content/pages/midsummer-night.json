@@ -16,9 +16,7 @@
       {
         "type": "list",
         "text": "<ul><li>Независим театрален спектакъл</li><li>режисьор: Юлиян Петров</li><li>„I Am Studio“, София, 2015</li><li>Костюми и визуална адаптация на пространството: Ралица Тонева</li><li>снимки: JoroAranjoro</li></ul>"
-      }
-    ],
-    "shared": [
+      },
       {
         "type": "gallery",
         "layout": "mosaic",
@@ -50,9 +48,7 @@
       {
         "type": "list",
         "text": "<ul><li>Independent theatre performance</li><li>directed by Julian Petrov</li><li>“I Am Studio”, Sofia, 2015</li><li>Costume design and visual adaptation of the space: Ralitza Toneva</li><li>photos by JoroAranjoro</li></ul>"
-      }
-    ],
-    "shared": [
+      },
       {
         "type": "gallery",
         "layout": "mosaic",

@@ -16,9 +16,7 @@
       {
         "type": "list",
         "text": "<ul><li>Участват: Мирослава Захова, Никола Борисов, Зигфрид</li><li>Музика: Юрий Бонджуков</li><li>Асистент: Елена Димитрова</li><li>Светлинен дизайн: Ралица Тонева</li><li>Снимки: Росен Донев</li><li>Галерия Графит, Варна, 2012</li></ul>"
-      }
-    ],
-    "shared": [
+      },
       {
         "type": "gallery",
         "layout": "mosaic",
@@ -46,9 +44,7 @@
       {
         "type": "list",
         "text": "<ul><li>With: Miroslava Zakhova, Nikola Borisov, Siegfrid</li><li>Music: Yuriy Bondzhukov</li><li>Assistant: Elena Dimitrova</li><li>Light design: Ralitza Toneva</li><li>Photos by Rossen Donev</li><li>Graffit Gallery, Varna, 2012</li></ul>"
-      }
-    ],
-    "shared": [
+      },
       {
         "type": "gallery",
         "layout": "mosaic",
