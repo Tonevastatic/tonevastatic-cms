@@ -1245,3 +1245,38 @@ a.card:focus-visible .card-title h3 {
 .entry > hr {
   margin-block: 30px;
 }
+
+/* Preview site only (site/build.mjs): a label on every page, and drafts marked. */
+.preview-badge {
+  position: fixed;
+  left: 12px;
+  bottom: 12px;
+  z-index: 1000;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #222;
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.4;
+  text-decoration: none;
+  opacity: 0.85;
+}
+.preview-badge.is-draft {
+  background: #c0392b;
+}
+.card.is-draft {
+  position: relative;
+  outline: 2px dashed #c0392b;
+  outline-offset: 4px;
+}
+.card.is-draft::after {
+  content: "Draft";
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #c0392b;
+  color: #fff;
+  font-size: 12px;
+}

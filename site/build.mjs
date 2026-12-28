@@ -10,6 +10,12 @@
  * always match the content. Smaller copies of the pictures are kept in
  * .cache/images between runs, so only new pictures are resized.
  *
+ * Two kinds of build:
+ *   preview (default)  the preview site: drafts included and marked, a "Preview" label on
+ *                      every page, hidden from search engines, with the editor in /admin/
+ *   live               SITE_MODE=live: only published pages, no editor; this is what the
+ *                      "Publish to live site" workflow puts into the live site's repository
+ *
  * Run: npm run build      (GitHub does this after every save in the editor)
  */
 import fs from 'node:fs';
@@ -24,6 +30,7 @@ const CACHE = path.join(ROOT, '.cache', 'images');
 const LANGS = ['bg', 'en'];
 const WIDTHS = [300, 768, 1024, 1536, 2048]; // smaller copies for srcset
 const FULL = 2560; // the viewer's picture is at most this wide
+const LIVE = process.env.SITE_MODE === 'live';
 const problems = [];
 
 /* ------------------------------------------------------------ content */
@@ -55,7 +62,7 @@ const bySlug = new Map(allPages.map((p) => [p.slug, p]));
 /** Published pages: not drafts, in a visible section, and every parent published too. */
 function published(page, seen = new Set()) {
   const b = page.bg || {};
-  if (b.draft || !sectionSlugs.has(b.section) || seen.has(page.slug)) return false;
+  if ((b.draft && LIVE) || !sectionSlugs.has(b.section) || seen.has(page.slug)) return false;
   if (!b.parent) return true;
   const parent = bySlug.get(b.parent);
   if (!parent) {
@@ -167,7 +174,9 @@ async function build() {
   copyDir(path.join(ROOT, 'site', 'assets'), path.join(OUT, 'assets'));
   copyDir(path.join(ROOT, 'site', 'fonts'), path.join(OUT, 'fonts'));
   fs.copyFileSync(path.join(ROOT, 'site', 'style.css'), path.join(OUT, 'style.css'));
-  if (fs.existsSync(path.join(ROOT, 'admin'))) copyDir(path.join(ROOT, 'admin'), path.join(OUT, 'admin'));
+  if (!LIVE && fs.existsSync(path.join(ROOT, 'admin'))) copyDir(path.join(ROOT, 'admin'), path.join(OUT, 'admin'));
+  // the preview site stays out of search engines
+  fs.writeFileSync(path.join(OUT, 'robots.txt'), LIVE ? 'User-agent: *\nAllow: /\n' : 'User-agent: *\nDisallow: /\n');
   fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
   if (fs.existsSync(path.join(ROOT, 'CNAME'))) fs.copyFileSync(path.join(ROOT, 'CNAME'), path.join(OUT, 'CNAME'));
 
@@ -175,16 +184,17 @@ async function build() {
   const site = setting('site');
   const home = setting('home');
   const contact = setting('contact');
-  const repo = process.env.GITHUB_REPOSITORY || setting('site').repo || '';
+  // the footer shows the last change of the site's own repository
+  const repo = (LIVE ? process.env.SITE_REPO : process.env.GITHUB_REPOSITORY) || '';
   const version = (fs.existsSync(path.join(ROOT, 'site', 'style.css')) ? crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, 'site', 'style.css'))).digest('hex').slice(0, 8) : '1');
 
   for (const lang of LANGS) {
-    const ctx = { lang, t: t.words[lang], footer, repo, version, link, urls, picture };
+    const ctx = { lang, t: t.words[lang], footer, repo, version, link, urls, picture, preview: !LIVE };
 
     /** Everything shared by all pages of this language: header and footer. */
-    const frame = (here, title, body, { description, image, translations, home: isHome } = {}) =>
+    const frame = (here, title, body, { description, image, translations, home: isHome, draft } = {}) =>
       t.page({
-        ...ctx, here, title, body, isHome,
+        ...ctx, here, title, body, isHome, draft,
         description: description || site['description_' + lang] || '',
         image,
         menu: sections.map((s) => ({ href: urls.section(lang, s.slug), title: inLang(s, lang).title })),
@@ -216,7 +226,7 @@ async function build() {
     for (const s of sections) {
       const here = urls.section(lang, s.slug);
       const list = childrenOf(null).filter((p) => p.bg.section === s.slug && inLang(p, lang).hasLang);
-      const cards = await t.cards({ ...ctx, here, items: await Promise.all(list.map(async (p) => ({ href: urls.page(lang, p), title: inLang(p, lang).title, img: await picture(p.bg.card_image) }))) });
+      const cards = await t.cards({ ...ctx, here, items: await Promise.all(list.map(async (p) => ({ href: urls.page(lang, p), title: inLang(p, lang).title, img: await picture(p.bg.card_image), draft: p.bg.draft }))) });
       const intro = inLang(s, lang).intro || '';
       write(here, frame(here, inLang(s, lang).title, t.sectionPage({ title: inLang(s, lang).title, intro, cards, empty: !list.length && !intro, words: t.words[lang] }), {
         translations: Object.fromEntries(LANGS.map((l) => [l, urls.section(l, s.slug)])),
@@ -234,12 +244,13 @@ async function build() {
       const crumbs = [{ href: urls.section(lang, section.slug), title: inLang(section, lang).title }, ...chain.map((u) => ({ href: urls.page(lang, u), title: inLang(u, lang).title }))];
       const kids = childrenOf(page.slug).filter((k) => inLang(k, lang).hasLang);
       const cards = kids.length
-        ? await t.cards({ ...ctx, here, items: await Promise.all(kids.map(async (k) => ({ href: urls.page(lang, k), title: inLang(k, lang).title, img: await picture(k.bg.card_image) }))) })
+        ? await t.cards({ ...ctx, here, items: await Promise.all(kids.map(async (k) => ({ href: urls.page(lang, k), title: inLang(k, lang).title, img: await picture(k.bg.card_image), draft: k.bg.draft }))) })
         : '';
       const blocks = p.blocks || [];
       const body = await t.postPage({ ...ctx, here, title: p.title, blocks, crumbs, narrow: Boolean(page.bg.narrow), cards, series: kids.length > 0 });
       const card = await picture(page.bg.card_image);
       write(here, frame(here, p.title, body, {
+        draft: Boolean(page.bg.draft),
         description: p.description,
         image: card ? card.pick(1024).url : '',
         translations: Object.fromEntries(LANGS.map((l) => [l, inLang(page, l).hasLang ? urls.page(l, page) : urls.section(l, section.slug)])),
@@ -251,7 +262,7 @@ async function build() {
   write('index.html', t.redirect('bg/', t.words.bg.name));
   write('404.html', t.notFound());
 
-  console.log(`Built ${written} pages, ${imageCache.size} pictures.`);
+  console.log(`Built the ${LIVE ? 'live site' : 'preview'}: ${written} pages, ${imageCache.size} pictures.`);
   if (problems.length) console.log('Check:\n  ' + [...new Set(problems)].join('\n  '));
 }
 

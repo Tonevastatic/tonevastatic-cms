@@ -42,7 +42,7 @@ export function page(c) {
 	<link rel="icon" type="image/svg+xml" href="${rel('assets/favicon.svg')}">
 	<link rel="shortcut icon" href="${rel('assets/favicon.ico')}">
 	<link rel="apple-touch-icon" sizes="180x180" href="${rel('assets/apple-touch-icon.png')}">
-	<meta name="theme-color" content="#ffffff">
+	<meta name="theme-color" content="#ffffff">${c.preview ? '\n\t<meta name="robots" content="noindex, nofollow">' : ''}
 	<link rel="preload" href="${rel('fonts/gilroy-regular-webfont.woff2')}" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="${rel('fonts/gilroy-bold-webfont.woff2')}" as="font" type="font/woff2" crossorigin>
 ${desc}	<meta property="og:type" content="website">
@@ -52,7 +52,7 @@ ${desc}	<meta property="og:type" content="website">
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 	<link rel="stylesheet" href="${rel('style.css')}?v=${c.version}">
 </head>
-<body${c.isHome ? ' class="home-page"' : ''}>
+<body${c.isHome ? ' class="home-page"' : ''}>${c.preview ? `\n<a class="preview-badge${c.draft ? ' is-draft' : ''}" href="${rel('admin/publish.html')}" title="Publish to the live site">${c.draft ? 'Draft · ' : ''}Preview · not live</a>` : ''}
 <header class="section section-header">
 	<h1 class="site-title">
 		<a href="${rel(c.urls.home(c.lang))}">${esc(c.t.name)}</a>
@@ -146,7 +146,7 @@ export async function cards(c) {
     const img = i.img
       ? (() => { const s = i.img.pick(1024); return `<img src="${rel(s.url)}" srcset="${srcset(i.img, rel)}" sizes="(max-width: 500px) 100vw, 33vw" width="${s.w}" height="${s.h}" alt="${esc(i.title)}" loading="lazy" decoding="async">`; })()
       : '';
-    return `<a href="${rel(i.href)}" class="card"><div class="card-title"><h3>${esc(i.title)}</h3></div>${img}</a>`;
+    return `<a href="${rel(i.href)}" class="card${i.draft && c.preview ? ' is-draft' : ''}"><div class="card-title"><h3>${esc(i.title)}</h3></div>${img}</a>`;
   }).join('');
   return `<div class="grid c3 cards">${html}</div>`;
 }

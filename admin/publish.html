@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Publish · Ralitza Toneva</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <style>
+    body { font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 640px; margin: 3rem auto; padding: 0 1.25rem; color: #222; }
+    h1 { font-size: 1.5rem; margin: 0 0 1.5rem; }
+    .box { border: 1px solid #ddd; border-radius: 10px; padding: 1rem 1.25rem; margin: 1rem 0; }
+    .label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: #777; }
+    .value { margin: 0.25rem 0 0; }
+    button { font: inherit; font-weight: 600; padding: 0.7rem 1.4rem; border: 0; border-radius: 8px; background: #1565c0; color: #fff; cursor: pointer; }
+    button:disabled { background: #9db6d3; cursor: default; }
+    #status { margin-top: 1rem; min-height: 1.5em; }
+    .ok { color: #1b7f3b; } .err { color: #b3261e; }
+    a { color: #1565c0; }
+    nav { margin-top: 2rem; display: flex; gap: 1.5rem; font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <h1>Publish to the live site</h1>
+
+  <p>Copies the current preview to the live site, without drafts. About two minutes later it is online.</p>
+
+  <div class="box">
+    <div class="label">Last change in the editor</div>
+    <p class="value" id="latest">…</p>
+  </div>
+  <div class="box">
+    <div class="label">Last published to the live site</div>
+    <p class="value" id="published">…</p>
+  </div>
+
+  <button id="publish" disabled>Publish to live site</button>
+  <div id="status" role="status" aria-live="polite"></div>
+
+  <nav>
+    <a href="./">← Editor</a>
+    <a href="../bg/">Preview site</a>
+    <a href="https://tonevastatic.github.io/tonevastatic/bg/">Live site</a>
+  </nav>
+
+  <script>
+    // This page uses the GitHub sign-in of the editor (stored in this browser by the editor) to
+    // start the "Publish to live site" workflow of this repository. See .github/workflows/publish-live.yml.
+    const REPO = 'Tonevastatic/tonevastatic-cms';
+    const LIVE_REPO = 'Tonevastatic/tonevastatic';
+    const API = 'https://api.github.com/repos/';
+    const $ = (id) => document.getElementById(id);
+    const status = (text, cls = '') => { $('status').textContent = text; $('status').className = cls; };
+    const when = (iso) => new Date(iso).toLocaleString();
+
+    let token = '';
+    try { token = (JSON.parse(localStorage.getItem('sveltia-cms.user') || '{}') || {}).token || ''; } catch (e) {}
+
+    // Reading needs no sign-in: both repositories are public. Only starting the publish does.
+    const get = (url) => fetch(url, { headers: { Accept: 'application/vnd.github+json' } })
+      .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
+
+    async function refresh() {
+      try {
+        const [c] = await get(API + REPO + '/commits?per_page=1');
+        $('latest').textContent = `${c.commit.message.split('\n')[0]} · ${when(c.commit.committer.date)}`;
+      } catch (e) { $('latest').textContent = 'Could not be read.'; }
+      try {
+        const [c] = await get(API + LIVE_REPO + '/commits?per_page=1');
+        $('published').textContent = `${c.commit.message.split('\n')[0]} · ${when(c.commit.committer.date)}`;
+      } catch (e) { $('published').textContent = 'Could not be read.'; }
+    }
+
+    /** Follow the newest run of the publish workflow until it has finished. */
+    async function follow(startedAfter) {
+      for (let i = 0; i < 90; i++) {
+        await new Promise((r) => setTimeout(r, 5000));
+        let run;
+        try {
+          const data = await get(API + REPO + '/actions/runs?event=repository_dispatch&per_page=1');
+          run = data.workflow_runs[0];
+        } catch (e) { continue; }
+        if (!run || new Date(run.created_at) < startedAfter) { status('Waiting for GitHub to start…'); continue; }
+        if (run.status !== 'completed') { status('Publishing… (building the live site)'); continue; }
+        if (run.conclusion === 'success') {
+          status('Published. The live site shows it within a minute or two (Ctrl+F5 to refresh).', 'ok');
+          refresh();
+        } else {
+          status('Publishing failed. Details: ' + run.html_url, 'err');
+        }
+        $('publish').disabled = false;
+        return;
+      }
+      status('Still running. Check the Actions tab on GitHub.', 'err');
+      $('publish').disabled = false;
+    }
+
+    $('publish').addEventListener('click', async () => {
+      if (!confirm('Publish the current preview to the live site?')) return;
+      $('publish').disabled = true;
+      status('Starting…');
+      const startedAfter = new Date(Date.now() - 60000);
+      try {
+        const r = await fetch(API + REPO + '/dispatches', {
+          method: 'POST',
+          headers: { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ event_type: 'publish-live' }),
+        });
+        if (!r.ok) throw new Error(r.status);
+        status('Started. Publishing…');
+        follow(startedAfter);
+      } catch (e) {
+        status('GitHub refused the request (' + e.message + '). Sign in to the editor again, then retry.', 'err');
+        $('publish').disabled = false;
+      }
+    });
+
+    if (token) {
+      $('publish').disabled = false;
+    } else {
+      status('Sign in to the editor first (in this browser), then come back to this page.', 'err');
+    }
+    refresh();
+  </script>
+</body>
+</html>
