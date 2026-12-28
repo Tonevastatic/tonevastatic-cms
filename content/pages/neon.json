@@ -10,7 +10,6 @@
     "blocks": [
       {
         "type": "text",
-        "style": "normal",
         "width": "full",
         "text": "<h4>Бурлеска пърформанс</h4>"
       },
@@ -27,14 +26,12 @@
         "right": [
           {
             "type": "text",
-            "style": "normal",
             "text": "<ul><li>Garage-collective : Ирена Цветанова, Александър Георгиев, Жана Пенчева</li><li>Сценография и костюми: Ралица Тонева</li><li>Снимки: Пламен Трифонов, JoroAranjoro</li><li>Университетски театър НБУ, София</li><li>ДНК, София, 2015</li></ul>"
           }
         ]
       },
       {
         "type": "text",
-        "style": "normal",
         "text": "<p>Сценично произведение, изпълнено през нощта, фасилитатор на поетични пространства, сестра на бурлеската и крехка и остра атмосфера на празненство и протест. … флирт, елитизъм, гротеска, съпротива, сарказъм и секс пара.</p><p>Номинация ИКАР 2016 за съвременен танц и пърформанс</p>"
       },
       {
@@ -70,7 +67,6 @@
     "blocks": [
       {
         "type": "text",
-        "style": "normal",
         "width": "full",
         "text": "<h4>Burlesque performance</h4>"
       },
@@ -87,14 +83,12 @@
         "right": [
           {
             "type": "text",
-            "style": "normal",
             "text": "<ul><li>By Garage-collective :Irena Tsvetanova, Aleksandar Georgiev, Zhana Pencheva</li><li>Set and costume design: Ralitza Toneva</li><li>Music: Emilian Gatsov- Elbi</li><li>Photos: Plamen Trifonov, JoroAranjoro</li><li>University Theatre NBU, Sofia</li><li>DNK, Sofia 2015</li></ul>"
           }
         ]
       },
       {
         "type": "text",
-        "style": "normal",
         "text": "<p>A stage work performed in the night, facilitator of poetic spaces, sister of burlesque and a fragile and edgy atmosphere of celebration and protest. …flirtyness, elitism, grotesque, resistance, sarcasm and sex steam.</p><p>Nomination Ikar 2016 for contemporary dance and performance</p>"
       },
       {

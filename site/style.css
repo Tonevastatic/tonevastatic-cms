@@ -778,6 +778,14 @@ footer {
 .detail > :is(h2, h3, h4, h5) {
   padding-bottom: 2em;
 }
+/* Narrow pages (drawings): Heading 5 is the line under the title, as the "Large" text style was */
+.detail > h5 {
+  font-size: 1.2em;
+  line-height: 1.5;
+  margin: 0;
+  padding-bottom: 1.5em;
+  opacity: 0.8;
+}
 
 /* Home page: the featured post fills the screen */
 .fullscreen-link {

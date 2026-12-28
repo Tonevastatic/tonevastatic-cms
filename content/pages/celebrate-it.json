@@ -10,7 +10,6 @@
     "blocks": [
       {
         "type": "text",
-        "style": "normal",
         "text": "<ul><li>Хореографска творба на Жана Пенчева и Александър Георгиев (платформа за независими артисти Garage-collective)</li><li>с участието на хора със специални нужди от Социален център Бургас</li><li>снимки: Мирослава Бачева</li><li>Сценография и костюми: Ралица Тонева</li><li>Младежки културен център, Бургас / 2016</li></ul>",
         "width": "half"
       },
@@ -39,7 +38,6 @@
     "blocks": [
       {
         "type": "text",
-        "style": "normal",
         "text": "<ul><li>Choreographic work by Zhana Pencheva and Aleksandar Georgiev (Garage-collective platform for independent artists)</li><li>with the participation of  people with special needs from Social Center Burgas</li><li>photos @ Miroslava Bacheva</li><li>Set and costume design Ralitza Toneva</li><li>Youth Cultural Center, Burgas / 2016</li></ul>",
         "width": "half"
       },

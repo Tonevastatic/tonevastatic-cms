@@ -5,7 +5,6 @@
     "blocks": [
       {
         "type": "text",
-        "style": "normal",
         "width": "full",
         "text": "<p>Test</p>"
       },
@@ -30,7 +29,6 @@
       },
       {
         "type": "text",
-        "style": "normal",
         "width": "full",
         "text": "<p>Test 2345</p>"
       }
@@ -48,7 +46,6 @@
     "blocks": [
       {
         "type": "text",
-        "style": "normal",
         "width": "full",
         "text": "<p>Test</p>"
       },
@@ -73,7 +70,6 @@
       },
       {
         "type": "text",
-        "style": "normal",
         "width": "full",
         "text": ""
       }

@@ -10,13 +10,11 @@
     "blocks": [
       {
         "type": "text",
-        "style": "normal",
         "width": "full",
         "text": "<h4>от Уилям Шекспир</h4>"
       },
       {
         "type": "text",
-        "style": "normal",
         "text": "<ul><li>Независим театрален спектакъл</li><li>режисьор: Юлиян Петров</li><li>„I Am Studio“, София, 2015</li><li>Костюми и визуална адаптация на пространството: Ралица Тонева</li><li>снимки: JoroAranjoro</li></ul>",
         "width": "half"
       },
@@ -45,13 +43,11 @@
     "blocks": [
       {
         "type": "text",
-        "style": "normal",
         "width": "full",
         "text": "<h4>by William Shakespeare</h4>"
       },
       {
         "type": "text",
-        "style": "normal",
         "text": "<ul><li>Independent theatre performance</li><li>directed by Julian Petrov</li><li>“I Am Studio”, Sofia, 2015</li><li>Costume design and visual adaptation of the space: Ralitza Toneva</li><li>photos by JoroAranjoro</li></ul>",
         "width": "half"
       },

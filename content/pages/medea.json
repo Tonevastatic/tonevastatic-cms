@@ -10,13 +10,11 @@
     "blocks": [
       {
         "type": "text",
-        "style": "normal",
         "width": "full",
         "text": "<h4>Танцов пърформанс на Мирослав Йорданов</h4>"
       },
       {
         "type": "text",
-        "style": "normal",
         "text": "<ul><li>Участват: Мирослава Захова, Никола Борисов, Зигфрид</li><li>Музика: Юрий Бонджуков</li><li>Асистент: Елена Димитрова</li><li>Светлинен дизайн: Ралица Тонева</li><li>Снимки: Росен Донев</li><li>Галерия Графит, Варна, 2012</li></ul>",
         "width": "half"
       },
@@ -41,13 +39,11 @@
     "blocks": [
       {
         "type": "text",
-        "style": "normal",
         "width": "full",
         "text": "<h4>Dance performance by Miroslav Jordanov</h4>"
       },
       {
         "type": "text",
-        "style": "normal",
         "text": "<ul><li>With: Miroslava Zakhova, Nikola Borisov, Siegfrid</li><li>Music: Yuriy Bondzhukov</li><li>Assistant: Elena Dimitrova</li><li>Light design: Ralitza Toneva</li><li>Photos by Rossen Donev</li><li>Graffit Gallery, Varna, 2012</li></ul>",
         "width": "half"
       },

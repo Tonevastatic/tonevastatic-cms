@@ -10,13 +10,11 @@
     "blocks": [
       {
         "type": "text",
-        "style": "normal",
         "width": "full",
         "text": "<h4>Пърформанс-четения на нова драма в не-театрални пространства</h4>"
       },
       {
         "type": "text",
-        "style": "normal",
         "text": "<ul><li>Straße zum Strand / Пътят към плажа</li><li>от Улрике Фрайзинг</li><li>Режисьор: Петко Стоянов</li><li>Сценография и костюми: Елена Шопова и Златна Михайлова</li><li>Светлинен дизайн: Ралица Тонева</li><li>Снимки: Велина Кокалова и Иван-Александър</li><li>Музей за съвременно изкуство София Арсенал (САМСИ), 2013</li></ul>",
         "width": "half"
       },
@@ -45,13 +43,11 @@
     "blocks": [
       {
         "type": "text",
-        "style": "normal",
         "width": "full",
         "text": "<h4>Performance-readings of New Drama in Non-Theatrical Spaces</h4>"
       },
       {
         "type": "text",
-        "style": "normal",
         "text": "<ul><li>Straße zum Strand / Road to the Beach</li><li>by Ulrike Freising</li><li>Directed by Petko Stoyanov</li><li>Set and Costume Design: Elena Shopova and Zlatna Mihaylova</li><li>Light design: Ralitza Toneva</li><li>Photos: Velina Kokalova and Ivan-Aleksandur</li><li>Sofia Arsenal Museum for Contemporary Art (SAMCA), 2013</li></ul>",
         "width": "half"
       },

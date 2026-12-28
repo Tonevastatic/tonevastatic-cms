@@ -88,7 +88,6 @@ collections:
               - name: text
                 label: Text
                 fields: &text_fields
-                  - { name: style, label: Text style, widget: select, i18n: duplicate_if_empty, default: normal, options: [{ label: Normal, value: normal }, { label: Large, value: description }, { label: Small, value: small }] }
                   - { name: width, label: Width, widget: select, i18n: duplicate_if_empty, default: full, options: [{ label: Full width, value: full }, { label: Half width, value: half }] }
                   - { name: text, label: Text, widget: richtext, format: html, i18n: true, buttons: [heading-two, heading-three, heading-four, heading-five, bold, italic, underline, strikethrough, link, bulleted-list, numbered-list, quote, align], hint: "Headings: Heading 2 is large, Heading 3 medium, Heading 4 small italic (the site's usual heading), Heading 5 small italic with more space below." }
               - name: columns

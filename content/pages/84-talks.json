@@ -10,8 +10,7 @@
     "blocks": [
       {
         "type": "text",
-        "style": "description",
-        "text": "<p>Костюмни скици за представление на Стефани Ханджийска и Коста Каркашян</p>"
+        "text": "<h5>Костюмни скици за представление на Стефани Ханджийска и Коста Каркашян</h5>"
       },
       {
         "type": "gallery",
@@ -34,8 +33,7 @@
     "blocks": [
       {
         "type": "text",
-        "style": "description",
-        "text": "<p>Costume drawings for a performance by Stephanie Handjiiska & Kosta Karakashyan</p>"
+        "text": "<h5>Costume drawings for a performance by Stephanie Handjiiska & Kosta Karakashyan</h5>"
       },
       {
         "type": "gallery",

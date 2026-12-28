@@ -10,13 +10,11 @@
     "blocks": [
       {
         "type": "text",
-        "style": "normal",
         "width": "full",
         "text": "<h5>видеотриптих върху съвременна българска поезия В сътрудничество със Спартак Йорданов</h5>"
       },
       {
         "type": "text",
-        "style": "small",
         "text": "<p>2022</p>"
       },
       {
@@ -32,7 +30,6 @@
         "right": [
           {
             "type": "text",
-            "style": "normal",
             "text": "<ul><li>Поезия:</li><li>Радослав Чичев „Знам“</li><li>Цвета Софрониева „Интерференция на вини“</li><li>Илко Димитров „Айсбергът“</li><li></li><li>Художници и видеообработка: Ралица Тонева, Спартак Йорданов</li><li>Гласове: Елена Димитрова, Цветан Алексиев, Юлиана Сайска</li><li>Музика: и звукообработка Любомир Брашненков, Ангел Додов</li><li>Графичен дизайн: Георги Шаров</li><li>Продукция: Сдружение “Форс минор” 2022</li><li>Партньори: Културен център на СУ, Дом на киното, Столична библиотека,</li><li>Национален природонаучен музей при БАН и “Литературни срещи”</li></ul>"
           }
         ]
@@ -47,7 +44,6 @@
       },
       {
         "type": "text",
-        "style": "normal",
         "text": "<p>Изкуствата, замесени в триптиха „Друга светлина“, функционират едновременно и равнопоставено. За „Друга светлина” е еднакво вярно, че е произведение в сферата на литературното изкуство, на живописта или на аудио-визуалните форми. Творбата работи с асоциативните движения между текст, звук и изображение в думите, ритъма, гласа, тембъра, субстанцията, цвета и композицията. Светлината е градивен елемент на абстрактната композиция, както и водеща нишка в поезията. Изображенията са създадени от художниците Ралица Тонева и Спартак Йорданов чрез видеозаснемане на експерименти с течности, пигменти, субстанции и разнообразни материали. Тази специфична авторска техника, която двамата разработват от 12 години, е близо до т.нар. живопис под камера и до жестовата живопис.</p><p><em>Honorable Mention от Weimar Poetry Film Award за „Знам“</em></p><p><em>Участия :\n„Литературни срещи“ 2022, София\n„Драматургия на пространството“ - колективна изложба на секция „Сценография“, СБХ 2022\n„Double that 2” -колективна изложба Host Gallery, 2025 София</em></p><p><em>С финансовата подкрепа на Национален фонд „Култура“</em></p>"
       }
     ]
@@ -58,13 +54,11 @@
     "blocks": [
       {
         "type": "text",
-        "style": "normal",
         "width": "full",
         "text": "<h5>Video triptych on contemporary Bulgarian poetry</h5>"
       },
       {
         "type": "text",
-        "style": "small",
         "text": "<p>2022</p>"
       },
       {
@@ -80,7 +74,6 @@
         "right": [
           {
             "type": "text",
-            "style": "normal",
             "text": "<ul><li>Poetry:</li><li>Radoslav Chichev \"Know\"</li><li>Tsveta Sofronieva \"Interference of Guilt\"</li><li>Ilko Dimitrov \"The Iceberg\"</li><li></li><li>Artists and video editing: Ralitza Toneva, Spartak Yordanov</li><li>Voices: Elena Dimitrova, Tsvetan Alexiev, Yuliana Saiska</li><li>Music and sound design: Lyubomir Brashnenkov, Angel Dodov</li><li>Graphic design: Georgi Sharov</li><li>Production: Association “Force Mineure” 2022</li><li>Partners: Sofia University Cultural Center, “House of Cinema”, Sofia City Library,</li><li>National Museum of Natural History at the Bulgarian Academy of Sciences, and “Literary Meetings”</li></ul>"
           }
         ]
@@ -95,7 +88,6 @@
       },
       {
         "type": "text",
-        "style": "normal",
         "text": "<p>The arts involved in the triptych “Other Light” function simultaneously and on equal terms. It is equally true to say that “Other Light” is a work in the field of literary art, painting, or audiovisual forms. The piece works with the associative movements between text, sound, and image - in the words, rhythm, voice, timbre, substance, color, and composition. Light is both a structural element of the abstract composition and a leading thread in the poetry. The images were created by artists Ralitza Toneva and Spartak Yordanov through video recording of experiments with liquids, pigments, substances, and various materials. This specific authorial technique, which the two have been developing for 12 years, is close to the so-called painting under camera and to gestural painting.</p><p><em>Honorable Mention from the Weimar Poetry Film Award for “Know”</em></p><p><em>Participations ::\n“Literary Meetings” 2022, Sofia\n”Space Dramaturgy” – group exhibition of the “Scenography” section, UBA / 2022\n”Double that 2” – group exhibition , Host Gallery, 2025 Sofia</em></p><p><em>With the financial support of the National Culture Fund, Bulgaria</em></p>"
       }
     ]

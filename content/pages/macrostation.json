@@ -10,13 +10,11 @@
     "blocks": [
       {
         "type": "text",
-        "style": "normal",
         "width": "full",
         "text": "<h5>аудио-визуален пърформанс</h5>"
       },
       {
         "type": "text",
-        "style": "normal",
         "text": "<ul><li>визия – Спартак Йорданов, Ралица Тонева</li><li>звук – Венцислав Диков</li></ul>",
         "width": "half"
       },
@@ -33,7 +31,6 @@
       },
       {
         "type": "text",
-        "style": "normal",
         "text": "<p>Macrostation е аудио-визуален проект, фокусиран върху живото взаимодействие между звук и образ. Той изследва динамичната връзка между двете медии, създавайки постоянно развиващи се композиции, в които всеки елемент реагира на другия. Чрез комбиниране на дигитални медии с живо изпълнение, Macrostation усилва акта на създаване на образ и звуков експеримент, превръщайки ги в потапящо, непрекъснато променящо се изживяване.</p>"
       },
       {
@@ -75,13 +72,11 @@
     "blocks": [
       {
         "type": "text",
-        "style": "normal",
         "width": "full",
         "text": "<h5>audio-visual performance</h5>"
       },
       {
         "type": "text",
-        "style": "normal",
         "text": "<ul><li>vision - Spartak Yordanov, Ralitza Toneva</li><li>sound - Ventzislav Dikov</li></ul>",
         "width": "half"
       },
@@ -98,7 +93,6 @@
       },
       {
         "type": "text",
-        "style": "normal",
         "text": "<p>Macrostation is an audio- visual project, which is based on the live interaction of sound and vision.It explores the process of reaction between the two media and creates constantly evolving audiovisual compositions. Digital media combines with live performance to magnify the act of image creation and sound experiment.</p>"
       },
       {

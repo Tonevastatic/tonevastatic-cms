@@ -10,12 +10,10 @@
     "blocks": [
       {
         "type": "text",
-        "style": "small",
         "text": "<p>2016</p>"
       },
       {
         "type": "text",
-        "style": "normal",
         "text": "<p>Късометражно видео- рисуване под камера </p><p><em>В сътрудничество със Спартак Йорданов</em></p>"
       },
       {
@@ -49,12 +47,10 @@
     "blocks": [
       {
         "type": "text",
-        "style": "small",
         "text": "<p>2016</p>"
       },
       {
         "type": "text",
-        "style": "normal",
         "text": "<p>Short video- painting under camera </p><p><em>In collaboration with Spartak Yordanov</em></p>"
       },
       {

@@ -10,7 +10,6 @@
     "blocks": [
       {
         "type": "text",
-        "style": "normal",
         "width": "full",
         "text": "<h5>видео в сътрудничество с Клара Стоянова</h5>"
       },
@@ -27,14 +26,12 @@
         "right": [
           {
             "type": "text",
-            "style": "normal",
             "text": "<ul><li>идея: Ралица Тонева и Клара Стоянова</li><li>реж. Клара Стоянова</li></ul>"
           }
         ]
       },
       {
         "type": "text",
-        "style": "normal",
         "text": "<p>Първа награда на конкурса за късометражен ням филм на фестивал „180 градуса” 2016\nПърво място в конкурсната програма за късометражно кино на „BULDOC Berlin 2016 – Дни на българското документално кино”</p>"
       },
       {
@@ -56,7 +53,6 @@
     "blocks": [
       {
         "type": "text",
-        "style": "normal",
         "width": "full",
         "text": "<h5>video in collaboration with Klara Stoyanova</h5>"
       },
@@ -73,14 +69,12 @@
         "right": [
           {
             "type": "text",
-            "style": "normal",
             "text": "<ul><li>idea: Ralitza Toneva and Klara Stoyanova</li><li>dir. Klara Stoyanova</li></ul>"
           }
         ]
       },
       {
         "type": "text",
-        "style": "normal",
         "text": "<p>First prize at the short silent film competition at the “180 Degrees” Festival 2016<br/>\nFirst place in the short film competition program at “BULDOC Berlin 2016 – Days of Bulgarian Documentary Cinema”</p>"
       },
       {

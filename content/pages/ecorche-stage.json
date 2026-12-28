@@ -10,19 +10,16 @@
     "blocks": [
       {
         "type": "text",
-        "style": "normal",
         "width": "full",
         "text": "<h4>Tанцов пърформанс на Мирослав Йорданов и Валери Миленков</h4>"
       },
       {
         "type": "text",
-        "style": "normal",
         "text": "<ul><li>Участва: Валери Миленков</li><li>Костюм и светлинен дизайн: Ралица Тонева</li><li>Музика: Юрий Бонджуков</li><li>Снимки: Ненчо Балкански, Мирослав Йорданов, Ралица Тонева</li><li>the fridge, София, 2010</li></ul>",
         "width": "half"
       },
       {
         "type": "text",
-        "style": "normal",
         "text": "<p><em>Участия в Изложби:\n„Иновативният костюм на XXI век: следващото поколение“\nТеатрален музей А. А. Бахрушин, Москва</em></p>"
       },
       {
@@ -69,19 +66,16 @@
     "blocks": [
       {
         "type": "text",
-        "style": "normal",
         "width": "full",
         "text": "<h4>Dance performance by Miroslav Jordanov and Valeri Milenkov</h4>"
       },
       {
         "type": "text",
-        "style": "normal",
         "text": "<ul><li>Dance :Valeri Milenkov</li><li>Costume and light design by Ralitza Toneva</li><li>Music: Yuriy Bondzhukov</li><li>Photos by Nencho Balkansky, Miroslav Jordanov, Ralitza Toneva</li><li>the fridge, Sofia, 2010</li></ul>",
         "width": "half"
       },
       {
         "type": "text",
-        "style": "normal",
         "text": "<p><em>Exhibition participations: “Innovative costume of the 21st century: the next generation” A.A. Bakhrushin Theater Museum, Moscow</em></p>"
       },
       {

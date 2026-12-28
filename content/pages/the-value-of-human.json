@@ -10,19 +10,16 @@
     "blocks": [
       {
         "type": "text",
-        "style": "normal",
         "width": "full",
         "text": "<h4>В изложбата „Публика\" на Яна Лозева Emergency Theatre представя сценичен разказ на Цвета Софрониева, режисиран от Юлиана Сайска.</h4>"
       },
       {
         "type": "text",
-        "style": "normal",
         "text": "<ul><li>Драматург: Цвета Софрониева.</li><li>Режисьор: Юлиана Сайска</li><li>Музика: Елица Алексиева.</li><li>Сценография и светлинна среда: Ралица Тонева</li><li>Участват: Елена Димитрова, Юлиана Сайска, Яна Мороз, Елица Алексиева и Велислав Павлов</li><li>Фотограф: Мартин Атанасов</li><li>Галерия Куб -Топлоцентрала 2023</li></ul>",
         "width": "half"
       },
       {
         "type": "text",
-        "style": "normal",
         "text": "<p>Emergency Theatre представя „Цената на човека” на Цвета Софрониева - интерактивно представление, очертаващо бъдещето в множествено число. Антропо(с)цена е ключовата дума в едноименната книга на Софрониева, която е в основата на този сценичен разказ, търсещ естетиката на нашето време в пресечното пространство на поезията и познанието, на самотата и принадлежността, на любопитството към света и наратива за човека. Сцената днес не е театърът, а сме самите ние в ограниченото пространство на планетата. Каква е цената, която плащаме?</p>"
       },
       {
@@ -48,19 +45,16 @@
     "blocks": [
       {
         "type": "text",
-        "style": "normal",
         "width": "full",
         "text": "<h4>In Yana Lozeva's exhibition 'Audience', Emergency Theatre presents a performance based on texts by Tzveta Sofronieva.</h4>"
       },
       {
         "type": "text",
-        "style": "normal",
         "text": "<ul><li>Playwright: Tzveta Sofronieva.</li><li>Director: Juliana Saiska.</li><li>Music: Elitza Alexieva.</li><li>Stage and light design: Ralitza Toneva.</li><li>With Elena Dimitrova, Juliana Saiska, Yana Moroz, Elitza Alexieva and Velislav Pavlov</li><li>Photos by Martin Atanasov</li><li>Cube Gallery- Toplocentrala 2023</li></ul>",
         "width": "half"
       },
       {
         "type": "text",
-        "style": "normal",
         "text": "<p>Emergency Theatre presents ‘The Value of a Human’ by Tzveta Sofronieva - an interactive performance outlining the plurality of future. Anthropo(s)cene, as coined in Sofronieva’s book of the same name, is the key word in the search for the aesthetics of our time in the intersection of poetry and knowledge, loneliness and belonging, curiosity about the world and the narratives we create. The stage today is not the theater, but we ourselves in the limited space of the planet. At what cost?</p>"
       },
       {
