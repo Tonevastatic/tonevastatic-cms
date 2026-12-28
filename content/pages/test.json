@@ -6,6 +6,7 @@
       {
         "type": "text",
         "style": "normal",
+        "width": "full",
         "text": "<p>Test</p>"
       },
       {
@@ -13,6 +14,19 @@
         "urls": [
           "https://youtu.be/h1BsKIP4uYM?si=nz_F3FKJdrE8McXM"
         ]
+      },
+      {
+        "type": "gallery",
+        "images": [
+          "/images/11s_1.webp",
+          "/images/10s_1.webp",
+          "/images/14s_1.webp",
+          "/images/15s_1.webp"
+        ],
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "square": false
       }
     ],
     "section": "video",
@@ -29,6 +43,7 @@
       {
         "type": "text",
         "style": "normal",
+        "width": "full",
         "text": "<p>Test</p>"
       },
       {
@@ -36,6 +51,19 @@
         "urls": [
           "https://youtu.be/h1BsKIP4uYM?si=nz_F3FKJdrE8McXM"
         ]
+      },
+      {
+        "type": "gallery",
+        "images": [
+          "/images/11s_1.webp",
+          "/images/10s_1.webp",
+          "/images/14s_1.webp",
+          "/images/15s_1.webp"
+        ],
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "square": false
       }
     ],
     "description": ""
