@@ -114,9 +114,18 @@
           }
         };
 
+        // ---- Blocks are always open: no expand / collapse
+        const keepOpen = () => {
+          for (const b of document.querySelectorAll('button[aria-expanded="false"][aria-label="Expand"]')) b.click();
+          for (const item of document.querySelectorAll('button, [role="menuitem"]')) {
+            if (!item.hidden && /^(Expand|Collapse) All$/.test(item.textContent.trim())) item.hidden = true;
+          }
+        };
+
         const updateAll = () => {
           update();
           textToolbars();
+          keepOpen();
         };
         new MutationObserver(updateAll).observe(document.body, { childList: true, subtree: true, characterData: true });
         addEventListener('hashchange', updateAll);
@@ -150,7 +159,12 @@
       #publish-live:hover { background: #156a31; }
       /* the 文A buttons that copy one language over the other */
       button[aria-label^="Translate from"] { display: none !important; }
-      [role="menuitem"][hidden], [role="menuitemcheckbox"][hidden] { display: none !important; }
+      [role="menuitem"][hidden], [role="menuitemcheckbox"][hidden], button[hidden] { display: none !important; }
+      /* no expand / collapse arrows on blocks; the block names stay */
+      button[aria-expanded][aria-label="Collapse"],
+      button[aria-expanded][aria-label="Expand"] { pointer-events: none; }
+      button[aria-expanded][aria-label="Collapse"] > .material-symbols-outlined,
+      button[aria-expanded][aria-label="Expand"] > .material-symbols-outlined { display: none; }
       .tv-block-buttons { display: inline-flex; margin-left: 4px; }
       /* while a toolbar button picks a style, the style menu stays out of sight */
       body.tv-silent-menu .content.menu { visibility: hidden !important; }

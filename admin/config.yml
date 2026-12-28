@@ -83,7 +83,7 @@ collections:
             widget: list
             i18n: true
             required: false
-            collapsed: auto
+            collapsed: false
             types:
               - name: text
                 label: Text
