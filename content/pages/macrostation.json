@@ -9,9 +9,10 @@
     "description": "аудио-визуален пърформанс",
     "blocks": [
       {
-        "type": "heading",
-        "style": "subtitle",
-        "text": "аудио-визуален пърформанс"
+        "type": "text",
+        "style": "normal",
+        "width": "full",
+        "text": "<h5>аудио-визуален пърформанс</h5>"
       },
       {
         "type": "text",
@@ -73,9 +74,10 @@
     "description": "audio-visual performance",
     "blocks": [
       {
-        "type": "heading",
-        "style": "subtitle",
-        "text": "audio-visual performance"
+        "type": "text",
+        "style": "normal",
+        "width": "full",
+        "text": "<h5>audio-visual performance</h5>"
       },
       {
         "type": "text",

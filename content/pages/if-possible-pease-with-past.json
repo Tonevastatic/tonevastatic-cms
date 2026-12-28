@@ -9,9 +9,10 @@
     "description": "имерсивна инсталация на Ралица Тонева",
     "blocks": [
       {
-        "type": "heading",
+        "type": "text",
         "style": "normal",
-        "text": "имерсивна инсталация на Ралица Тонева"
+        "width": "full",
+        "text": "<h4>имерсивна инсталация на Ралица Тонева</h4>"
       },
       {
         "type": "columns",
@@ -74,9 +75,10 @@
     "description": "immersive installation by Ralitza Toneva",
     "blocks": [
       {
-        "type": "heading",
+        "type": "text",
         "style": "normal",
-        "text": "immersive installation by Ralitza Toneva"
+        "width": "full",
+        "text": "<h4>immersive installation by Ralitza Toneva</h4>"
       },
       {
         "type": "columns",

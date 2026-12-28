@@ -9,9 +9,10 @@
     "description": "Бурлеска пърформанс",
     "blocks": [
       {
-        "type": "heading",
+        "type": "text",
         "style": "normal",
-        "text": "Бурлеска пърформанс"
+        "width": "full",
+        "text": "<h4>Бурлеска пърформанс</h4>"
       },
       {
         "type": "columns",
@@ -68,9 +69,10 @@
     "description": "Burlesque performance",
     "blocks": [
       {
-        "type": "heading",
+        "type": "text",
         "style": "normal",
-        "text": "Burlesque performance"
+        "width": "full",
+        "text": "<h4>Burlesque performance</h4>"
       },
       {
         "type": "columns",

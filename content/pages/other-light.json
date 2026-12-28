@@ -9,9 +9,10 @@
     "description": "видеотриптих върху съвременна българска поезия В сътрудничество със Спартак Йорданов",
     "blocks": [
       {
-        "type": "heading",
-        "style": "subtitle",
-        "text": "видеотриптих върху съвременна българска поезия В сътрудничество със Спартак Йорданов"
+        "type": "text",
+        "style": "normal",
+        "width": "full",
+        "text": "<h5>видеотриптих върху съвременна българска поезия В сътрудничество със Спартак Йорданов</h5>"
       },
       {
         "type": "text",
@@ -56,9 +57,10 @@
     "description": "Video triptych on contemporary Bulgarian poetry",
     "blocks": [
       {
-        "type": "heading",
-        "style": "subtitle",
-        "text": "Video triptych on contemporary Bulgarian poetry"
+        "type": "text",
+        "style": "normal",
+        "width": "full",
+        "text": "<h5>Video triptych on contemporary Bulgarian poetry</h5>"
       },
       {
         "type": "text",

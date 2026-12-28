@@ -9,9 +9,10 @@
     "description": "по едноименния роман на Томас Бернхард",
     "blocks": [
       {
-        "type": "heading",
+        "type": "text",
         "style": "normal",
-        "text": "по едноименния роман на Томас Бернхард"
+        "width": "full",
+        "text": "<h4>по едноименния роман на Томас Бернхард</h4>"
       },
       {
         "type": "text",
@@ -47,9 +48,10 @@
     "description": "based on the eponymous novel by Thomas Bernhard",
     "blocks": [
       {
-        "type": "heading",
+        "type": "text",
         "style": "normal",
-        "text": "based on the eponymous novel by Thomas Bernhard"
+        "width": "full",
+        "text": "<h4>based on the eponymous novel by Thomas Bernhard</h4>"
       },
       {
         "type": "text",

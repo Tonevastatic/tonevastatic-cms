@@ -9,9 +9,10 @@
     "description": "Танцов пърформанс на Мирослав Йорданов",
     "blocks": [
       {
-        "type": "heading",
+        "type": "text",
         "style": "normal",
-        "text": "Танцов пърформанс на Мирослав Йорданов"
+        "width": "full",
+        "text": "<h4>Танцов пърформанс на Мирослав Йорданов</h4>"
       },
       {
         "type": "text",
@@ -39,9 +40,10 @@
     "description": "Dance performance by Miroslav Jordanov",
     "blocks": [
       {
-        "type": "heading",
+        "type": "text",
         "style": "normal",
-        "text": "Dance performance by Miroslav Jordanov"
+        "width": "full",
+        "text": "<h4>Dance performance by Miroslav Jordanov</h4>"
       },
       {
         "type": "text",

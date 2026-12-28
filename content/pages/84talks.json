@@ -9,9 +9,10 @@
     "description": "84 е необходимият брой разговори, за да се затвори успешно една сделка в корпоративния свят на продажбите.",
     "blocks": [
       {
-        "type": "heading",
+        "type": "text",
         "style": "normal",
-        "text": "84 е необходимият брой разговори, за да се затвори успешно една сделка в корпоративния свят на продажбите."
+        "width": "full",
+        "text": "<h4>84 е необходимият брой разговори, за да се затвори успешно една сделка в корпоративния свят на продажбите.</h4>"
       },
       {
         "type": "text",
@@ -44,9 +45,10 @@
     "description": "84 is the necessary number of conversations to successfully close a deal in the corporate world of sales.",
     "blocks": [
       {
-        "type": "heading",
+        "type": "text",
         "style": "normal",
-        "text": "84 is the necessary number of conversations to successfully close a deal in the corporate world of sales."
+        "width": "full",
+        "text": "<h4>84 is the necessary number of conversations to successfully close a deal in the corporate world of sales.</h4>"
       },
       {
         "type": "text",

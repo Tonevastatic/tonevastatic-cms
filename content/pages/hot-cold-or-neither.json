@@ -9,9 +9,10 @@
     "description": "стъкло, клони, коприна, процесорен вентилатор, диодно осветление",
     "blocks": [
       {
-        "type": "heading",
+        "type": "text",
         "style": "normal",
-        "text": "стъкло, клони, коприна, процесорен вентилатор, диодно осветление"
+        "width": "full",
+        "text": "<h4>стъкло, клони, коприна, процесорен вентилатор, диодно осветление</h4>"
       },
       {
         "type": "video",
@@ -48,9 +49,10 @@
     "description": "Found glass, silk, processor ventilator, wood, led lights",
     "blocks": [
       {
-        "type": "heading",
+        "type": "text",
         "style": "normal",
-        "text": "Found glass, silk, processor ventilator, wood, led lights"
+        "width": "full",
+        "text": "<h4>Found glass, silk, processor ventilator, wood, led lights</h4>"
       },
       {
         "type": "video",

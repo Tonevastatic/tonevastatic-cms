@@ -236,6 +236,11 @@ async function renderBlocks(blocks, c) {
   for (const raw of blocks || []) {
     const b = upgrade(raw);
     if (isEmpty(b)) continue;
+    if (isHeadingOnly(b)) {
+      flush();
+      main += b.text.trim();
+      continue;
+    }
     if (b.type === 'text' && (b.style || 'normal') === 'normal' && b.width !== 'half') {
       prose += lists((b.text || '').trim());
       continue;
@@ -256,8 +261,15 @@ const isEmpty = (b) =>
   !/<(img|iframe|video|hr)\b/i.test(b.text || '') &&
   !String(b.text || '').replace(/<[^>]*>|&nbsp;|\s/g, '');
 
+/** A Text block holding nothing but one heading, shown on its own between the other blocks. */
+const isHeadingOnly = (b) =>
+  b.type === 'text' && (b.style || 'normal') === 'normal' && b.width !== 'half' &&
+  /^<h([2-5])[^>]*>(?:(?!<\/?h[1-6]|<p\b|<ul|<ol)[\s\S])*<\/h\1>$/.test(String(b.text || '').trim());
+
 /** Blocks saved by earlier versions of the editor, in today's terms. */
 function upgrade(b) {
+  // the Heading block became part of the Text block: normal → heading 4, subtitle → heading 5
+  if (b.type === 'heading') return { type: 'text', style: 'normal', width: 'full', text: `<${b.style === 'subtitle' ? 'h5' : 'h4'}>${unwrapP(b.text)}</${b.style === 'subtitle' ? 'h5' : 'h4'}>` };
   if (b.type === 'list') return { type: 'text', style: 'normal', width: 'half', text: b.text };
   if (b.type === 'sponsor') return { type: 'image', image: b.logo, size: 'logo', place: 'left', caption: (b.lines || []).map((l) => (typeof l === 'string' ? l : l.line || '')).join('\n') };
   return b;
@@ -269,8 +281,6 @@ const lists = (html) => String(html || '').replace(/<ul(\s[^>]*)?>/g, '<ul class
 async function block(raw, c) {
   const b = upgrade(raw);
   switch (b.type) {
-    case 'heading':
-      return `<h2${b.style === 'subtitle' ? ' class="subtitle"' : ''}>${unwrapP(b.text)}</h2>`;
     case 'text': {
       const html = b.style === 'description' ? `<p class="description">${unwrapP(b.text)}</p>`
         : b.style === 'small' ? `<p class="sponsor-name">${unwrapP(b.text)}</p>`

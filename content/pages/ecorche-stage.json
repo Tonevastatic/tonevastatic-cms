@@ -9,9 +9,10 @@
     "description": "Tанцов пърформанс на Мирослав Йорданов и Валери Миленков",
     "blocks": [
       {
-        "type": "heading",
+        "type": "text",
         "style": "normal",
-        "text": "Tанцов пърформанс на Мирослав Йорданов и Валери Миленков"
+        "width": "full",
+        "text": "<h4>Tанцов пърформанс на Мирослав Йорданов и Валери Миленков</h4>"
       },
       {
         "type": "text",
@@ -67,9 +68,10 @@
     "description": "Dance performance by Miroslav Jordanov and Valeri Milenkov",
     "blocks": [
       {
-        "type": "heading",
+        "type": "text",
         "style": "normal",
-        "text": "Dance performance by Miroslav Jordanov and Valeri Milenkov"
+        "width": "full",
+        "text": "<h4>Dance performance by Miroslav Jordanov and Valeri Milenkov</h4>"
       },
       {
         "type": "text",

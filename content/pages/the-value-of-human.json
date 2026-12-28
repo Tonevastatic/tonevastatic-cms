@@ -9,9 +9,10 @@
     "description": "В изложбата „Публика\" на Яна Лозева Emergency Theatre представя сценичен разказ на Цвета Софрониева, режисиран от Юлиана Сайска.",
     "blocks": [
       {
-        "type": "heading",
+        "type": "text",
         "style": "normal",
-        "text": "В изложбата „Публика\" на Яна Лозева Emergency Theatre представя сценичен разказ на Цвета Софрониева, режисиран от Юлиана Сайска."
+        "width": "full",
+        "text": "<h4>В изложбата „Публика\" на Яна Лозева Emergency Theatre представя сценичен разказ на Цвета Софрониева, режисиран от Юлиана Сайска.</h4>"
       },
       {
         "type": "text",
@@ -46,9 +47,10 @@
     "description": "In Yana Lozeva's exhibition 'Audience', Emergency Theatre presents a performance based on texts by Tzveta Sofronieva.",
     "blocks": [
       {
-        "type": "heading",
+        "type": "text",
         "style": "normal",
-        "text": "In Yana Lozeva's exhibition 'Audience', Emergency Theatre presents a performance based on texts by Tzveta Sofronieva."
+        "width": "full",
+        "text": "<h4>In Yana Lozeva's exhibition 'Audience', Emergency Theatre presents a performance based on texts by Tzveta Sofronieva.</h4>"
       },
       {
         "type": "text",

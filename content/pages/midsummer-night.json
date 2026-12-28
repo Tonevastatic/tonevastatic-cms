@@ -9,9 +9,10 @@
     "description": "от Уилям Шекспир",
     "blocks": [
       {
-        "type": "heading",
+        "type": "text",
         "style": "normal",
-        "text": "от Уилям Шекспир"
+        "width": "full",
+        "text": "<h4>от Уилям Шекспир</h4>"
       },
       {
         "type": "text",
@@ -43,9 +44,10 @@
     "description": "by William Shakespeare",
     "blocks": [
       {
-        "type": "heading",
+        "type": "text",
         "style": "normal",
-        "text": "by William Shakespeare"
+        "width": "full",
+        "text": "<h4>by William Shakespeare</h4>"
       },
       {
         "type": "text",

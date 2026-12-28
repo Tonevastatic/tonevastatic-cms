@@ -9,9 +9,10 @@
     "description": "Театрален спектакъл по филма на Жан-Люк Годар и романа на Алберто Моравия",
     "blocks": [
       {
-        "type": "heading",
+        "type": "text",
         "style": "normal",
-        "text": "Театрален спектакъл по филма на Жан-Люк Годар и романа на Алберто Моравия"
+        "width": "full",
+        "text": "<h4>Театрален спектакъл по филма на Жан-Люк Годар и романа на Алберто Моравия</h4>"
       },
       {
         "type": "text",
@@ -46,9 +47,10 @@
     "description": "Theatre performance after the film by Jean-Luc Godard and Alberto Moravia's novel",
     "blocks": [
       {
-        "type": "heading",
+        "type": "text",
         "style": "normal",
-        "text": "Theatre performance after the film by Jean-Luc Godard and Alberto Moravia's novel"
+        "width": "full",
+        "text": "<h4>Theatre performance after the film by Jean-Luc Godard and Alberto Moravia's novel</h4>"
       },
       {
         "type": "text",

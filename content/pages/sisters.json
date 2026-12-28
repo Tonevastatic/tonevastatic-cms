@@ -9,9 +9,10 @@
     "description": "от Людмила Разумовска",
     "blocks": [
       {
-        "type": "heading",
+        "type": "text",
         "style": "normal",
-        "text": "от Людмила Разумовска"
+        "width": "full",
+        "text": "<h4>от Людмила Разумовска</h4>"
       },
       {
         "type": "text",
@@ -50,9 +51,10 @@
     "description": "by Ludmila Razumovska",
     "blocks": [
       {
-        "type": "heading",
+        "type": "text",
         "style": "normal",
-        "text": "by Ludmila Razumovska"
+        "width": "full",
+        "text": "<h4>by Ludmila Razumovska</h4>"
       },
       {
         "type": "text",

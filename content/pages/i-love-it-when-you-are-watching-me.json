@@ -9,9 +9,10 @@
     "description": "Танцова работа на Жана Пенчева",
     "blocks": [
       {
-        "type": "heading",
+        "type": "text",
         "style": "normal",
-        "text": "Танцова работа на Жана Пенчева"
+        "width": "full",
+        "text": "<h4>Танцова работа на Жана Пенчева</h4>"
       },
       {
         "type": "text",
@@ -44,9 +45,10 @@
     "description": "a dance work by Zhana Penkova Pencheva",
     "blocks": [
       {
-        "type": "heading",
+        "type": "text",
         "style": "normal",
-        "text": "a dance work by Zhana Penkova Pencheva"
+        "width": "full",
+        "text": "<h4>a dance work by Zhana Penkova Pencheva</h4>"
       },
       {
         "type": "text",

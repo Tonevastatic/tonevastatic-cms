@@ -9,9 +9,10 @@
     "description": "от Здрава Каменова",
     "blocks": [
       {
-        "type": "heading",
+        "type": "text",
         "style": "normal",
-        "text": "от Здрава Каменова"
+        "width": "full",
+        "text": "<h4>от Здрава Каменова</h4>"
       },
       {
         "type": "text",
@@ -45,9 +46,10 @@
     "description": "by Zdrava Kamenova",
     "blocks": [
       {
-        "type": "heading",
+        "type": "text",
         "style": "normal",
-        "text": "by Zdrava Kamenova"
+        "width": "full",
+        "text": "<h4>by Zdrava Kamenova</h4>"
       },
       {
         "type": "text",

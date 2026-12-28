@@ -9,9 +9,10 @@
     "description": "видео в сътрудничество с Клара Стоянова",
     "blocks": [
       {
-        "type": "heading",
-        "style": "subtitle",
-        "text": "видео в сътрудничество с Клара Стоянова"
+        "type": "text",
+        "style": "normal",
+        "width": "full",
+        "text": "<h5>видео в сътрудничество с Клара Стоянова</h5>"
       },
       {
         "type": "columns",
@@ -54,9 +55,10 @@
     "description": "video in collaboration with Klara Stoyanova",
     "blocks": [
       {
-        "type": "heading",
-        "style": "subtitle",
-        "text": "video in collaboration with Klara Stoyanova"
+        "type": "text",
+        "style": "normal",
+        "width": "full",
+        "text": "<h5>video in collaboration with Klara Stoyanova</h5>"
       },
       {
         "type": "columns",

@@ -9,9 +9,10 @@
     "description": "представление концерт (хибридна форма)",
     "blocks": [
       {
-        "type": "heading",
+        "type": "text",
         "style": "normal",
-        "text": "представление концерт (хибридна форма)"
+        "width": "full",
+        "text": "<h4>представление концерт (хибридна форма)</h4>"
       },
       {
         "type": "text",
@@ -45,9 +46,10 @@
     "description": "performance concert",
     "blocks": [
       {
-        "type": "heading",
+        "type": "text",
         "style": "normal",
-        "text": "performance concert"
+        "width": "full",
+        "text": "<h4>performance concert</h4>"
       },
       {
         "type": "text",

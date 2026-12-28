@@ -9,9 +9,10 @@
     "description": "от Хенрик Ибсен",
     "blocks": [
       {
-        "type": "heading",
+        "type": "text",
         "style": "normal",
-        "text": "от Хенрик Ибсен"
+        "width": "full",
+        "text": "<h4>от Хенрик Ибсен</h4>"
       },
       {
         "type": "text",
@@ -54,9 +55,10 @@
     "description": "by Henrik Ibsen",
     "blocks": [
       {
-        "type": "heading",
+        "type": "text",
         "style": "normal",
-        "text": "by Henrik Ibsen"
+        "width": "full",
+        "text": "<h4>by Henrik Ibsen</h4>"
       },
       {
         "type": "text",

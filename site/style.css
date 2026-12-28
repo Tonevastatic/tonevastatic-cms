@@ -634,9 +634,35 @@ footer {
 .authors li {
   list-style: none;
 }
-.entry h2 {
+/* Headings in page text (Text block): 2 large, 3 medium, 4 small italic, 5 small italic with space */
+.entry > h2,
+.prose > h2 {
+  font-size: var(--size-step-3);
+}
+.entry > h3,
+.prose > h3 {
+  font-size: var(--size-step-4);
+}
+.entry > :is(h2, h3),
+.prose > :is(h2, h3) {
+  margin-top: 1em;
+}
+.entry > :is(h4, h5),
+.prose > :is(h4, h5) {
   font-size: var(--size-step-5);
   font-weight: 400;
+  font-style: italic;
+}
+.entry > h5,
+.prose > h5 {
+  margin-top: 0.5em;
+  margin-bottom: 1.5em;
+  opacity: 0.9;
+}
+.prose blockquote {
+  margin: 1em 0;
+  padding-left: 1em;
+  border-left: 3px solid var(--clr-surface-lvl2);
   font-style: italic;
 }
 .prose {
@@ -749,7 +775,7 @@ footer {
 .detail .description {
   font-style: italic;
 }
-.detail h2 {
+.detail > :is(h2, h3, h4, h5) {
   padding-bottom: 2em;
 }
 

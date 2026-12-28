@@ -9,9 +9,10 @@
     "description": "по мотиви от Самюъл Бекет",
     "blocks": [
       {
-        "type": "heading",
+        "type": "text",
         "style": "normal",
-        "text": "по мотиви от Самюъл Бекет"
+        "width": "full",
+        "text": "<h4>по мотиви от Самюъл Бекет</h4>"
       },
       {
         "type": "columns",
@@ -57,9 +58,10 @@
     "description": "inspired by Samuel Beckett",
     "blocks": [
       {
-        "type": "heading",
+        "type": "text",
         "style": "normal",
-        "text": "inspired by Samuel Beckett"
+        "width": "full",
+        "text": "<h4>inspired by Samuel Beckett</h4>"
       },
       {
         "type": "columns",

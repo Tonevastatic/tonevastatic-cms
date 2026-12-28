@@ -9,9 +9,10 @@
     "description": "Стив Райх",
     "blocks": [
       {
-        "type": "heading",
-        "style": "subtitle",
-        "text": "Стив Райх"
+        "type": "text",
+        "style": "normal",
+        "width": "full",
+        "text": "<h5>Стив Райх</h5>"
       },
       {
         "type": "text",
@@ -42,9 +43,10 @@
     "description": "Steve Reich",
     "blocks": [
       {
-        "type": "heading",
-        "style": "subtitle",
-        "text": "Steve Reich"
+        "type": "text",
+        "style": "normal",
+        "width": "full",
+        "text": "<h5>Steve Reich</h5>"
       },
       {
         "type": "text",

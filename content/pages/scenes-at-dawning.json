@@ -9,9 +9,10 @@
     "description": "Обръщение към духа на времето",
     "blocks": [
       {
-        "type": "heading",
+        "type": "text",
         "style": "normal",
-        "text": "Обръщение към духа на времето"
+        "width": "full",
+        "text": "<h4>Обръщение към духа на времето</h4>"
       },
       {
         "type": "text",
@@ -48,9 +49,10 @@
     "description": "A Call to the Spirit of Time",
     "blocks": [
       {
-        "type": "heading",
+        "type": "text",
         "style": "normal",
-        "text": "A Call to the Spirit of Time"
+        "width": "full",
+        "text": "<h4>A Call to the Spirit of Time</h4>"
       },
       {
         "type": "text",

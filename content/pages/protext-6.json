@@ -9,9 +9,10 @@
     "description": "Пърформанс-четения на нова драма в не-театрални пространства",
     "blocks": [
       {
-        "type": "heading",
+        "type": "text",
         "style": "normal",
-        "text": "Пърформанс-четения на нова драма в не-театрални пространства"
+        "width": "full",
+        "text": "<h4>Пърформанс-четения на нова драма в не-театрални пространства</h4>"
       },
       {
         "type": "text",
@@ -43,9 +44,10 @@
     "description": "Performance-readings of New Drama in Non-Theatrical Spaces",
     "blocks": [
       {
-        "type": "heading",
+        "type": "text",
         "style": "normal",
-        "text": "Performance-readings of New Drama in Non-Theatrical Spaces"
+        "width": "full",
+        "text": "<h4>Performance-readings of New Drama in Non-Theatrical Spaces</h4>"
       },
       {
         "type": "text",

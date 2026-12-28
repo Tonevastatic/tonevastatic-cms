@@ -9,9 +9,10 @@
     "description": "пърформанс инсталация",
     "blocks": [
       {
-        "type": "heading",
+        "type": "text",
         "style": "normal",
-        "text": "пърформанс инсталация"
+        "width": "full",
+        "text": "<h4>пърформанс инсталация</h4>"
       },
       {
         "type": "text",
@@ -45,9 +46,10 @@
     "description": "performance installation",
     "blocks": [
       {
-        "type": "heading",
+        "type": "text",
         "style": "normal",
-        "text": "performance installation"
+        "width": "full",
+        "text": "<h4>performance installation</h4>"
       },
       {
         "type": "text",

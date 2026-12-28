@@ -9,9 +9,10 @@
     "description": "Струва ми се тук бих могла да спра",
     "blocks": [
       {
-        "type": "heading",
+        "type": "text",
         "style": "normal",
-        "text": "Струва ми се тук бих могла да спра"
+        "width": "full",
+        "text": "<h4>Струва ми се тук бих могла да спра</h4>"
       },
       {
         "type": "columns",
@@ -57,9 +58,10 @@
     "description": "It seems to me I could stop here",
     "blocks": [
       {
-        "type": "heading",
+        "type": "text",
         "style": "normal",
-        "text": "It seems to me I could stop here"
+        "width": "full",
+        "text": "<h4>It seems to me I could stop here</h4>"
       },
       {
         "type": "columns",
