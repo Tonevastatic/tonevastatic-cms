@@ -1236,3 +1236,12 @@ a.card:focus-visible .card-title h3 {
   font-size: 0.9em;
   opacity: 0.7;
 }
+
+/* Space between blocks: after a picture, video, columns or divider block,
+   the next block always starts 30px lower (as between the other blocks). */
+.entry > :is(.top-margin, .gallery-component-wrapper, .grid, .single-image, .sponsor, hr) + * {
+  margin-top: 30px;
+}
+.entry > hr {
+  margin-block: 30px;
+}
