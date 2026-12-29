@@ -10,11 +10,13 @@
     "blocks": [
       {
         "type": "text",
-        "text": "<h5>Стив Райх</h5>"
+        "text": "<h5>Стив Райх</h5>",
+        "size": "large"
       },
       {
         "type": "text",
-        "text": "<p>Видео, създадено по поръчка на \"АмБул-фестивал за американска и българска музика\" за програма „7.5 часа за Стив Райх на 75” </p><p><em>В сътрудничество със Спартак Йорданов</em> </p><p>2011</p>"
+        "text": "<p>Видео, създадено по поръчка на \"АмБул-фестивал за американска и българска музика\" за програма „7.5 часа за Стив Райх на 75” </p><p><em>В сътрудничество със Спартак Йорданов</em> </p><p>2011</p>",
+        "size": "large"
       },
       {
         "type": "columns",
@@ -30,7 +32,8 @@
       },
       {
         "type": "text",
-        "text": "<p>.</p>"
+        "text": "<p>.</p>",
+        "size": "large"
       }
     ]
   },
@@ -40,11 +43,13 @@
     "blocks": [
       {
         "type": "text",
-        "text": "<h5>Steve Reich</h5>"
+        "text": "<h5>Steve Reich</h5>",
+        "size": "large"
       },
       {
         "type": "text",
-        "text": "<p><br/>Video, created by commission for \"AmBul – Festival for American and Bulgarian Music\", for the program “7.5 Hours for Steve Reich at 75” </p><p><em>In collaboration with Spartak Yordanov </em></p><p>2011</p>"
+        "text": "<p><br/>Video, created by commission for \"AmBul – Festival for American and Bulgarian Music\", for the program “7.5 Hours for Steve Reich at 75” </p><p><em>In collaboration with Spartak Yordanov </em></p><p>2011</p>",
+        "size": "large"
       },
       {
         "type": "columns",
@@ -60,7 +65,8 @@
       },
       {
         "type": "text",
-        "text": ""
+        "text": "",
+        "size": "large"
       }
     ]
   }

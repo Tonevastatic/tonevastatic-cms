@@ -230,10 +230,11 @@ export async function postPage(c) {
 
 async function renderBlocks(blocks, c) {
   let main = '';
-  let prose = ''; // following full-width text blocks share one text column
+  let prose = ''; // following text blocks of the same size share one text column
+  let proseSize = 'large';
   let cardsPlaced = false;
   const flush = () => {
-    if (prose) main += `<div class="${c.introClass}">${prose}</div>`;
+    if (prose) main += `<div class="${c.introClass}${sizeClass(proseSize)}">${prose}</div>`;
     prose = '';
   };
   for (const raw of blocks || []) {
@@ -241,10 +242,11 @@ async function renderBlocks(blocks, c) {
     if (isEmpty(b)) continue;
     if (isHeadingOnly(b)) {
       flush();
-      main += b.text.trim();
+      main += sizeOf(b) === 'large' ? b.text.trim() : `<div class="${sizeClass(sizeOf(b)).trim()}">${b.text.trim()}</div>`;
       continue;
     }
     if (b.type === 'text' && (b.style || 'normal') === 'normal' && b.width !== 'half') {
+      if (sizeOf(b) !== proseSize) { flush(); proseSize = sizeOf(b); }
       prose += lists((b.text || '').trim());
       continue;
     }
@@ -257,6 +259,15 @@ async function renderBlocks(blocks, c) {
   flush();
   return { main, cardsPlaced };
 }
+
+/**
+ * Size of a text, video or picture block: large = the full width of the page,
+ * medium = the width of the galleries (1400px), small = half of that, centred.
+ * Several videos in one block were shown at the galleries' width before sizes existed.
+ */
+const SIZES = ['large', 'medium', 'small'];
+const sizeOf = (b) => (SIZES.includes(b.size) ? b.size : b.type === 'video' && (b.urls || []).length > 1 ? 'medium' : 'large');
+const sizeClass = (size) => (size === 'large' ? '' : ` size-${size}`);
 
 /** A text or heading block with no words in it yet, e.g. an English block still to be translated. */
 const isEmpty = (b) =>
@@ -311,8 +322,8 @@ async function block(raw, c) {
       const urls = (b.urls || []).map(urlOf).filter(Boolean);
       if (!urls.length) return '';
       return urls.length === 1
-        ? `<div class="top-margin">${video(urls[0])}</div>`
-        : `<div class="grid c3 top-margin">${urls.map(video).join('')}</div>`;
+        ? `<div class="top-margin${sizeClass(sizeOf(b))}">${video(urls[0])}</div>`
+        : `<div class="grid c3 top-margin${sizeOf(b) === 'medium' ? '' : ` size-${sizeOf(b)}`}">${urls.map(video).join('')}</div>`;
     }
     case 'gallery':
       return gallery(b, c);
@@ -324,8 +335,9 @@ async function block(raw, c) {
         const lines = String(b.caption || '').split('\n').map((l) => l.trim()).filter(Boolean);
         return `<div class="sponsor"><img src="${c.rel(s.url)}" width="${s.w}" height="${s.h}" alt="${esc(b.alt || '')}" loading="lazy" decoding="async">${lines.map((l) => `<p class="sponsor-name">${l}</p>`).join('')}</div>`;
       }
-      const s = img.pick(b.size === 'small' ? 300 : b.size === 'medium' ? 768 : 1536);
-      return `<figure class="single-image size-${esc(b.size || 'large')} place-${esc(b.place || 'center')}"><img src="${c.rel(s.url)}" srcset="${srcset(img, c.rel)}" sizes="(max-width: 500px) 100vw, 50vw" width="${s.w}" height="${s.h}" alt="${esc(b.alt || '')}" loading="lazy" decoding="async">${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ''}</figure>`;
+      const size = sizeOf(b);
+      const s = img.pick(size === 'small' ? 768 : size === 'medium' ? 1536 : 2048);
+      return `<figure class="single-image size-${size} place-${esc(b.place || 'center')}"><img src="${c.rel(s.url)}" srcset="${srcset(img, c.rel)}" sizes="(max-width: 500px) 100vw, 50vw" width="${s.w}" height="${s.h}" alt="${esc(b.alt || '')}" loading="lazy" decoding="async">${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ''}</figure>`;
     }
     case 'separator':
       return '<hr>';

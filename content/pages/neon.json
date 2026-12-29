@@ -10,7 +10,8 @@
     "blocks": [
       {
         "type": "text",
-        "text": "<h4>Бурлеска пърформанс</h4>"
+        "text": "<h4>Бурлеска пърформанс</h4>",
+        "size": "large"
       },
       {
         "type": "columns",
@@ -31,7 +32,8 @@
       },
       {
         "type": "text",
-        "text": "<p>Сценично произведение, изпълнено през нощта, фасилитатор на поетични пространства, сестра на бурлеската и крехка и остра атмосфера на празненство и протест. … флирт, елитизъм, гротеска, съпротива, сарказъм и секс пара.</p><p>Номинация ИКАР 2016 за съвременен танц и пърформанс</p>"
+        "text": "<p>Сценично произведение, изпълнено през нощта, фасилитатор на поетични пространства, сестра на бурлеската и крехка и остра атмосфера на празненство и протест. … флирт, елитизъм, гротеска, съпротива, сарказъм и секс пара.</p><p>Номинация ИКАР 2016 за съвременен танц и пърформанс</p>",
+        "size": "large"
       },
       {
         "type": "gallery",
@@ -66,7 +68,8 @@
     "blocks": [
       {
         "type": "text",
-        "text": "<h4>Burlesque performance</h4>"
+        "text": "<h4>Burlesque performance</h4>",
+        "size": "large"
       },
       {
         "type": "columns",
@@ -87,7 +90,8 @@
       },
       {
         "type": "text",
-        "text": "<p>A stage work performed in the night, facilitator of poetic spaces, sister of burlesque and a fragile and edgy atmosphere of celebration and protest. …flirtyness, elitism, grotesque, resistance, sarcasm and sex steam.</p><p>Nomination Ikar 2016 for contemporary dance and performance</p>"
+        "text": "<p>A stage work performed in the night, facilitator of poetic spaces, sister of burlesque and a fragile and edgy atmosphere of celebration and protest. …flirtyness, elitism, grotesque, resistance, sarcasm and sex steam.</p><p>Nomination Ikar 2016 for contemporary dance and performance</p>",
+        "size": "large"
       },
       {
         "type": "gallery",

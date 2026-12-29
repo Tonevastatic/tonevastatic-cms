@@ -10,7 +10,8 @@
     "blocks": [
       {
         "type": "text",
-        "text": "<h4>84 е необходимият брой разговори, за да се затвори успешно една сделка в корпоративния свят на продажбите.</h4>"
+        "text": "<h4>84 е необходимият брой разговори, за да се затвори успешно една сделка в корпоративния свят на продажбите.</h4>",
+        "size": "large"
       },
       {
         "type": "columns",
@@ -24,7 +25,8 @@
       },
       {
         "type": "text",
-        "text": "<p>В представлението Стефани Ханджийска и Коста Каркашян поставят неудобни въпроси за връзката между пазара и танцовия труд; за тялото на танцьора, което едновременно извършва този труд и е негов продукт; за условията на работа и живот, за успеха и преумората в епохата на късния капитализъм.Всеки билет за “84 разговора” е инвестиция, която се възвръща под формата на танцови фантазии, лични истории, танц по телефона, сексапил и наръчник за оцеляване в капитализма.</p><p>84 разговора първи път.<br/>\n84 разговора втори път.<br/>\n84 разговора трети път.<br/>\nПродадено!</p>"
+        "text": "<p>В представлението Стефани Ханджийска и Коста Каркашян поставят неудобни въпроси за връзката между пазара и танцовия труд; за тялото на танцьора, което едновременно извършва този труд и е негов продукт; за условията на работа и живот, за успеха и преумората в епохата на късния капитализъм.Всеки билет за “84 разговора” е инвестиция, която се възвръща под формата на танцови фантазии, лични истории, танц по телефона, сексапил и наръчник за оцеляване в капитализма.</p><p>84 разговора първи път.<br/>\n84 разговора втори път.<br/>\n84 разговора трети път.<br/>\nПродадено!</p>",
+        "size": "large"
       },
       {
         "type": "gallery",
@@ -47,7 +49,8 @@
     "blocks": [
       {
         "type": "text",
-        "text": "<h4>84 is the necessary number of conversations to successfully close a deal in the corporate world of sales.</h4>"
+        "text": "<h4>84 is the necessary number of conversations to successfully close a deal in the corporate world of sales.</h4>",
+        "size": "large"
       },
       {
         "type": "columns",
@@ -61,7 +64,8 @@
       },
       {
         "type": "text",
-        "text": "<p>In the performance Stefani Handjiyska and Kosta Karakashian expose uncomfortable questions about the connection between the market and dance labor; about the dancer’s body, which simultaneously performs this labor and is its product; about working and living conditions, about success and overwork in the era of late capitalism. Every ticket for “84 Conversations” is an investment that returns in the form of dance fantasies, personal stories, dance over the phone, sex appeal, and a survival guide in capitalism.</p><p>84 Conversations first time.<br/>\n84 Conversations second time.<br/>\n84 Conversations third time.<br/>\nSold!</p>"
+        "text": "<p>In the performance Stefani Handjiyska and Kosta Karakashian expose uncomfortable questions about the connection between the market and dance labor; about the dancer’s body, which simultaneously performs this labor and is its product; about working and living conditions, about success and overwork in the era of late capitalism. Every ticket for “84 Conversations” is an investment that returns in the form of dance fantasies, personal stories, dance over the phone, sex appeal, and a survival guide in capitalism.</p><p>84 Conversations first time.<br/>\n84 Conversations second time.<br/>\n84 Conversations third time.<br/>\nSold!</p>",
+        "size": "large"
       },
       {
         "type": "gallery",

@@ -1261,10 +1261,9 @@ a.card:focus-visible .card-title h3 {
   max-width: 100%;
   height: auto;
 }
-.single-image.size-small img { max-width: 300px; }
-.single-image.size-medium img { max-width: 600px; }
-.single-image.place-center img { margin-inline: auto; }
-.single-image.place-right img { margin-left: auto; }
+.single-image img { width: 100%; }
+.entry > .single-image.place-left { margin-left: 0; }
+.entry > .single-image.place-right { margin-right: 0; }
 .single-image figcaption {
   margin-top: 0.5em;
   font-size: 0.9em;
@@ -1350,4 +1349,21 @@ body.is-preview .section-header {
   background: #c0392b;
   color: #fff;
   font-size: 12px;
+}
+
+/* ===== Sizes of text, video and picture blocks =====
+   large: the full width of the page; medium: the width of the galleries;
+   small: half of that (the middle two of four gallery columns). All centred. */
+.entry > .size-medium,
+.entry > .size-small {
+  margin-inline: auto;
+}
+.entry > .size-medium {
+  max-width: min(1400px, 100%);
+}
+.entry > .size-small {
+  max-width: min(calc((1400px - 1.5rem) / 2), 100%);
+}
+.entry > .grid.size-large {
+  max-width: none;
 }

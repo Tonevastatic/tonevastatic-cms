@@ -10,7 +10,8 @@
     "blocks": [
       {
         "type": "text",
-        "text": "<h4>от Здрава Каменова</h4>"
+        "text": "<h4>от Здрава Каменова</h4>",
+        "size": "large"
       },
       {
         "type": "columns",
@@ -49,7 +50,8 @@
     "blocks": [
       {
         "type": "text",
-        "text": "<h4>by Zdrava Kamenova</h4>"
+        "text": "<h4>by Zdrava Kamenova</h4>",
+        "size": "large"
       },
       {
         "type": "columns",

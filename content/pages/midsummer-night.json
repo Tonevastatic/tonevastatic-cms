@@ -10,7 +10,8 @@
     "blocks": [
       {
         "type": "text",
-        "text": "<h4>от Уилям Шекспир</h4>"
+        "text": "<h4>от Уилям Шекспир</h4>",
+        "size": "large"
       },
       {
         "type": "columns",
@@ -47,7 +48,8 @@
     "blocks": [
       {
         "type": "text",
-        "text": "<h4>by William Shakespeare</h4>"
+        "text": "<h4>by William Shakespeare</h4>",
+        "size": "large"
       },
       {
         "type": "columns",

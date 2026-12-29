@@ -10,15 +10,18 @@
     "blocks": [
       {
         "type": "text",
-        "text": "<h5><em> режисьор Крис Шарков </em></h5>"
+        "text": "<h5><em> режисьор Крис Шарков </em></h5>",
+        "size": "large"
       },
       {
         "type": "text",
-        "text": "<h5>проект за сценография</h5>"
+        "text": "<h5>проект за сценография</h5>",
+        "size": "large"
       },
       {
         "type": "text",
-        "text": ""
+        "text": "",
+        "size": "large"
       },
       {
         "type": "gallery",
@@ -40,15 +43,18 @@
     "blocks": [
       {
         "type": "text",
-        "text": "<h5><em>director Kris Sharkov</em></h5>"
+        "text": "<h5><em>director Kris Sharkov</em></h5>",
+        "size": "large"
       },
       {
         "type": "text",
-        "text": "<p>scenography project </p>"
+        "text": "<p>scenography project </p>",
+        "size": "large"
       },
       {
         "type": "text",
-        "text": ""
+        "text": "",
+        "size": "large"
       },
       {
         "type": "gallery",

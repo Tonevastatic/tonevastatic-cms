@@ -10,11 +10,13 @@
     "blocks": [
       {
         "type": "text",
-        "text": "<p>2016</p>"
+        "text": "<p>2016</p>",
+        "size": "large"
       },
       {
         "type": "text",
-        "text": "<p>Късометражно видео- рисуване под камера </p><p><em>В сътрудничество със Спартак Йорданов</em></p>"
+        "text": "<p>Късометражно видео- рисуване под камера </p><p><em>В сътрудничество със Спартак Йорданов</em></p>",
+        "size": "large"
       },
       {
         "type": "columns",
@@ -47,11 +49,13 @@
     "blocks": [
       {
         "type": "text",
-        "text": "<p>2016</p>"
+        "text": "<p>2016</p>",
+        "size": "large"
       },
       {
         "type": "text",
-        "text": "<p>Short video- painting under camera </p><p><em>In collaboration with Spartak Yordanov</em></p>"
+        "text": "<p>Short video- painting under camera </p><p><em>In collaboration with Spartak Yordanov</em></p>",
+        "size": "large"
       },
       {
         "type": "columns",

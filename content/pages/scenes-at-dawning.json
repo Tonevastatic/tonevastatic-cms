@@ -10,7 +10,8 @@
     "blocks": [
       {
         "type": "text",
-        "text": "<h4>Обръщение към духа на времето</h4>"
+        "text": "<h4>Обръщение към духа на времето</h4>",
+        "size": "large"
       },
       {
         "type": "columns",
@@ -24,7 +25,8 @@
       },
       {
         "type": "text",
-        "text": "<p>Представлението „Сцени на разсъмване“ е първата част от трилогията „Final Countdown – човешкото по време на имплозия“. Представление-обръщение към духа на времето – една оратория за човешката безпомощност, за страха от загубата на човека до нас, за копнежите и илюзиите, за силата и утехата на пробуждането, за да осъзнаем реалността, която живеем и да я приемем или променим. Спектакълът е и среща с неизвестното в опит за близост и разбиране – на себе си и на другия. Между съня/спомен и кризата на предстоящия ден е моментът, в който се случва проясняването, истината, която изплува като момент на разсъмване.</p>"
+        "text": "<p>Представлението „Сцени на разсъмване“ е първата част от трилогията „Final Countdown – човешкото по време на имплозия“. Представление-обръщение към духа на времето – една оратория за човешката безпомощност, за страха от загубата на човека до нас, за копнежите и илюзиите, за силата и утехата на пробуждането, за да осъзнаем реалността, която живеем и да я приемем или променим. Спектакълът е и среща с неизвестното в опит за близост и разбиране – на себе си и на другия. Между съня/спомен и кризата на предстоящия ден е моментът, в който се случва проясняването, истината, която изплува като момент на разсъмване.</p>",
+        "size": "large"
       },
       {
         "type": "gallery",
@@ -51,7 +53,8 @@
     "blocks": [
       {
         "type": "text",
-        "text": "<h4>A Call to the Spirit of Time</h4>"
+        "text": "<h4>A Call to the Spirit of Time</h4>",
+        "size": "large"
       },
       {
         "type": "columns",
@@ -65,7 +68,8 @@
       },
       {
         "type": "text",
-        "text": "<p>“Scenes at Dawn” is the first part of the trilogy “Final Countdown - Humanly In Times Of Implosion”. It is a performance-invocation to the spirit of our time - an oratorio about human helplessness, about the fear of losing the person next to us, about our desires and illusions, about the power and comfort of awakening to understand the reality we live in and to accept or change it. The performance is also an attempt to understand and get intimately closer to one self and the Other by facing and</p>"
+        "text": "<p>“Scenes at Dawn” is the first part of the trilogy “Final Countdown - Humanly In Times Of Implosion”. It is a performance-invocation to the spirit of our time - an oratorio about human helplessness, about the fear of losing the person next to us, about our desires and illusions, about the power and comfort of awakening to understand the reality we live in and to accept or change it. The performance is also an attempt to understand and get intimately closer to one self and the Other by facing and</p>",
+        "size": "large"
       },
       {
         "type": "gallery",

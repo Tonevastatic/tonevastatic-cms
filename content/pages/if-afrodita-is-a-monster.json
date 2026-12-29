@@ -22,11 +22,13 @@
         "type": "video",
         "urls": [
           "https://www.facebook.com/facebook/videos/1041453531038335"
-        ]
+        ],
+        "size": "large"
       },
       {
         "type": "text",
-        "text": "<p>„Ако Афродита е чудовище“ се вдъхновява от естетиката на карнавалното и от гротесковите образи на жената като възможност за освобождаване потенциала на женското тяло в експлозия на неговата излизаща извън контрол, завихряща всичко около себе си, едновременно привлекателна, но и заплашителна сила.</p><p>Топлоцентрала, София 2024</p>"
+        "text": "<p>„Ако Афродита е чудовище“ се вдъхновява от естетиката на карнавалното и от гротесковите образи на жената като възможност за освобождаване потенциала на женското тяло в експлозия на неговата излизаща извън контрол, завихряща всичко около себе си, едновременно привлекателна, но и заплашителна сила.</p><p>Топлоцентрала, София 2024</p>",
+        "size": "large"
       },
       {
         "type": "gallery",
@@ -62,11 +64,13 @@
         "type": "video",
         "urls": [
           "https://www.facebook.com/facebook/videos/1041453531038335"
-        ]
+        ],
+        "size": "large"
       },
       {
         "type": "text",
-        "text": "<p>“If Aphrodite Is a Monster” is inspired by the aesthetics of the carnival and the grotesque images of woman as a possibility for unleashing the potential of the female body in an explosion of its simultaneously attractive and threatening force-a force that spirals out of control and engulfs everything around it.</p><p>Toplocentrala, Sofia 2024</p>"
+        "text": "<p>“If Aphrodite Is a Monster” is inspired by the aesthetics of the carnival and the grotesque images of woman as a possibility for unleashing the potential of the female body in an explosion of its simultaneously attractive and threatening force-a force that spirals out of control and engulfs everything around it.</p><p>Toplocentrala, Sofia 2024</p>",
+        "size": "large"
       },
       {
         "type": "gallery",

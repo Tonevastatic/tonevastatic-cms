@@ -10,7 +10,8 @@
     "blocks": [
       {
         "type": "text",
-        "text": "<h5>Дизайн на костюм за представление на Мирослав Йорданов</h5>"
+        "text": "<h5>Дизайн на костюм за представление на Мирослав Йорданов</h5>",
+        "size": "large"
       },
       {
         "type": "gallery",
@@ -30,7 +31,8 @@
     "blocks": [
       {
         "type": "text",
-        "text": "<h5>Costume design for a performance by Miroslav Yordanov</h5>"
+        "text": "<h5>Costume design for a performance by Miroslav Yordanov</h5>",
+        "size": "large"
       },
       {
         "type": "gallery",

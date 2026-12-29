@@ -10,7 +10,8 @@
     "blocks": [
       {
         "type": "text",
-        "text": "<h5>Рисунки за проект на Мирослав Йорданов</h5>"
+        "text": "<h5>Рисунки за проект на Мирослав Йорданов</h5>",
+        "size": "large"
       },
       {
         "type": "gallery",
@@ -34,7 +35,8 @@
     "blocks": [
       {
         "type": "text",
-        "text": "<h5>Drawings for a project by Miroslav Yordanov</h5>"
+        "text": "<h5>Drawings for a project by Miroslav Yordanov</h5>",
+        "size": "large"
       },
       {
         "type": "gallery",

@@ -10,7 +10,8 @@
     "blocks": [
       {
         "type": "text",
-        "text": "<h4>от Людмила Разумовска</h4>"
+        "text": "<h4>от Людмила Разумовска</h4>",
+        "size": "large"
       },
       {
         "type": "columns",
@@ -54,7 +55,8 @@
     "blocks": [
       {
         "type": "text",
-        "text": "<h4>by Ludmila Razumovska</h4>"
+        "text": "<h4>by Ludmila Razumovska</h4>",
+        "size": "large"
       },
       {
         "type": "columns",

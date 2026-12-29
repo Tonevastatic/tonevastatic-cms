@@ -89,8 +89,9 @@ collections:
             types:
               - name: text
                 label: Text
-                fields: &text_fields
-                  - { name: text, label: Text, widget: richtext, editor_components: [], format: html, i18n: true, required: false, buttons: [heading-two, heading-three, heading-four, heading-five, bold, italic, underline, strikethrough, link, bulleted-list, numbered-list, quote, align] }
+                fields:
+                  - &size_field { name: size, label: Size, widget: select, i18n: sync, default: large, hint: "Large: the full width of the page. Medium: the width of the galleries. Small: half of that.", options: [{ label: Large, value: large }, { label: Medium, value: medium }, { label: Small, value: small }] }
+                  - &text_field { name: text, label: Text, widget: richtext, editor_components: [], format: html, i18n: true, required: false, buttons: [heading-two, heading-three, heading-four, heading-five, bold, italic, underline, strikethrough, link, bulleted-list, numbered-list, quote, align] }
               - name: columns
                 label: Columns
                 hint: Two columns side by side. Each column can hold text, pictures and videos. For text in half the page, fill only the left column.
@@ -101,14 +102,9 @@ collections:
                     i18n: true
                     required: false
                     types: &column_types
-                      - { name: text, label: Text, fields: *text_fields }
-                      - { name: image, label: Picture, fields: &image_fields [
-                          { name: image, label: Picture, widget: image, i18n: sync, required: false },
-                          { name: size, label: Size, widget: select, i18n: sync, default: large, options: [{ label: Very small (logo), value: logo }, { label: Small, value: small }, { label: Medium, value: medium }, { label: Large, value: large }] },
-                          { name: place, label: Placement, widget: select, i18n: sync, default: center, options: [{ label: Left, value: left }, { label: Center, value: center }, { label: Right, value: right }] },
-                          { name: caption, label: Caption (optional), widget: text, i18n: true, required: false },
-                          { name: alt, label: Picture description (for blind visitors and search engines), widget: string, i18n: true, required: false } ] }
-                      - { name: video, label: Video, fields: &video_fields [ { name: urls, label: "Links (YouTube, Vimeo or Facebook)", widget: list, i18n: sync, required: false, field: { name: url, label: Link, widget: string } } ] }
+                      - { name: text, label: Text, fields: [ *text_field ] }
+                      - { name: image, label: Picture, fields: [ &picture_field { name: image, label: Picture, widget: image, i18n: sync, required: false }, &caption_field { name: caption, label: Caption (optional), widget: text, i18n: true, required: false }, &alt_field { name: alt, label: Picture description (for blind visitors and search engines), widget: string, i18n: true, required: false } ] }
+                      - { name: video, label: Video, fields: [ &links_field { name: urls, label: "Links (YouTube, Vimeo or Facebook)", widget: list, i18n: sync, required: false, field: { name: url, label: Link, widget: string } } ] }
                   - name: right
                     label: Right column
                     widget: list
@@ -125,11 +121,18 @@ collections:
                   - { name: square, label: Crop to squares (even grid only), widget: boolean, i18n: sync, default: false, required: false }
               - name: image
                 label: Picture
-                fields: *image_fields
+                fields:
+                  - *picture_field
+                  - { name: size, label: Size, widget: select, i18n: sync, default: large, hint: "Large: the full width of the page. Medium: the width of the galleries. Small: half of that. Very small: a logo, with the caption as lines of text beside it.", options: [{ label: Large, value: large }, { label: Medium, value: medium }, { label: Small, value: small }, { label: Very small (logo), value: logo }] }
+                  - { name: place, label: Placement (for Medium and Small), widget: select, i18n: sync, default: center, options: [{ label: Left, value: left }, { label: Center, value: center }, { label: Right, value: right }] }
+                  - *caption_field
+                  - *alt_field
               - name: video
                 label: Video
-                hint: One link shows one large video; several links are shown in rows of three.
-                fields: *video_fields
+                hint: One link shows one video; several links are shown in rows of three.
+                fields:
+                  - *links_field
+                  - *size_field
               - name: separator
                 label: Divider
               - name: html

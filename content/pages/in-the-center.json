@@ -10,7 +10,8 @@
     "blocks": [
       {
         "type": "text",
-        "text": "<h5>видео в сътрудничество с Клара Стоянова</h5>"
+        "text": "<h5>видео в сътрудничество с Клара Стоянова</h5>",
+        "size": "large"
       },
       {
         "type": "columns",
@@ -31,7 +32,8 @@
       },
       {
         "type": "text",
-        "text": "<p>Първа награда на конкурса за късометражен ням филм на фестивал „180 градуса” 2016\nПърво място в конкурсната програма за късометражно кино на „BULDOC Berlin 2016 – Дни на българското документално кино”</p>"
+        "text": "<p>Първа награда на конкурса за късометражен ням филм на фестивал „180 градуса” 2016\nПърво място в конкурсната програма за късометражно кино на „BULDOC Berlin 2016 – Дни на българското документално кино”</p>",
+        "size": "large"
       },
       {
         "type": "gallery",
@@ -52,7 +54,8 @@
     "blocks": [
       {
         "type": "text",
-        "text": "<h5>video in collaboration with Klara Stoyanova</h5>"
+        "text": "<h5>video in collaboration with Klara Stoyanova</h5>",
+        "size": "large"
       },
       {
         "type": "columns",
@@ -73,7 +76,8 @@
       },
       {
         "type": "text",
-        "text": "<p>First prize at the short silent film competition at the “180 Degrees” Festival 2016<br/>\nFirst place in the short film competition program at “BULDOC Berlin 2016 – Days of Bulgarian Documentary Cinema”</p>"
+        "text": "<p>First prize at the short silent film competition at the “180 Degrees” Festival 2016<br/>\nFirst place in the short film competition program at “BULDOC Berlin 2016 – Days of Bulgarian Documentary Cinema”</p>",
+        "size": "large"
       },
       {
         "type": "gallery",

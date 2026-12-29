@@ -10,7 +10,8 @@
     "blocks": [
       {
         "type": "text",
-        "text": "<h4>по едноименния роман на Томас Бернхард</h4>"
+        "text": "<h4>по едноименния роман на Томас Бернхард</h4>",
+        "size": "large"
       },
       {
         "type": "columns",
@@ -24,7 +25,8 @@
       },
       {
         "type": "text",
-        "text": "<p>Представлението „Сеч. Една възбуда“ е по идея на актрисата Елена Димитрова, която заедно с актьора и режисьор Явор Костов-Йондин, създава първата сценична версия на текста в България.<br/>\n„Светът на изкуството и животът в изкуството, важни в миналото почти до сакралност, се оказват унищожени от една чудовищна машина, която употребява и захвърля таланта.<br/>\nОтдолу наднича отчаянието, породено от разбитите надежди, страха от стареенето и смъртта.“<br/>\nТомас Бернхард е един от най-значимите немскоезични писатели на XX в., наричан още „алпийски Бекет“ и „екзистенциален клоун“.</p><p>Публикации\n<a href=\"https://vijmag.bg/bg/article/zritelna-obikolka\">https://vijmag.bg/bg/article/zritelna-obikolka</a></p><p><a href=\"https://kultura.bg/web/от-сложността-към-есенцията/\">https://kultura.bg/web/%D0%BE%D1%82-%D1%81%D0%BB%D0%BE%D0%B6%D0%BD%D0%BE%D1%81%D1%82%D1%82%D0%B0-%D0%BA%D1%8A%D0%BC-%D0%B5%D1%81%D0%B5%D0%BD%D1%86%D0%B8%D1%8F%D1%82%D0%B0/</a></p><p><a href=\"https://www.dnevnik.bg/kultura/2022/12/11/4425198_antizvezdniiat_iavor_kostov_-_iondin_i_negovata_sech/\">https://www.dnevnik.bg/kultura/2022/12/11/4425198_antizvezdniiat_iavor_kostov_-_iondin_i_negovata_sech/</a></p><p><a href=\"https://dramaturgynew.eu/сеч-една-възбуда/\">https://dramaturgynew.eu/%D1%81%D0%B5%D1%87-%D0%B5%D0%B4%D0%BD%D0%B0-%D0%B2%D1%8A%D0%B7%D0%B1%D1%83%D0%B4%D0%B0/</a></p>"
+        "text": "<p>Представлението „Сеч. Една възбуда“ е по идея на актрисата Елена Димитрова, която заедно с актьора и режисьор Явор Костов-Йондин, създава първата сценична версия на текста в България.<br/>\n„Светът на изкуството и животът в изкуството, важни в миналото почти до сакралност, се оказват унищожени от една чудовищна машина, която употребява и захвърля таланта.<br/>\nОтдолу наднича отчаянието, породено от разбитите надежди, страха от стареенето и смъртта.“<br/>\nТомас Бернхард е един от най-значимите немскоезични писатели на XX в., наричан още „алпийски Бекет“ и „екзистенциален клоун“.</p><p>Публикации\n<a href=\"https://vijmag.bg/bg/article/zritelna-obikolka\">https://vijmag.bg/bg/article/zritelna-obikolka</a></p><p><a href=\"https://kultura.bg/web/от-сложността-към-есенцията/\">https://kultura.bg/web/%D0%BE%D1%82-%D1%81%D0%BB%D0%BE%D0%B6%D0%BD%D0%BE%D1%81%D1%82%D1%82%D0%B0-%D0%BA%D1%8A%D0%BC-%D0%B5%D1%81%D0%B5%D0%BD%D1%86%D0%B8%D1%8F%D1%82%D0%B0/</a></p><p><a href=\"https://www.dnevnik.bg/kultura/2022/12/11/4425198_antizvezdniiat_iavor_kostov_-_iondin_i_negovata_sech/\">https://www.dnevnik.bg/kultura/2022/12/11/4425198_antizvezdniiat_iavor_kostov_-_iondin_i_negovata_sech/</a></p><p><a href=\"https://dramaturgynew.eu/сеч-една-възбуда/\">https://dramaturgynew.eu/%D1%81%D0%B5%D1%87-%D0%B5%D0%B4%D0%BD%D0%B0-%D0%B2%D1%8A%D0%B7%D0%B1%D1%83%D0%B4%D0%B0/</a></p>",
+        "size": "large"
       },
       {
         "type": "gallery",
@@ -50,7 +52,8 @@
     "blocks": [
       {
         "type": "text",
-        "text": "<h4>based on the eponymous novel by Thomas Bernhard</h4>"
+        "text": "<h4>based on the eponymous novel by Thomas Bernhard</h4>",
+        "size": "large"
       },
       {
         "type": "columns",
@@ -64,7 +67,8 @@
       },
       {
         "type": "text",
-        "text": "<p>The actress Elena Dimitrova together with actor and director Yavor Kostov-Yondin created the first stage version of the text in Bulgaria. “The world of art and life in art, which were almost sacredly important in the past, are revealed to be destroyed by a monstrous machine that uses and discards talent. Underneath peers the despair born of shattered hopes, the fear of aging and death.” Thomas Bernhard is one of the most significant German-language writers of the 20th century, also called the “Alpine Beckett” and “Existential Clown.”</p>"
+        "text": "<p>The actress Elena Dimitrova together with actor and director Yavor Kostov-Yondin created the first stage version of the text in Bulgaria. “The world of art and life in art, which were almost sacredly important in the past, are revealed to be destroyed by a monstrous machine that uses and discards talent. Underneath peers the despair born of shattered hopes, the fear of aging and death.” Thomas Bernhard is one of the most significant German-language writers of the 20th century, also called the “Alpine Beckett” and “Existential Clown.”</p>",
+        "size": "large"
       },
       {
         "type": "gallery",

@@ -10,7 +10,8 @@
     "blocks": [
       {
         "type": "text",
-        "text": "<h4>Танцова работа на Жана Пенчева</h4>"
+        "text": "<h4>Танцова работа на Жана Пенчева</h4>",
+        "size": "large"
       },
       {
         "type": "columns",
@@ -24,7 +25,8 @@
       },
       {
         "type": "text",
-        "text": "<p>“В „Обичам, когато ме гледаш“ танцувам соло в интимна връзка с тишината, музиката, танца, себе си и публиката, родена от желанието да отворя пространства на игрива интимност, където можеш да обитаваш и да се разтваряш в ефимерност. Мога лесно да се появявам и изчезвам, като същевременно винаги съм тук.<br/>\nВ „Обичам, когато ме гледаш“ празнувам това да бъда видяна и усетена в сурова ми уязвимост. Това кани възможност за провал и изгражда връзки чрез чувствени и деликатни взаимодействия”<br/>\nЖана Пенчева</p>"
+        "text": "<p>“В „Обичам, когато ме гледаш“ танцувам соло в интимна връзка с тишината, музиката, танца, себе си и публиката, родена от желанието да отворя пространства на игрива интимност, където можеш да обитаваш и да се разтваряш в ефимерност. Мога лесно да се появявам и изчезвам, като същевременно винаги съм тук.<br/>\nВ „Обичам, когато ме гледаш“ празнувам това да бъда видяна и усетена в сурова ми уязвимост. Това кани възможност за провал и изгражда връзки чрез чувствени и деликатни взаимодействия”<br/>\nЖана Пенчева</p>",
+        "size": "large"
       },
       {
         "type": "gallery",
@@ -47,7 +49,8 @@
     "blocks": [
       {
         "type": "text",
-        "text": "<h4>a dance work by Zhana Penkova Pencheva</h4>"
+        "text": "<h4>a dance work by Zhana Penkova Pencheva</h4>",
+        "size": "large"
       },
       {
         "type": "columns",
@@ -61,7 +64,8 @@
       },
       {
         "type": "text",
-        "text": "<p>“In “ I Love When You’re Watching Me”, I dance solo in an intimate connection with silence, music, dance, myself, and the audience, born out of a desire to open spaces of playful intimacy, where you can dwell and dissolve in ephemerality. I can easily appear and disappear, while at the same time always being here.“\nZhana Pencheva</p>"
+        "text": "<p>“In “ I Love When You’re Watching Me”, I dance solo in an intimate connection with silence, music, dance, myself, and the audience, born out of a desire to open spaces of playful intimacy, where you can dwell and dissolve in ephemerality. I can easily appear and disappear, while at the same time always being here.“\nZhana Pencheva</p>",
+        "size": "large"
       },
       {
         "type": "gallery",

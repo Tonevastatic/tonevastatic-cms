@@ -5,7 +5,8 @@
     "blocks": [
       {
         "type": "text",
-        "text": "<p>2025</p>"
+        "text": "<p>2025</p>",
+        "size": "large"
       },
       {
         "type": "gallery",
@@ -37,7 +38,8 @@
     "blocks": [
       {
         "type": "text",
-        "text": "<p>2025</p>"
+        "text": "<p>2025</p>",
+        "size": "large"
       },
       {
         "type": "gallery",

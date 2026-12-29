@@ -10,7 +10,8 @@
     "blocks": [
       {
         "type": "text",
-        "text": "<h4>Tанцов пърформанс на Мирослав Йорданов и Валери Миленков</h4>"
+        "text": "<h4>Tанцов пърформанс на Мирослав Йорданов и Валери Миленков</h4>",
+        "size": "large"
       },
       {
         "type": "columns",
@@ -24,7 +25,8 @@
       },
       {
         "type": "text",
-        "text": "<p><em>Участия в Изложби:\n„Иновативният костюм на XXI век: следващото поколение“\nТеатрален музей А. А. Бахрушин, Москва</em></p>"
+        "text": "<p><em>Участия в Изложби:\n„Иновативният костюм на XXI век: следващото поколение“\nТеатрален музей А. А. Бахрушин, Москва</em></p>",
+        "size": "large"
       },
       {
         "type": "gallery",
@@ -70,7 +72,8 @@
     "blocks": [
       {
         "type": "text",
-        "text": "<h4>Dance performance by Miroslav Jordanov and Valeri Milenkov</h4>"
+        "text": "<h4>Dance performance by Miroslav Jordanov and Valeri Milenkov</h4>",
+        "size": "large"
       },
       {
         "type": "columns",
@@ -84,7 +87,8 @@
       },
       {
         "type": "text",
-        "text": "<p><em>Exhibition participations: “Innovative costume of the 21st century: the next generation” A.A. Bakhrushin Theater Museum, Moscow</em></p>"
+        "text": "<p><em>Exhibition participations: “Innovative costume of the 21st century: the next generation” A.A. Bakhrushin Theater Museum, Moscow</em></p>",
+        "size": "large"
       },
       {
         "type": "gallery",

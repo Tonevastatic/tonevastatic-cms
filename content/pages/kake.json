@@ -10,7 +10,8 @@
     "blocks": [
       {
         "type": "text",
-        "text": "<h4>по мотиви от Самюъл Бекет</h4>"
+        "text": "<h4>по мотиви от Самюъл Бекет</h4>",
+        "size": "large"
       },
       {
         "type": "columns",
@@ -31,7 +32,8 @@
       },
       {
         "type": "text",
-        "text": "<p>„… сърцето вече не е там, сърцето, което е било там, сърцето, което е било там в средата … опитваме с морето, опитваме с града, търсим се в планината или в полето… това не е любов, не е любопитство, тревожност е, умора е, искаме да спрем, да не пътуваме повече, да не търсим повече, да не лъжем повече, да не говорим повече, да затворим очи, но своите, да ги притиснем с длани …“</p><p>Самюъл Бекет</p><p>Проектът е реализиран с финансовата подкрепа на Министерството на културата.</p><p>Една продукция на Театрална работилница “Сфумато”.</p>"
+        "text": "<p>„… сърцето вече не е там, сърцето, което е било там, сърцето, което е било там в средата … опитваме с морето, опитваме с града, търсим се в планината или в полето… това не е любов, не е любопитство, тревожност е, умора е, искаме да спрем, да не пътуваме повече, да не търсим повече, да не лъжем повече, да не говорим повече, да затворим очи, но своите, да ги притиснем с длани …“</p><p>Самюъл Бекет</p><p>Проектът е реализиран с финансовата подкрепа на Министерството на културата.</p><p>Една продукция на Театрална работилница “Сфумато”.</p>",
+        "size": "large"
       },
       {
         "type": "gallery",
@@ -55,7 +57,8 @@
     "blocks": [
       {
         "type": "text",
-        "text": "<h4>inspired by Samuel Beckett</h4>"
+        "text": "<h4>inspired by Samuel Beckett</h4>",
+        "size": "large"
       },
       {
         "type": "columns",
@@ -76,7 +79,8 @@
       },
       {
         "type": "text",
-        "text": "<p>“…the heart is no longer there, the heart that was there, the heart that was there in the middle… we try with the sea, we try with the city, we search for ourselves in the mountain or in the field… this is not love, it is not curiosity, it is anxiety, it is fatigue, we want to stop, to travel no more, to search no more, to lie no more, to speak no more, to close our eyes, but our own, to press them with our palms…”</p><p>Samuel Beckett</p><p>The project is realized with the financial support of the Ministry of Culture.</p><p>A production of Sfumato Theatre Laboratory.</p>"
+        "text": "<p>“…the heart is no longer there, the heart that was there, the heart that was there in the middle… we try with the sea, we try with the city, we search for ourselves in the mountain or in the field… this is not love, it is not curiosity, it is anxiety, it is fatigue, we want to stop, to travel no more, to search no more, to lie no more, to speak no more, to close our eyes, but our own, to press them with our palms…”</p><p>Samuel Beckett</p><p>The project is realized with the financial support of the Ministry of Culture.</p><p>A production of Sfumato Theatre Laboratory.</p>",
+        "size": "large"
       },
       {
         "type": "gallery",

@@ -2,6 +2,11 @@
 // with the newest version's changes on hover) and by versions.html (the full list).
 // Each change to the editor gets the next version: add it at the top, one sentence per change.
 window.EDITOR_VERSIONS = [
+  { number: '3.4', date: '29 December 2026', changes: [
+    'Text, Video and Picture blocks have a Size: Large (the full width of the page), Medium (the width of the galleries) or Small (half of that, centred).',
+    'Existing text and single videos are Large and rows of videos are Medium, so the site looks the same as before.',
+    'Picture blocks keep "Very small (logo)" for sponsor logos, and their Placement applies to Medium and Small.',
+  ] },
   { number: '3.3', date: '29 December 2026', changes: [
     'The Text block has no Width choice: text is always full width.',
     'Text inside Columns has no Width choice: each column is always half the page.',

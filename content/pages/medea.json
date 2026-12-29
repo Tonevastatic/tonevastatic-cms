@@ -10,7 +10,8 @@
     "blocks": [
       {
         "type": "text",
-        "text": "<h4>Танцов пърформанс на Мирослав Йорданов</h4>"
+        "text": "<h4>Танцов пърформанс на Мирослав Йорданов</h4>",
+        "size": "large"
       },
       {
         "type": "columns",
@@ -43,7 +44,8 @@
     "blocks": [
       {
         "type": "text",
-        "text": "<h4>Dance performance by Miroslav Jordanov</h4>"
+        "text": "<h4>Dance performance by Miroslav Jordanov</h4>",
+        "size": "large"
       },
       {
         "type": "columns",

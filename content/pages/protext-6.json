@@ -10,7 +10,8 @@
     "blocks": [
       {
         "type": "text",
-        "text": "<h4>Пърформанс-четения на нова драма в не-театрални пространства</h4>"
+        "text": "<h4>Пърформанс-четения на нова драма в не-театрални пространства</h4>",
+        "size": "large"
       },
       {
         "type": "columns",
@@ -47,7 +48,8 @@
     "blocks": [
       {
         "type": "text",
-        "text": "<h4>Performance-readings of New Drama in Non-Theatrical Spaces</h4>"
+        "text": "<h4>Performance-readings of New Drama in Non-Theatrical Spaces</h4>",
+        "size": "large"
       },
       {
         "type": "columns",

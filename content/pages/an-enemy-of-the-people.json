@@ -10,7 +10,8 @@
     "blocks": [
       {
         "type": "text",
-        "text": "<h4>от Хенрик Ибсен</h4>"
+        "text": "<h4>от Хенрик Ибсен</h4>",
+        "size": "large"
       },
       {
         "type": "columns",
@@ -56,7 +57,8 @@
     "blocks": [
       {
         "type": "text",
-        "text": "<h4>by Henrik Ibsen</h4>"
+        "text": "<h4>by Henrik Ibsen</h4>",
+        "size": "large"
       },
       {
         "type": "columns",

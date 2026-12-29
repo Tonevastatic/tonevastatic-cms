@@ -10,17 +10,20 @@
     "blocks": [
       {
         "type": "text",
-        "text": "<h4>стъкло, клони, коприна, процесорен вентилатор, диодно осветление</h4>"
+        "text": "<h4>стъкло, клони, коприна, процесорен вентилатор, диодно осветление</h4>",
+        "size": "large"
       },
       {
         "type": "video",
         "urls": [
           "https://www.youtube.com/watch?v=Adu-dfjqC2k"
-        ]
+        ],
+        "size": "large"
       },
       {
         "type": "text",
-        "text": "<p>Когато стъклата са счупени, формата им става неправилна и ги връща една крачка към природата, копие на която са. Меките разклонения и фаланги на ореховите клони имитират линиите на натрошеното стъкло, или по-скоро е обратното. Кога се появява подобието? Бутафорният копринен огън е наивен прародител на екрана. В зоната на периферното зрение тази частична сензорна заблуда работи, независимо от трогателната си несъстоятелност.</p><p><em>Буна.3 Форум за съвременно изкуство\nС финансовата подкрепа на Национален фонд „Култура“\nПартньори – Сдружение „Форс минор“, Emergency Theater, ReBonkers</em></p>"
+        "text": "<p>Когато стъклата са счупени, формата им става неправилна и ги връща една крачка към природата, копие на която са. Меките разклонения и фаланги на ореховите клони имитират линиите на натрошеното стъкло, или по-скоро е обратното. Кога се появява подобието? Бутафорният копринен огън е наивен прародител на екрана. В зоната на периферното зрение тази частична сензорна заблуда работи, независимо от трогателната си несъстоятелност.</p><p><em>Буна.3 Форум за съвременно изкуство\nС финансовата подкрепа на Национален фонд „Култура“\nПартньори – Сдружение „Форс минор“, Emergency Theater, ReBonkers</em></p>",
+        "size": "large"
       },
       {
         "type": "gallery",
@@ -47,17 +50,20 @@
     "blocks": [
       {
         "type": "text",
-        "text": "<h4>Found glass, silk, processor ventilator, wood, led lights</h4>"
+        "text": "<h4>Found glass, silk, processor ventilator, wood, led lights</h4>",
+        "size": "large"
       },
       {
         "type": "video",
         "urls": [
           "https://www.youtube.com/watch?v=Adu-dfjqC2k"
-        ]
+        ],
+        "size": "large"
       },
       {
         "type": "text",
-        "text": "<p>When glass is broken, its shape becomes irregular and takes it one step back to nature, of which it is a copy. The soft branches and phalanges of the walnut branches imitate the lines of broken glass, or rather the reverse. When does the resemblance appear? The fake silk fire is a naive ancestor of the screen. In the zone of peripheral vision this partial sensory illusion works, despite its poignant deficiency.</p><p><em>Presented at BUNA vol.3 - Forum for Contemporary Art\nWith the financial support of National Culture Fund of Bulgaria\npartners- Association “Force Minor”, Emergency Theater, ReBonkers</em></p>"
+        "text": "<p>When glass is broken, its shape becomes irregular and takes it one step back to nature, of which it is a copy. The soft branches and phalanges of the walnut branches imitate the lines of broken glass, or rather the reverse. When does the resemblance appear? The fake silk fire is a naive ancestor of the screen. In the zone of peripheral vision this partial sensory illusion works, despite its poignant deficiency.</p><p><em>Presented at BUNA vol.3 - Forum for Contemporary Art\nWith the financial support of National Culture Fund of Bulgaria\npartners- Association “Force Minor”, Emergency Theater, ReBonkers</em></p>",
+        "size": "large"
       },
       {
         "type": "gallery",
