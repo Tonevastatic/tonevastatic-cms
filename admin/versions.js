@@ -2,6 +2,10 @@
 // with the newest version's changes on hover) and by versions.html (the full list).
 // Each change to the editor gets the next version: add it at the top, one sentence per change.
 window.EDITOR_VERSIONS = [
+  { number: '3.7', date: '29 December 2026', changes: [
+    'The Preview button is now called View and sits to the right of Save.',
+    'The Preview site button at the bottom is gone.',
+  ] },
   { number: '3.6', date: '29 December 2026', changes: [
     'The Gallery layout is chosen from three cards with sketches: Mosaic, Rows or Squares.',
     'The Gallery has a Picture size: Small, Medium or Large.',

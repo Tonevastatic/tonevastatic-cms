@@ -44,15 +44,15 @@
           if (path === null || !save) {
             link?.remove();
           } else {
-            if (!link || link.nextElementSibling !== save) {
+            if (!link || link.previousElementSibling !== save) {
               link?.remove();
               link = document.createElement('a');
               link.id = 'page-preview';
               link.target = '_blank';
               link.rel = 'noopener';
-              link.textContent = 'Preview';
+              link.textContent = 'View';
               link.title = 'Open this page on the preview site. It shows the last saved version.';
-              save.before(link);
+              save.after(link);
             }
             link.href = `../bg/${path}`;
           }
@@ -428,9 +428,8 @@
         addEventListener('hashchange', updateAll);
       })();
     </script>
-    <!-- Always visible: the preview site, and the page that publishes the preview to the live site. -->
+    <!-- Always visible: the page that publishes the preview to the live site. -->
     <div id="site-buttons">
-      <a id="preview-site" href="../bg/" target="_blank" rel="noopener">Preview site</a>
       <a id="publish-live" href="publish.html" target="_blank" rel="noopener">Publish to live site</a>
     </div>
     <style>
@@ -450,8 +449,6 @@
         text-decoration: none;
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
       }
-      #preview-site { background: #444; }
-      #preview-site:hover { background: #222; }
       #publish-live { background: #1b7f3b; }
       #publish-live:hover { background: #156a31; }
       /* the 文A buttons that copy one language over the other */
@@ -569,7 +566,7 @@
       /* while a toolbar button picks a style, the style menu stays out of sight */
       body.tv-silent-menu .content.menu { visibility: hidden !important; }
       #page-preview {
-        margin-right: 8px;
+        margin-left: 8px;
         padding: 5px 14px;
         border: 1px solid #888;
         border-radius: 4px;
