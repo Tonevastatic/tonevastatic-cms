@@ -5,10 +5,10 @@
     "blocks": [
       {
         "type": "video",
+        "size": "large",
         "urls": [
           "https://youtu.be/h1BsKIP4uYM?si=nz_F3FKJdrE8McXM"
-        ],
-        "size": "large"
+        ]
       },
       {
         "type": "gallery",
@@ -25,9 +25,9 @@
       },
       {
         "type": "text",
+        "size": "large",
         "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec nisl diam, gravida non laoreet ac, pulvinar vel nisi. Suspendisse tincidunt, nulla et varius venenatis, odio ante dapibus massa, vel feugiat risus orci et neque. Suspendisse in porta augue. Praesent vehicula est turpis, in pharetra ante rhoncus eget. Quisque maximus quam a dapibus rhoncus. Aliquam a nisl dapibus, ultrices odio non, tempor nunc. Phasellus placerat neque mi, ut eleifend nulla feugiat vitae. Morbi molestie tellus ut dictum vulputate. Sed tempus cursus aliquet. Duis congue metus non arcu egestas, vitae lacinia enim interdum. Morbi porttitor arcu eget mattis egestas. Morbi sagittis tortor ex, sit amet vehicula metus mattis id. Nam quis lobortis leo. Nullam vel tristique urna. Nullam nisl dolor, vestibulum sit amet luctus in, sodales quis felis. Sed fermentum eget ex eget porttitor</p>",
-        "style": "normal",
-        "size": "large"
+        "style": "normal"
       },
       {
         "type": "columns",
@@ -89,9 +89,19 @@
       },
       {
         "type": "text",
-        "width": "full",
-        "text": "",
-        "size": "large"
+        "size": "large",
+        "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec nisl diam, gravida non laoreet ac, pulvinar vel nisi. Suspendisse tincidunt, nulla et varius venenatis, odio ante dapibus massa, vel feugiat risus orci et neque. Suspendisse in porta augue. Praesent vehicula est turpis, in pharetra ante rhoncus eget. Quisque maximus quam a dapibus rhoncus. Aliquam a nisl dapibus, ultrices odio non, tempor nunc. Phasellus placerat neque mi, ut eleifend nulla feugiat vitae. Morbi molestie tellus ut dictum vulputate. Sed tempus cursus aliquet. Duis congue metus non arcu egestas, vitae lacinia enim interdum. Morbi porttitor arcu eget mattis egestas. Morbi sagittis tortor ex, sit amet vehicula metus mattis id. Nam quis lobortis leo. Nullam vel tristique urna. Nullam nisl dolor, vestibulum sit amet luctus in, sodales quis felis. Sed fermentum eget ex eget porttitor</p>",
+        "width": "full"
+      },
+      {
+        "type": "text",
+        "size": "medium",
+        "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec nisl diam, gravida non laoreet ac, pulvinar vel nisi. Suspendisse tincidunt, nulla et varius venenatis, odio ante dapibus massa, vel feugiat risus orci et neque. Suspendisse in porta augue. Praesent vehicula est turpis, in pharetra ante rhoncus eget. Quisque maximus quam a dapibus rhoncus. Aliquam a nisl dapibus, ultrices odio non, tempor nunc. Phasellus placerat neque mi, ut eleifend nulla feugiat vitae. Morbi molestie tellus ut dictum vulputate. Sed tempus cursus aliquet. Duis congue metus non arcu egestas, vitae lacinia enim interdum. Morbi porttitor arcu eget mattis egestas. Morbi sagittis tortor ex, sit amet vehicula metus mattis id. Nam quis lobortis leo. Nullam vel tristique urna. Nullam nisl dolor, vestibulum sit amet luctus in, sodales quis felis. Sed fermentum eget ex eget porttitor</p>"
+      },
+      {
+        "type": "text",
+        "size": "small",
+        "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec nisl diam, gravida non laoreet ac, pulvinar vel nisi. Suspendisse tincidunt, nulla et varius venenatis, odio ante dapibus massa, vel feugiat risus orci et neque. Suspendisse in porta augue. Praesent vehicula est turpis, in pharetra ante rhoncus eget. Quisque maximus quam a dapibus rhoncus. Aliquam a nisl dapibus, ultrices odio non, tempor nunc. Phasellus placerat neque mi, ut eleifend nulla feugiat vitae. Morbi molestie tellus ut dictum vulputate. Sed tempus cursus aliquet. Duis congue metus non arcu egestas, vitae lacinia enim interdum. Morbi porttitor arcu eget mattis egestas. Morbi sagittis tortor ex, sit amet vehicula metus mattis id. Nam quis lobortis leo. Nullam vel tristique urna. Nullam nisl dolor, vestibulum sit amet luctus in, sodales quis felis. Sed fermentum eget ex eget porttitor</p>"
       }
     ],
     "section": "video",
@@ -107,10 +117,10 @@
     "blocks": [
       {
         "type": "video",
+        "size": "large",
         "urls": [
           "https://youtu.be/h1BsKIP4uYM?si=nz_F3FKJdrE8McXM"
-        ],
-        "size": "large"
+        ]
       },
       {
         "type": "gallery",
@@ -127,9 +137,9 @@
       },
       {
         "type": "text",
+        "size": "large",
         "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec nisl diam, gravida non laoreet ac, pulvinar vel nisi. Suspendisse tincidunt, nulla et varius venenatis, odio ante dapibus massa, vel feugiat risus orci et neque. Suspendisse in porta augue. Praesent vehicula est turpis, in pharetra ante rhoncus eget. Quisque maximus quam a dapibus rhoncus. Aliquam a nisl dapibus, ultrices odio non, tempor nunc. Phasellus placerat neque mi, ut eleifend nulla feugiat vitae. Morbi molestie tellus ut dictum vulputate. Sed tempus cursus aliquet. Duis congue metus non arcu egestas, vitae lacinia enim interdum. Morbi porttitor arcu eget mattis egestas. Morbi sagittis tortor ex, sit amet vehicula metus mattis id. Nam quis lobortis leo. Nullam vel tristique urna. Nullam nisl dolor, vestibulum sit amet luctus in, sodales quis felis. Sed fermentum eget ex eget porttitor</p>",
-        "style": "normal",
-        "size": "large"
+        "style": "normal"
       },
       {
         "type": "columns",
@@ -191,9 +201,19 @@
       },
       {
         "type": "text",
-        "width": "full",
+        "size": "large",
         "text": "",
-        "size": "large"
+        "width": "full"
+      },
+      {
+        "type": "text",
+        "size": "medium",
+        "text": ""
+      },
+      {
+        "type": "text",
+        "size": "small",
+        "text": ""
       }
     ],
     "description": ""
