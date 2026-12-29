@@ -188,6 +188,26 @@
           } finally {
             treeLoading = false;
             showTree();
+            sectionChoices();
+          }
+        };
+
+        // The section choices (Section of a page, Parent section of a section) in the same
+        // order as the menu, each child section indented under its parent.
+        const sectionChoices = () => {
+          for (const field of document.querySelectorAll('section.field[data-key-path="section"], section.field[data-key-path="parent"]')) {
+            const group = field.querySelector('[role="radiogroup"] > div');
+            if (!group) continue;
+            if (!tree) { if (!treeLoading) loadTree(); return; }
+            setAttr(group, 'data-tv-sections', '');
+            for (const option of group.children) {
+              const slug = option.querySelector('[role="radio"]')?.dataset.value;
+              const node = tree.find((x) => x.slug === slug);
+              const style = node ? `order:${node.pos};--tv-depth:${node.depth}` : slug ? 'order:9999' : 'order:-1'; // (None) first
+              setAttr(option, 'style', style);
+              setAttr(option, 'data-tv-child', String(Boolean(node && node.depth)));
+              setAttr(option, 'data-tv-off', String(Boolean(node && node.off)));
+            }
           }
         };
 
@@ -418,6 +438,7 @@
 
         const updateAll = () => {
           showVersion();
+          sectionChoices();
           languageTabs();
           update();
           textToolbars();
@@ -559,6 +580,14 @@
       /* the English tab shows the pictures only as a small strip (layout and size are set in Bulgarian) */
       .pane[data-locale="en"] section.field[data-typed-key-path$="<gallery>.layout"],
       .pane[data-locale="en"] section.field[data-typed-key-path$="<gallery>.size"] { display: none !important; }
+      /* section choices as a tree (sectionChoices) */
+      [data-tv-sections] { display: flex !important; flex-direction: column; align-items: flex-start; gap: 8px; }
+      [data-tv-sections] > span { padding-left: calc(var(--tv-depth, 0) * 28px); }
+      [data-tv-sections] > span[data-tv-child="true"]::before { content: "↳"; margin-right: 6px; opacity: 0.45; }
+      /* sections are added and changed only in the Sections list, not from a page or section */
+      section.field[data-key-path="section"] button[aria-haspopup="dialog"],
+      section.field[data-key-path="parent"] button[aria-haspopup="dialog"] { display: none !important; }
+      [data-tv-sections] > span[data-tv-off="true"] label::after { content: " · hidden"; opacity: 0.6; font-style: italic; }
       #tv-version { display: block; padding: 10px 12px 4px; font-size: 12px; opacity: 0.6; width: fit-content; color: inherit; text-decoration: none; }
       #tv-version:hover { text-decoration: underline; }
       #tv-version:hover { opacity: 1; }
