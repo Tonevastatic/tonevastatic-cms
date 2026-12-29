@@ -18,7 +18,7 @@ The editor is at **/admin/** (Sveltia CMS). Every save is a commit here.
 | `content/settings/` | home page, contact page, footer, descriptions |
 | `images/` | the uploaded pictures, full size |
 | `admin/` | the editor: `config.yml` (fields), `index.html` (extra buttons and lists, see below), `publish.html` (the Publish page) |
-| `site/` | how the pages are made: `build.mjs`, `templates.mjs`, `style.css`, `assets/` |
+| `site/` | how the pages are made: `build.mjs`, `templates.mjs`, `style.css`, `assets/`; `former-addresses.json` keeps every page's address from the move to this editor, so old links forward to where the page is now |
 | `tools/` | the one-time conversion from the old site, and a page-by-page comparison |
 | `.github/workflows/` | `publish.yml` builds the preview on every save; `publish-live.yml` builds the live site and pushes it to the live repository (needs the secret `LIVE_SITE_TOKEN`) |
 
