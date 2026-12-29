@@ -13,8 +13,24 @@
       {
         "type": "gallery",
         "size": "medium",
-        "layout": "row",
-        "pictures": "",
+        "layout": "mosaic",
+        "pictures": [
+          {
+            "image": "/images/1zaglawna.webp"
+          },
+          {
+            "image": "/images/3replicate-5.webp"
+          },
+          {
+            "image": "/images/15s_1.webp"
+          },
+          {
+            "image": "/images/20s-1.webp"
+          },
+          {
+            "image": "/images/3replicate-cover.jpg"
+          }
+        ],
         "place": "left",
         "columns": 1,
         "images": [
@@ -171,8 +187,24 @@
       {
         "type": "gallery",
         "size": "medium",
-        "layout": "row",
-        "pictures": "",
+        "layout": "mosaic",
+        "pictures": [
+          {
+            "image": "/images/1zaglawna.webp"
+          },
+          {
+            "image": "/images/3replicate-5.webp"
+          },
+          {
+            "image": "/images/15s_1.webp"
+          },
+          {
+            "image": "/images/20s-1.webp"
+          },
+          {
+            "image": "/images/3replicate-cover.jpg"
+          }
+        ],
         "place": "left",
         "columns": 1,
         "images": [
