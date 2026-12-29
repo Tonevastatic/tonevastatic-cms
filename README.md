@@ -39,3 +39,9 @@ Branches to go back to: `snapshot-2026-12-29-editor` (this repository) and
 
 `npm install`, then `npm run build` (preview) or `SITE_MODE=live npm run build`
 (live site); the website is then in `_site/`.
+
+## Editor version
+
+The editor shows its version under "Site Description" in the menu on the left; hover over it to see what changed.
+Every change to the editor raises it by one (1.8, 1.9, 1.10 …): update `EDITOR_VERSION` in `admin/index.html`
+and add the same lines to `admin/CHANGELOG.md`.

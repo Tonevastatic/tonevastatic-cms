@@ -12,6 +12,19 @@
     <script src="https://unpkg.com/@sveltia/cms@5/dist/sveltia-cms.js"></script>
     <!-- Changes to the editor: a Preview button next to Save, and no copy/translate buttons. -->
     <script>
+      // ---- Editor version: shown under "Site Description" in the menu on the left.
+      // Each change to the editor gets the next version (1.8, 1.9, 1.10 …) and one sentence per change;
+      // the full history is in admin/CHANGELOG.md.
+      const EDITOR_VERSION = {
+        number: '1.8',
+        changes: [
+          'Pages have Bulgarian, English and Settings tabs in the language header, instead of two columns side by side.',
+          'Switching between Bulgarian and English keeps you at the same place on the page.',
+          'The "7 Blocks" and "1 Links" counters, and the empty bar they left at the top of lists, are gone.',
+          'Gallery pictures, video links and layout are shared by both languages: an edit on either tab applies to both.',
+        ],
+      };
+
       (() => {
         // Where each kind of entry lives on the preview site. "p/<page>/" forwards to the page's
         // real address, whatever section or series it is in (made by site/build.mjs).
@@ -378,7 +391,20 @@
           }
         };
 
+        const showVersion = () => {
+          if (document.getElementById('tv-version')) return;
+          const label = [...document.querySelectorAll('[role="treeitem"] .label')].find((e) => e.textContent.trim() === 'Site Description');
+          const link = label && label.closest('[role="treeitem"]');
+          if (!link) return;
+          const v = document.createElement('div');
+          v.id = 'tv-version';
+          v.textContent = `version ${EDITOR_VERSION.number}`;
+          v.title = `What's new in ${EDITOR_VERSION.number}:\n` + EDITOR_VERSION.changes.map((c) => `• ${c}`).join('\n');
+          link.after(v);
+        };
+
         const updateAll = () => {
+          showVersion();
           languageTabs();
           update();
           textToolbars();
@@ -469,6 +495,8 @@
       /* Settings: the Bulgarian settings, then the English short description below */
       [data-tv-tab="settings"] .resizable-pane-group { flex-direction: column !important; overflow-y: auto; }
       [data-tv-tab="settings"] .resizable-pane { flex: 0 0 auto !important; width: 100% !important; max-width: none !important; height: auto !important; }
+      #tv-version { padding: 10px 12px 4px; font-size: 12px; opacity: 0.6; cursor: help; width: fit-content; }
+      #tv-version:hover { opacity: 1; }
       .tv-block-buttons { display: inline-flex; margin-left: 4px; }
       /* while a toolbar button picks a style, the style menu stays out of sight */
       body.tv-silent-menu .content.menu { visibility: hidden !important; }
