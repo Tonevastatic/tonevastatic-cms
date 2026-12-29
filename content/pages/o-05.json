@@ -1,41 +1,38 @@
 {
   "bg": {
-    "title": "Трудно обясним оптимизъм 5",
-    "section": "portraits",
     "order": 11,
+    "title": "Трудно обясним оптимизъм 5",
+    "blocks": [
+      {
+        "type": "gallery",
+        "images": [
+          "/images/mm2-featured.webp",
+          "/images/mm2-1.webp",
+          "/images/mm2-2.webp",
+          "/images/mm2-3.webp",
+          "/images/mm2-4.webp",
+          "/images/mm2-5.webp",
+          "/images/mm2-6.webp",
+          "/images/mm2-7.webp",
+          "/images/mm2-8.webp"
+        ],
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "square": false
+      }
+    ],
+    "section": "test-sektsia",
     "draft": false,
     "narrow": true,
     "card_image": "/images/mm2-gallery.jpg",
-    "description": "",
-    "blocks": [
-      {
-        "type": "gallery",
-        "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
-        "images": [
-          "/images/mm2-featured.webp",
-          "/images/mm2-1.webp",
-          "/images/mm2-2.webp",
-          "/images/mm2-3.webp",
-          "/images/mm2-4.webp",
-          "/images/mm2-5.webp",
-          "/images/mm2-6.webp",
-          "/images/mm2-7.webp",
-          "/images/mm2-8.webp"
-        ]
-      }
-    ]
+    "description": ""
   },
   "en": {
     "title": "Uncanny Optimism 5",
-    "description": "",
     "blocks": [
       {
         "type": "gallery",
-        "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
         "images": [
           "/images/mm2-featured.webp",
           "/images/mm2-1.webp",
@@ -46,8 +43,13 @@
           "/images/mm2-6.webp",
           "/images/mm2-7.webp",
           "/images/mm2-8.webp"
-        ]
+        ],
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "square": false
       }
-    ]
+    ],
+    "description": ""
   }
 }
