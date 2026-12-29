@@ -180,7 +180,10 @@ export function contact(c) {
 }
 
 export function sectionPage(c) {
-  return `	<section class="section">
+  // a sub-section links back to the section above it
+  const parent = c.crumbs?.[c.crumbs.length - 1];
+  const back = parent ? `\n\t\t<a href="${c.link(c.here, parent.href)}">&larr; ${esc(parent.title)}</a>` : '';
+  return `	<section class="section">${back}
 		<div class="entry">
 			<h1>${esc(c.title)}</h1>
 			${c.intro ? `<div class="prose">${c.intro}</div>` : ''}${c.empty ? '<div class="grid c3"></div>' : c.cards}
@@ -188,7 +191,7 @@ export function sectionPage(c) {
 	</section>`;
 }
 
-/** Cards for the pages of a section or a series: picture with the title. */
+/** Cards for the sub-sections and pages of a section: picture with the title. */
 export async function cards(c) {
   const rel = (to) => c.link(c.here, to);
   const html = c.items.map((i) => {

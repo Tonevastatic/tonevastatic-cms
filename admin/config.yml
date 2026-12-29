@@ -145,6 +145,7 @@ collections:
             value_field: "{{slug}}"
             display_fields: [title]
             search_fields: [title]
+            dropdown_threshold: 100 # buttons, not a dropdown
           - name: draft
             label: Draft
             hint: While this is on, the page is not shown on the website.
@@ -176,7 +177,7 @@ collections:
     label: Sections (menu)
     label_singular: Section
     icon: menu
-    description: The sections in the website menu. Drag them to reorder.
+    description: The sections of the website. Drag them to reorder; sections inside another section keep the same order on its page.
     folder: content/sections
     format: json
     extension: json
@@ -189,7 +190,22 @@ collections:
     reorder: true
     fields:
       - { name: title, label: Name, widget: string, i18n: true }
-      - { name: hidden, label: Hidden from the menu, widget: boolean, default: false, required: false, hint: "Its pages are kept, but the section is not shown on the website." }
+      - name: parent
+        label: Parent section (optional)
+        hint: "To put this section inside another one: it is then shown as a card on that section's page instead of in the menu. Leave empty for a section in the menu."
+        widget: relation
+        collection: sections
+        value_field: "{{slug}}"
+        display_fields: [title]
+        search_fields: [title]
+        dropdown_threshold: 100 # buttons, not a dropdown
+        required: false
+      - name: card_image
+        label: Card picture
+        hint: "Shown on the card of this section, when it is inside another section. Without one, the first card picture of its pages is used."
+        widget: image
+        required: false
+      - { name: hidden, label: Hidden, widget: boolean, default: false, required: false, hint: "Its pages, and the sections inside it, are kept but not shown on the website." }
       - { name: intro, label: Introduction (optional), widget: richtext, format: html, i18n: true, required: false, buttons: [bold, italic, link] }
 
 # ------------------------------------------------------------ settings

@@ -52,37 +52,59 @@ function inLang(entry, lang) {
   return { ...base, ...own, slug: entry.slug, lang, hasLang: lang === 'bg' || Boolean(own.title) };
 }
 
-const sections = readFolder(path.join(ROOT, 'content', 'sections'))
-  .filter((s) => !s.bg?.hidden)
-  .sort((a, b) => (a.bg?.order ?? 999) - (b.bg?.order ?? 999));
+const allSections = readFolder(path.join(ROOT, 'content', 'sections')).sort((a, b) => (a.bg?.order ?? 999) - (b.bg?.order ?? 999));
+const sectionBySlug = new Map(allSections.map((s) => [s.slug, s]));
+/** A section's parent section, if it has a real one (not itself, not a loop). */
+function parentOf(s, seen = new Set([s.slug])) {
+  const up = s.bg?.parent && sectionBySlug.get(s.bg.parent);
+  if (!up) {
+    if (s.bg?.parent) problems.push(`section ${s.slug}: its parent section "${s.bg.parent}" does not exist; shown in the menu instead`);
+    return null;
+  }
+  if (seen.has(up.slug)) {
+    problems.push(`section ${s.slug}: its parent sections go round in a circle; shown in the menu instead`);
+    return null;
+  }
+  return up;
+}
+/** The section and the sections above it, outermost first. */
+function sectionChain(s) {
+  const chain = [s];
+  const seen = new Set([s.slug]);
+  for (let up = parentOf(s); up && !seen.has(up.slug); up = parentOf(up, seen)) {
+    chain.unshift(up);
+    seen.add(up.slug);
+  }
+  return chain;
+}
+// shown: not hidden, and no hidden section above it
+const sections = allSections.filter((s) => sectionChain(s).every((x) => !x.bg?.hidden));
 const sectionSlugs = new Set(sections.map((s) => s.slug));
+const subSections = (slug) => sections.filter((s) => (parentOf(s)?.slug || null) === slug);
 const allPages = readFolder(path.join(ROOT, 'content', 'pages'));
 const bySlug = new Map(allPages.map((p) => [p.slug, p]));
 
-/** Published pages: not drafts, in a visible section, and every parent published too. */
-function published(page, seen = new Set()) {
-  const b = page.bg || {};
-  if ((b.draft && LIVE) || !sectionSlugs.has(b.section) || seen.has(page.slug)) return false;
-  if (!b.parent) return true;
-  const parent = bySlug.get(b.parent);
-  if (!parent) {
-    problems.push(`${page.slug}: its series "${b.parent}" does not exist; shown in its section instead`);
-    return true;
+/** Published pages: not drafts (on the live site), and in a section that is shown. */
+const pages = allPages.filter((p) => !(p.bg?.draft && LIVE) && sectionSlugs.has(p.bg?.section));
+const pagesIn = (slug) => pages.filter((p) => p.bg.section === slug).sort((a, b) => (a.bg.order ?? 999) - (b.bg.order ?? 999));
+
+/** Card picture for a section that has none of its own: the first one among its pages and sub-sections. */
+function sectionPicture(s, seen = new Set()) {
+  if (seen.has(s.slug)) return '';
+  seen.add(s.slug);
+  for (const p of pagesIn(s.slug)) if (p.bg.card_image) return p.bg.card_image;
+  for (const x of subSections(s.slug)) {
+    const img = x.bg.card_image || sectionPicture(x, seen);
+    if (img) return img;
   }
-  return published(parent, new Set([...seen, page.slug]));
+  return '';
 }
-const pages = allPages.filter((p) => published(p));
-const childrenOf = (slug) =>
-  pages.filter((p) => (p.bg.parent || null) === slug && (slug || true)).sort((a, b) => (a.bg.order ?? 999) - (b.bg.order ?? 999));
 
 /* ------------------------------------------------------------ addresses */
 
-/** Folder of a page, e.g. ['stage', 'medea'] or ['portraits', 'optimism', 'o-01']. */
+/** Folder of a page, e.g. ['stage', 'medea']. */
 function pagePath(page) {
-  const b = page.bg;
-  const own = b.url || page.slug;
-  if (b.parent && bySlug.get(b.parent) && pages.includes(bySlug.get(b.parent))) return [...pagePath(bySlug.get(b.parent)), own];
-  return [b.section, own];
+  return [page.bg.section, page.bg.url || page.slug];
 }
 const urls = {
   home: (lang) => `${lang}/`,
@@ -199,7 +221,7 @@ async function build() {
         ...ctx, here, title, body, isHome, draft,
         description: description || site['description_' + lang] || '',
         image,
-        menu: sections.map((s) => ({ href: urls.section(lang, s.slug), title: inLang(s, lang).title })),
+        menu: subSections(null).map((s) => ({ href: urls.section(lang, s.slug), title: inLang(s, lang).title })),
         translations,
         contactHref: urls.contact(lang),
       });
@@ -227,10 +249,14 @@ async function build() {
     // ---- sections
     for (const s of sections) {
       const here = urls.section(lang, s.slug);
-      const list = childrenOf(null).filter((p) => p.bg.section === s.slug && inLang(p, lang).hasLang);
-      const cards = await t.cards({ ...ctx, here, items: await Promise.all(list.map(async (p) => ({ href: urls.page(lang, p), title: inLang(p, lang).title, img: await picture(p.bg.card_image), draft: p.bg.draft }))) });
+      // its sub-sections first, then its own pages
+      const subs = subSections(s.slug).map((x) => ({ href: urls.section(lang, x.slug), title: inLang(x, lang).title, img: x.bg.card_image || sectionPicture(x) }));
+      const own = pagesIn(s.slug).filter((p) => inLang(p, lang).hasLang).map((p) => ({ href: urls.page(lang, p), title: inLang(p, lang).title, img: p.bg.card_image, draft: p.bg.draft }));
+      const list = [...subs, ...own];
+      const cards = await t.cards({ ...ctx, here, items: await Promise.all(list.map(async (x) => ({ ...x, img: await picture(x.img) }))) });
       const intro = inLang(s, lang).intro || '';
-      write(here, frame(here, inLang(s, lang).title, t.sectionPage({ title: inLang(s, lang).title, intro, cards, empty: !list.length && !intro, words: t.words[lang] }), {
+      const crumbs = sectionChain(s).slice(0, -1).map((x) => ({ href: urls.section(lang, x.slug), title: inLang(x, lang).title }));
+      write(here, frame(here, inLang(s, lang).title, t.sectionPage({ ...ctx, here, title: inLang(s, lang).title, intro, cards, crumbs, empty: !list.length && !intro, words: t.words[lang] }), {
         translations: Object.fromEntries(LANGS.map((l) => [l, urls.section(l, s.slug)])),
       }));
     }
@@ -240,16 +266,10 @@ async function build() {
       const p = inLang(page, lang);
       if (!p.hasLang) continue; // no English yet: only the Bulgarian page is published
       const here = urls.page(lang, page);
-      const section = sections.find((s) => s.slug === page.bg.section);
-      const chain = []; // series the page is in, outermost first
-      for (let up = page.bg.parent && bySlug.get(page.bg.parent); up && pages.includes(up); up = up.bg.parent && bySlug.get(up.bg.parent)) chain.unshift(up);
-      const crumbs = [{ href: urls.section(lang, section.slug), title: inLang(section, lang).title }, ...chain.map((u) => ({ href: urls.page(lang, u), title: inLang(u, lang).title }))];
-      const kids = childrenOf(page.slug).filter((k) => inLang(k, lang).hasLang);
-      const cards = kids.length
-        ? await t.cards({ ...ctx, here, items: await Promise.all(kids.map(async (k) => ({ href: urls.page(lang, k), title: inLang(k, lang).title, img: await picture(k.bg.card_image), draft: k.bg.draft }))) })
-        : '';
+      const section = sectionBySlug.get(page.bg.section);
+      const crumbs = sectionChain(section).map((x) => ({ href: urls.section(lang, x.slug), title: inLang(x, lang).title }));
       const blocks = p.blocks || [];
-      const body = await t.postPage({ ...ctx, here, title: p.title, blocks, crumbs, narrow: Boolean(page.bg.narrow), cards, series: kids.length > 0 });
+      const body = await t.postPage({ ...ctx, here, title: p.title, blocks, crumbs, narrow: Boolean(page.bg.narrow), cards: '', series: false });
       const card = await picture(page.bg.card_image);
       write(here, frame(here, p.title, body, {
         draft: Boolean(page.bg.draft),
