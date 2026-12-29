@@ -2,6 +2,12 @@
 // with the newest version's changes on hover) and by versions.html (the full list).
 // Each change to the editor gets the next version: add it at the top, one sentence per change.
 window.EDITOR_VERSIONS = [
+  { number: '3.9', date: '29 December 2026', changes: [
+    'The mouse wheel scrolls the Settings tab again.',
+    'The Pages and Sections lists have no Sort, Filter or Group buttons: they always follow the menu.',
+    'Pages without a section are listed first, under "Orphan pages" (always shown); a page can now be saved without a section, and it is not on the website until it has one.',
+    'Draft pages have a yellow Draft label next to their title in the Pages list.',
+  ] },
   { number: '3.8', date: '29 December 2026', changes: [
     'The Section choices (in page Settings and in Sections) are shown as a tree, in menu order, with each section under its parent.',
     'The Add Section and Edit section buttons are gone from the section choices: sections are added and changed only in the Sections list.',

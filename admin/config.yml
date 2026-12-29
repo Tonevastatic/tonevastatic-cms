@@ -61,11 +61,6 @@ collections:
         - name: section
           label: Section
           field: section
-    view_filters:
-      - name: drafts
-        label: Drafts
-        field: draft
-        pattern: true
     reorder:
       key: order
       group: section
@@ -150,6 +145,8 @@ collections:
             display_fields: [title]
             search_fields: [title]
             dropdown_threshold: 100 # buttons, not a dropdown
+            required: false # a page without a section is listed under "Orphan pages" and is not on the website
+            hint: A page without a section is not shown on the website; it is listed under Orphan pages.
           - name: draft
             label: Draft
             hint: While this is on, the page is not shown on the website.

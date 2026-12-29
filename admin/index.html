@@ -245,13 +245,40 @@
 
           if (pagesList) {
             const shown = new Set();
+            let orphans = false;
             for (const group of list.querySelectorAll(':scope > [role="rowgroup"]:not(.tv-empty)')) {
-              const label = group.querySelector('.row-group-caption [data-label]')?.dataset.label;
+              const caption = group.querySelector('.row-group-caption');
+              const label = caption?.querySelector('[data-label]')?.dataset.label;
               const x = byTitle.get(label);
               if (x) shown.add(x.slug);
-              setAttr(group, 'style', `order: ${x ? x.pos : 9999}`);
+              // the pages without a section come without a caption: "Orphan pages", always first
+              setAttr(group, 'data-tv-orphans', String(!caption));
+              if (!caption) orphans = true;
+              setAttr(group, 'style', `order: ${!caption ? -1 : x ? x.pos : 9999}`);
               setAttr(group, 'data-tv-depth', String(x ? x.depth : 0));
               setAttr(group, 'data-tv-off', String(Boolean(x?.off)));
+            }
+            // "Orphan pages" stays in the list even when there are none
+            let noOrphans = list.querySelector(':scope > .tv-empty[data-slug=""]');
+            if (orphans) noOrphans?.remove();
+            else if (!noOrphans) {
+              noOrphans = document.createElement('div');
+              noOrphans.className = 'tv-empty tv-orphans';
+              noOrphans.dataset.slug = '';
+              noOrphans.innerHTML = '<div class="tv-empty-title">Orphan pages</div><div class="tv-empty-note">None: every page has a section</div>';
+              noOrphans.style.order = '-1';
+              list.append(noOrphans);
+            }
+            // draft pages: a "Draft" label after the title (the list shows "title · draft")
+            for (const bdi of list.querySelectorAll('[role="row"] bdi')) {
+              const last = [...bdi.childNodes].reverse().find((n) => n.nodeType === 3 && n.nodeValue.trim());
+              if (last && last.nodeValue.endsWith(' · draft')) {
+                last.nodeValue = last.nodeValue.slice(0, -' · draft'.length);
+                bdi.dataset.tvShown = last.nodeValue; // what we left there
+                setAttr(bdi, 'data-tv-draft', 'true');
+              } else if (last && bdi.dataset.tvDraft === 'true' && last.nodeValue !== bdi.dataset.tvShown) {
+                bdi.removeAttribute('data-tv-draft'); // the editor wrote the title again, without "draft"
+              }
             }
             // sections without pages
             for (const x of tree) {
@@ -369,6 +396,25 @@
           requestAnimationFrame(step);
         };
 
+        // Settings tab: both languages' settings are stacked in one scrolling area, but the editor
+        // catches the mouse wheel for its own scrolling of the two columns. Scroll the area here
+        // (a text box or list that can still scroll itself keeps the wheel).
+        window.addEventListener('wheel', (e) => {
+          const area = document.querySelector('.content-area[data-tv-tab="settings"]');
+          const group = area && e.target instanceof Element && e.target.closest('.content-area[data-tv-tab="settings"] .resizable-pane-group');
+          if (!group || group.scrollHeight <= group.clientHeight) return;
+          for (let el = e.target; el && el !== group; el = el.parentElement) {
+            const o = getComputedStyle(el).overflowY;
+            if ((o === 'auto' || o === 'scroll') && el.scrollHeight > el.clientHeight + 1) {
+              const room = e.deltaY > 0 ? el.scrollHeight - el.clientHeight - el.scrollTop : el.scrollTop;
+              if (room > 1) return;
+            }
+          }
+          const unit = e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? group.clientHeight : 1;
+          group.scrollTop += e.deltaY * unit;
+          e.preventDefault();
+        }, { capture: true, passive: false });
+
         // The tabs sit in each language's own header (the bar that stays at the top while scrolling)
         const languageTabs = () => {
           const area = document.querySelector('.content-area');
@@ -436,8 +482,17 @@
           link.after(v);
         };
 
+        // No Sort, Filter or Group in the Pages and Sections lists: they always show the menu's order
+        const hideListTools = () => {
+          for (const b of document.querySelectorAll('button[aria-haspopup="menu"]')) {
+            const t = b.textContent.replace('arrow_drop_down', '').trim();
+            if (t === 'Sort' || t === 'Filter' || t === 'Group') setAttr(b, 'data-tv-hide', '');
+          }
+        };
+
         const updateAll = () => {
           showVersion();
+          hideListTools();
           sectionChoices();
           languageTabs();
           update();
@@ -588,6 +643,10 @@
       section.field[data-key-path="section"] button[aria-haspopup="dialog"],
       section.field[data-key-path="parent"] button[aria-haspopup="dialog"] { display: none !important; }
       [data-tv-sections] > span[data-tv-off="true"] label::after { content: " · hidden"; opacity: 0.6; font-style: italic; }
+      button[data-tv-hide] { display: none !important; }
+      [role="rowgroup"][data-tv-orphans="true"]::before { content: "Orphan pages · not on the website"; display: block; padding: 8px 16px; border: 1px solid rgba(127, 127, 127, 0.3); background: rgba(127, 127, 127, 0.08); font-size: 13px; font-weight: 600; }
+      .tv-orphans .tv-empty-title { font-weight: 600; }
+      bdi[data-tv-draft="true"]::after { content: "Draft"; display: inline-block; margin-left: 8px; padding: 0 7px; border-radius: 4px; background: #f6e3a4; color: #5c4400; font: 600 11px/18px system-ui, sans-serif; vertical-align: 1px; }
       #tv-version { display: block; padding: 10px 12px 4px; font-size: 12px; opacity: 0.6; width: fit-content; color: inherit; text-decoration: none; }
       #tv-version:hover { text-decoration: underline; }
       #tv-version:hover { opacity: 1; }
