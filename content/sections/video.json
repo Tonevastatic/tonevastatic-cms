@@ -1,6 +1,7 @@
 {
   "bg": {
     "title": "Видео",
+    "parent": "menu",
     "order": 3,
     "hidden": false
   },

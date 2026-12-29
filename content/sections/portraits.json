@@ -1,7 +1,8 @@
 {
   "bg": {
-    "order": 5,
     "title": "Портрети",
+    "parent": "menu",
+    "order": 5,
     "hidden": false
   },
   "en": {

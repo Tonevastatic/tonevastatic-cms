@@ -187,8 +187,8 @@ collections:
     fields:
       - { name: title, label: Name, widget: string, i18n: true }
       - name: parent
-        label: Parent section (optional)
-        hint: "To put this section inside another one: it is then shown as a card on that section's page instead of in the menu. Leave empty for a section in the menu."
+        label: Parent section
+        hint: "Menu Top-Level: the section is in the site menu. Another section: it is shown as a card on that section's page. None: the section is orphaned and not shown anywhere."
         widget: relation
         collection: sections
         value_field: "{{slug}}"

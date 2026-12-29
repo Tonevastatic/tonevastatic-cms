@@ -1,6 +1,7 @@
 {
   "bg": {
     "title": "Сцена",
+    "parent": "menu",
     "order": 2,
     "hidden": false
   },

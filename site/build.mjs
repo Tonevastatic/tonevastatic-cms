@@ -54,21 +54,24 @@ function inLang(entry, lang) {
 
 const allSections = readFolder(path.join(ROOT, 'content', 'sections')).sort((a, b) => (a.bg?.order ?? 999) - (b.bg?.order ?? 999));
 const sectionBySlug = new Map(allSections.map((s) => [s.slug, s]));
+// "Menu Top-Level" (content/sections/menu.json) is the top of the tree: the sections under it are
+// the site menu. A section whose chain of parents does not reach it is orphaned: not on the website.
+const MENU = 'menu';
 /** A section's parent section, if it has a real one (not itself, not a loop). */
 function parentOf(s, seen = new Set([s.slug])) {
   const up = s.bg?.parent && sectionBySlug.get(s.bg.parent);
   if (!up) {
-    if (s.bg?.parent) problems.push(`section ${s.slug}: its parent section "${s.bg.parent}" does not exist; shown in the menu instead`);
+    if (s.bg?.parent) problems.push(`section ${s.slug}: its parent section "${s.bg.parent}" does not exist; the section is orphaned`);
     return null;
   }
   if (seen.has(up.slug)) {
-    problems.push(`section ${s.slug}: its parent sections go round in a circle; shown in the menu instead`);
+    problems.push(`section ${s.slug}: its parent sections go round in a circle; the section is orphaned`);
     return null;
   }
   return up;
 }
-/** The section and the sections above it, outermost first. */
-function sectionChain(s) {
+/** The section and the sections above it, outermost first (Menu Top-Level included). */
+function fullChain(s) {
   const chain = [s];
   const seen = new Set([s.slug]);
   for (let up = parentOf(s); up && !seen.has(up.slug); up = parentOf(up, seen)) {
@@ -77,8 +80,12 @@ function sectionChain(s) {
   }
   return chain;
 }
-// shown: not hidden, and no hidden section above it
-const sections = allSections.filter((s) => sectionChain(s).every((x) => !x.bg?.hidden));
+/** The section and the sections above it, outermost first, without Menu Top-Level. */
+const sectionChain = (s) => fullChain(s).filter((x) => x.slug !== MENU);
+/** Under Menu Top-Level (directly or through other sections). */
+const inMenu = (s) => s.slug !== MENU && fullChain(s)[0].slug === MENU;
+// shown: under Menu Top-Level, not hidden, and no hidden section above it
+const sections = allSections.filter((s) => inMenu(s) && sectionChain(s).every((x) => !x.bg?.hidden));
 const sectionSlugs = new Set(sections.map((s) => s.slug));
 const subSections = (slug) => sections.filter((s) => (parentOf(s)?.slug || null) === slug);
 const allPages = readFolder(path.join(ROOT, 'content', 'pages'));
@@ -221,7 +228,7 @@ async function build() {
         ...ctx, here, title, body, isHome, draft,
         description: description || site['description_' + lang] || '',
         image,
-        menu: subSections(null).map((s) => ({ href: urls.section(lang, s.slug), title: inLang(s, lang).title })),
+        menu: subSections(MENU).map((s) => ({ href: urls.section(lang, s.slug), title: inLang(s, lang).title })),
         translations,
         contactHref: urls.contact(lang),
       });
@@ -290,15 +297,18 @@ async function build() {
         write(here, t.redirect(link(here, target), inLang(page, lang).title || page.slug, { fresh: true }));
       }
       // hidden sections: say why, instead of "not found"
-      for (const sec of allSections.filter((x) => !sections.includes(x))) {
-        write(urls.section(lang, sec.slug), t.message(inLang(sec, lang).title || sec.slug, 'This section is not on the website: it, or a section above it, is hidden. Turn Hidden off in Sections to show it.'));
+      const whySection = (sec) => (!inMenu(sec)
+        ? 'it is orphaned (it is not under Menu Top-Level). In Sections, choose a parent for it.'
+        : 'it, or a section above it, is hidden. Turn Hidden off in Sections to show it.');
+      for (const sec of allSections.filter((x) => !sections.includes(x) && x.slug !== MENU)) {
+        write(urls.section(lang, sec.slug), t.message(inLang(sec, lang).title || sec.slug, 'This section is not on the website: ' + whySection(sec)));
       }
       // pages that are not built: say why, instead of "not found"
       for (const page of allPages.filter((p) => !pages.includes(p))) {
         const sec = sectionBySlug.get(page.bg?.section);
-        const why = !sec
+        const why = !sec || sec.slug === MENU
           ? 'it has no section, or its section was deleted. Choose a section in its Settings.'
-          : 'its section (' + (inLang(sec, 'bg').title || sec.slug) + '), or a section above it, is hidden. Turn Hidden off in Sections to show it.';
+          : 'its section (' + (inLang(sec, 'bg').title || sec.slug) + ') is not on the website: ' + whySection(sec);
         write(`${lang}/p/${page.slug}/`, t.message(inLang(page, lang).title || page.slug, 'This page is not on the website: ' + why));
       }
     }

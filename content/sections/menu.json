@@ -1,0 +1,10 @@
+{
+  "bg": {
+    "title": "Menu Top-Level",
+    "order": 0,
+    "hidden": false
+  },
+  "en": {
+    "title": "Menu Top-Level"
+  }
+}

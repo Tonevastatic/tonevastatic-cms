@@ -2,6 +2,12 @@
 // with the newest version's changes on hover) and by versions.html (the full list).
 // Each change to the editor gets the next version: add it at the top, one sentence per change.
 window.EDITOR_VERSIONS = [
+  { number: '4.1', date: '29 December 2026', changes: [
+    'A new section, Menu Top-Level, is the top of the section tree: the sections under it are the site menu, and all existing sections are now under it.',
+    'A section whose Parent section is None is orphaned: it and its pages are not shown anywhere on the website, and the lists mark it in red.',
+    'A section can no longer be chosen as its own parent, or put inside one of its own sub-sections.',
+    'Pages cannot be put directly in Menu Top-Level, and Menu Top-Level itself only has a title to edit.',
+  ] },
   { number: '4.0', date: '29 December 2026', changes: [
     'The Narrow layout option is gone, and the 15 pages that used it now have the normal full-width layout.',
   ] },

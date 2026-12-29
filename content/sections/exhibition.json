@@ -1,6 +1,7 @@
 {
   "bg": {
     "title": "Изложби",
+    "parent": "menu",
     "order": 1,
     "hidden": false
   },

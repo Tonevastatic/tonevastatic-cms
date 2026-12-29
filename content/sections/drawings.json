@@ -1,7 +1,8 @@
 {
   "bg": {
-    "order": 6,
     "title": "Рисунки",
+    "parent": "menu",
+    "order": 6,
     "hidden": false
   },
   "en": {
