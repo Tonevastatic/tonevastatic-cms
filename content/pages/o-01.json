@@ -1,50 +1,15 @@
 {
   "bg": {
-    "title": "Трудно обясним оптимизъм 1",
-    "section": "portraits",
     "order": 7,
-    "draft": false,
-    "narrow": true,
-    "card_image": "/images/mm-gallery.jpg",
-    "description": "#1",
+    "title": "Трудно обясним оптимизъм 1",
     "blocks": [
       {
         "type": "text",
         "width": "full",
-        "text": ""
-      },
-      {
-        "type": "gallery",
-        "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
-        "images": [
-          "/images/mm-featured.webp",
-          "/images/mm-1.webp",
-          "/images/mm-2.webp",
-          "/images/mm-3.webp",
-          "/images/mm-4.webp",
-          "/images/mm-5.webp",
-          "/images/mm-6.webp",
-          "/images/mm-7.webp",
-          "/images/new-sa1-600.webp"
-        ]
-      }
-    ]
-  },
-  "en": {
-    "title": "Uncanny Optimism 1",
-    "description": "#1",
-    "blocks": [
-      {
-        "type": "text",
         "text": "<p>2025</p>"
       },
       {
         "type": "gallery",
-        "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
         "images": [
           "/images/mm-featured.webp",
           "/images/mm-1.webp",
@@ -55,8 +20,46 @@
           "/images/mm-6.webp",
           "/images/mm-7.webp",
           "/images/new-sa1-600.webp"
-        ]
+        ],
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "square": false
       }
-    ]
+    ],
+    "section": "test-sektsia",
+    "draft": false,
+    "narrow": true,
+    "card_image": "/images/mm-gallery.jpg",
+    "description": "#1"
+  },
+  "en": {
+    "title": "Uncanny Optimism 1",
+    "blocks": [
+      {
+        "type": "text",
+        "width": "full",
+        "text": "<p>2025</p>"
+      },
+      {
+        "type": "gallery",
+        "images": [
+          "/images/mm-featured.webp",
+          "/images/mm-1.webp",
+          "/images/mm-2.webp",
+          "/images/mm-3.webp",
+          "/images/mm-4.webp",
+          "/images/mm-5.webp",
+          "/images/mm-6.webp",
+          "/images/mm-7.webp",
+          "/images/new-sa1-600.webp"
+        ],
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "square": false
+      }
+    ],
+    "description": "#1"
   }
 }
