@@ -1,0 +1,111 @@
+// Editor versions, newest first. Used by the editor (the version under "Site Description",
+// with the newest version's changes on hover) and by versions.html (the full list).
+// Each change to the editor gets the next version: add it at the top, one sentence per change.
+window.EDITOR_VERSIONS = [
+  { number: '3.2', date: '29 December 2026', changes: [
+    'Clicking the version under "Site Description" opens a page listing every version of the editor and its changes.',
+  ] },
+  { number: '3.1', date: '29 December 2026', changes: [
+    'The editor shows its version under "Site Description", with the latest changes on hover.',
+  ] },
+  { number: '3.0', date: '29 December 2026', changes: [
+    'The empty bar left at the top of lists is gone.',
+  ] },
+  { number: '2.9', date: '29 December 2026', changes: [
+    'The language tabs moved into the language header.',
+    'The "7 Blocks" and "1 Links" counters are gone.',
+    'Switching between Bulgarian and English keeps you at the same place on the page.',
+    'Gallery pictures, video links and layout are shared by both languages: an edit on either tab applies to both.',
+  ] },
+  { number: '2.8', date: '29 December 2026', changes: [
+    'Pages have Bulgarian, English and Settings tabs instead of two columns side by side.',
+  ] },
+  { number: '2.7', date: '29 December 2026', changes: [
+    'Preview pages are no longer hidden behind the header.',
+    'Every page\'s old address forwards to its new one.',
+    'The "page not found" page links back home in both languages.',
+    'The preview explains why a page is hidden, and the section tree marks hidden sections.',
+  ] },
+  { number: '2.6', date: '29 December 2026', changes: [
+    'English text can stay empty when saving.',
+    'Pictures can no longer be put inside text, only in picture and gallery blocks.',
+    'The video block says it takes YouTube, Vimeo or Facebook links.',
+  ] },
+  { number: '2.5', date: '29 December 2026', changes: [
+    'The Home Page "Featured page" list opens properly and has a scrollbar.',
+  ] },
+  { number: '2.4', date: '29 December 2026', changes: [
+    'Pages are always grouped by section, and both lists show the sections as a tree, empty ones included.',
+  ] },
+  { number: '2.3', date: '29 December 2026', changes: [
+    'Sections can sit inside other sections, each with its own card picture.',
+    'A page\'s section is chosen with buttons instead of a dropdown.',
+  ] },
+  { number: '2.2', date: '29 December 2026', changes: [
+    'The Circle and Optimism parts are named after their series ("A Narrow Circle 1" and so on).',
+  ] },
+  { number: '2.1', date: '29 December 2026', changes: [
+    'Series are gone: the Optimism and Circle parts are normal Portraits pages, and their old addresses still work.',
+  ] },
+  { number: '2.0', date: '29 December 2026', changes: [
+    'The "Part of a series" dropdown is gone.',
+  ] },
+  { number: '1.9', date: '29 December 2026', changes: [
+    'The Text block has no line under Width and no headings hint.',
+  ] },
+  { number: '1.8', date: '29 December 2026', changes: [
+    'Blocks are always open, with no expand or collapse.',
+  ] },
+  { number: '1.7', date: '29 December 2026', changes: [
+    'The Text style option is gone: large lines became Heading 5 and small text became normal text.',
+  ] },
+  { number: '1.6', date: '29 December 2026', changes: [
+    'The text style menu only sets text size; lists and quote have their own buttons.',
+  ] },
+  { number: '1.5', date: '29 December 2026', changes: [
+    'Text and Heading are one Text block, with heading sizes.',
+  ] },
+  { number: '1.4', date: '28 December 2026', changes: [
+    'Blocks are paired: you add, remove and reorder them in Bulgarian, and English follows.',
+  ] },
+  { number: '1.3', date: '28 December 2026', changes: [
+    'One Preview button next to Save, without the Bulgarian and English choice.',
+    'The confusing Copy and Translate buttons are hidden.',
+  ] },
+  { number: '1.2', date: '28 December 2026', changes: [
+    'The Bulgarian and English Preview buttons are gone.',
+  ] },
+  { number: '1.1', date: '28 December 2026', changes: [
+    'The preview always shows the latest version, and says when it is still updating.',
+  ] },
+  { number: '1.0', date: '28 December 2026', changes: [
+    'Every preview page has a banner saying it is a preview, with a link to the real site.',
+  ] },
+  { number: '0.9', date: '28 December 2026', changes: [
+    'The Preview buttons sit next to Save.',
+  ] },
+  { number: '0.8', date: '28 December 2026', changes: [
+    'Each page has a Preview button, and the editor has a Preview site button.',
+  ] },
+  { number: '0.7', date: '28 December 2026', changes: [
+    'The editor has a Publish to live site button.',
+  ] },
+  { number: '0.6', date: '28 December 2026', changes: [
+    'There is a preview site, and the live site changes only when you publish.',
+  ] },
+  { number: '0.5', date: '28 December 2026', changes: [
+    'More space between blocks on the site.',
+  ] },
+  { number: '0.4', date: '28 December 2026', changes: [
+    'Universal blocks: every page uses the same set of blocks.',
+  ] },
+  { number: '0.3', date: '28 December 2026', changes: [
+    'Pictures and videos sit inside each language\'s blocks.',
+  ] },
+  { number: '0.2', date: '28 December 2026', changes: [
+    'All editor labels are in English.',
+  ] },
+  { number: '0.1', date: '28 December 2026', changes: [
+    'The site and its editor moved from WordPress to the new editor.',
+  ] },
+];

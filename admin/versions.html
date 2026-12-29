@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Editor versions · Ralitza Toneva</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <style>
+    body { font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 680px; margin: 3rem auto; padding: 0 1.25rem; color: #222; }
+    h1 { font-size: 1.5rem; margin: 0 0 0.5rem; }
+    .intro { color: #666; margin: 0 0 2rem; }
+    .day { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: #777; margin: 2rem 0 0.5rem; }
+    .version { display: grid; grid-template-columns: 3.5rem 1fr; gap: 0.75rem; padding: 0.6rem 0; border-top: 1px solid #eee; }
+    .number { font-weight: 600; font-variant-numeric: tabular-nums; }
+    .version.current { background: #f2f7fd; border-radius: 8px; padding: 0.6rem 0.75rem; margin: 0 -0.75rem; border-top-color: transparent; }
+    .version.current .number::after { content: "current"; display: block; font-size: 0.7rem; font-weight: 500; color: #1565c0; }
+    ul { margin: 0; padding-left: 1.1rem; }
+    li + li { margin-top: 0.2rem; }
+    a { color: #1565c0; }
+    nav { margin: 0 0 2rem; font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <nav><a href="./">← Editor</a></nav>
+  <h1>Editor versions</h1>
+  <p class="intro">Every change to the editor, newest first.</p>
+  <div id="list"></div>
+  <script src="versions.js"></script>
+  <script>
+    const list = document.getElementById('list');
+    let day = '';
+    window.EDITOR_VERSIONS.forEach((v, i) => {
+      if (v.date !== day) {
+        day = v.date;
+        const d = document.createElement('div');
+        d.className = 'day';
+        d.textContent = day;
+        list.append(d);
+      }
+      const row = document.createElement('div');
+      row.className = 'version' + (i === 0 ? ' current' : '');
+      const n = document.createElement('div');
+      n.className = 'number';
+      n.textContent = v.number;
+      const ul = document.createElement('ul');
+      v.changes.forEach((c) => { const li = document.createElement('li'); li.textContent = c; ul.append(li); });
+      row.append(n, ul);
+      list.append(row);
+    });
+  </script>
+</body>
+</html>

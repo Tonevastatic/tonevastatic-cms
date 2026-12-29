@@ -42,6 +42,7 @@ Branches to go back to: `snapshot-2026-12-29-editor` (this repository) and
 
 ## Editor version
 
-The editor shows its version under "Site Description" in the menu on the left; hover over it to see what changed.
-Every change to the editor raises it by one (1.8, 1.9, 1.10 …): update `EDITOR_VERSION` in `admin/index.html`
-and add the same lines to `admin/CHANGELOG.md`.
+The editor shows its version under "Site Description" in the menu on the left; hover over it to see
+the latest changes, click it for every version (`admin/versions.html`). Every change to the editor
+raises it by one (3.1, 3.2 … 3.9, 4.0): add the new version at the top of `admin/versions.js`, one
+sentence per change.
