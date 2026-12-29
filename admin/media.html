@@ -139,27 +139,32 @@
     const missing = (label) => `<div class="row"><div class="rowhead"><b>${label}</b><span class="muted">could not be read</span></div></div>`;
 
     async function main() {
-      const [index, cmsRepo, liveRepo, cmsTree, liveTree] = await Promise.all([
+      const [index, cmsRepo, liveRepo, cmsTree, liveTree, cmsLast, liveLast] = await Promise.all([
         fetch('media-index.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
         gh(`repos/${OWNER}/${REPOS.cms.name}`, 'tonevastatic-cms, repository size'),
         gh(`repos/${OWNER}/${REPOS.live.name}`, 'tonevastatic, repository size'),
         gh(`repos/${OWNER}/${REPOS.cms.name}/git/trees/main?recursive=1`, 'tonevastatic-cms, list of files'),
         gh(`repos/${OWNER}/${REPOS.live.name}/git/trees/HEAD?recursive=1`, 'tonevastatic, list of files'),
+        // the newest change on the main branch: the last save / the last publish
+        // (not the repository's "last pushed", which also counts snapshot branches)
+        gh(`repos/${OWNER}/${REPOS.cms.name}/commits?per_page=1`, 'tonevastatic-cms, last save'),
+        gh(`repos/${OWNER}/${REPOS.live.name}/commits?per_page=1`, 'tonevastatic, last publish'),
       ]);
+      const lastOf = (list) => (list && list[0] ? list[0].commit.committer.date : null);
       if (!index) problems.push('Where pictures are used: the list made by the last build of the preview site could not be read.');
       const blobs = (tree) => (tree ? tree.tree.filter((t) => t.type === 'blob').map((t) => ({ path: t.path, size: t.size })) : null);
       const cmsFiles = blobs(cmsTree);
       const liveFiles = blobs(liveTree);
       const previewFiles = index ? index.preview : null;
 
-      const repoCard = (r, repo, files, site, siteLabel, siteNote, lastLabel) => `<div class="meter repo">
+      const repoCard = (r, repo, files, site, siteLabel, siteNote, lastLabel, last) => `<div class="meter repo">
         <h3><a href="https://github.com/${OWNER}/${r.name}" target="_blank" rel="noopener">${r.title}</a></h3>
         <p class="what">${r.role}</p>
         ${repo ? meter('Repository on GitHub', repo.size * 1024, LIMITS.repo, 'With every earlier version (the history). GitHub recommends under 1 GB, and strongly under 5 GB.') : missing('Repository on GitHub')}
         ${files === site
           ? `${site ? meter(siteLabel, total(site), LIMITS.pages, siteNote) : missing(siteLabel)}${site ? parts('What it is made of', site, true) : ''}`
           : `${files ? parts('Current files', files, false) : missing('Current files')}${site ? meter(siteLabel, total(site), LIMITS.pages, siteNote) : missing(siteLabel)}`}
-        <p class="note">${lastLabel}: ${repo ? when(repo.pushed_at) : '–'} · <a href="${r.site}" target="_blank" rel="noopener">${r.siteName}</a> · <a href="https://github.com/${OWNER}/${r.name}" target="_blank" rel="noopener">On GitHub</a></p>
+        <p class="note">${lastLabel}: ${when(last)} · <a href="${r.site}" target="_blank" rel="noopener">${r.siteName}</a> · <a href="https://github.com/${OWNER}/${r.name}" target="_blank" rel="noopener">On GitHub</a></p>
       </div>`;
 
       // pictures: the originals in images/ of the editor repository
@@ -178,8 +183,8 @@
         ${problems.length ? `<div class="status error"><b>Some parts could not be read:</b><ul>${problems.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>` : ''}
         <h2>The two repositories</h2>
         <div class="meters two">
-          ${repoCard(REPOS.cms, cmsRepo, cmsFiles, previewFiles, 'Preview website', 'The built preview site. Like the live site, it may be no larger than 1 GB.', 'Last saved')}
-          ${repoCard(REPOS.live, liveRepo, liveFiles, liveFiles, 'Published website', 'GitHub Pages refuses to publish a site larger than 1 GB: the limit that matters most.', 'Last published')}
+          ${repoCard(REPOS.cms, cmsRepo, cmsFiles, previewFiles, 'Preview website', 'The built preview site. Like the live site, it may be no larger than 1 GB.', 'Last saved', lastOf(cmsLast))}
+          ${repoCard(REPOS.live, liveRepo, liveFiles, liveFiles, 'Published website', 'GitHub Pages refuses to publish a site larger than 1 GB: the limit that matters most.', 'Last published', lastOf(liveLast))}
         </div>
         <p class="muted">Repository sizes come from GitHub and include the history, compressed; current files are counted at their full size. Deleting a picture shrinks the websites, but the history keeps it. Videos are links and take no space.</p>
 
