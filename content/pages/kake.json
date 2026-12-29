@@ -10,7 +10,6 @@
     "blocks": [
       {
         "type": "text",
-        "width": "full",
         "text": "<h4>по мотиви от Самюъл Бекет</h4>"
       },
       {
@@ -56,7 +55,6 @@
     "blocks": [
       {
         "type": "text",
-        "width": "full",
         "text": "<h4>inspired by Samuel Beckett</h4>"
       },
       {

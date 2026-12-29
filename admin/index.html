@@ -441,8 +441,6 @@
       :not(.combobox) > button[aria-expanded][aria-label="Expand"] { pointer-events: none; }
       :not(.combobox) > button[aria-expanded][aria-label="Collapse"] > .material-symbols-outlined,
       :not(.combobox) > button[aria-expanded][aria-label="Expand"] > .material-symbols-outlined { display: none; }
-      /* Text block: no line between Width and the text */
-      section.field[data-typed-key-path$="<text>.width"]::after { display: none !important; }
       /* Section tree in the Pages and Sections lists */
       [data-tv-tree], [data-tv-tree] > [data-tv-rows] { display: flex !important; flex-direction: column; }
       [data-tv-tree] [data-tv-depth="1"] { margin-left: 28px; }
@@ -487,6 +485,8 @@
       /* Settings: the Bulgarian settings, then the English short description below */
       [data-tv-tab="settings"] .resizable-pane-group { flex-direction: column !important; overflow-y: auto; }
       [data-tv-tab="settings"] .resizable-pane { flex: 0 0 auto !important; width: 100% !important; max-width: none !important; height: auto !important; }
+      /* the Add block button stays at the end of the list instead of following you down the page */
+      .pane .toolbar.bottom { position: static !important; }
       #tv-version { display: block; padding: 10px 12px 4px; font-size: 12px; opacity: 0.6; width: fit-content; color: inherit; text-decoration: none; }
       #tv-version:hover { text-decoration: underline; }
       #tv-version:hover { opacity: 1; }

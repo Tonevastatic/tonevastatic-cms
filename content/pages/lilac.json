@@ -10,7 +10,6 @@
     "blocks": [
       {
         "type": "text",
-        "width": "full",
         "text": "<h4>Струва ми се тук бих могла да спра</h4>"
       },
       {
@@ -56,7 +55,6 @@
     "blocks": [
       {
         "type": "text",
-        "width": "full",
         "text": "<h4>It seems to me I could stop here</h4>"
       },
       {

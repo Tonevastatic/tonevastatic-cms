@@ -10,13 +10,17 @@
     "blocks": [
       {
         "type": "text",
-        "width": "full",
         "text": "<h4>от Людмила Разумовска</h4>"
       },
       {
-        "type": "text",
-        "text": "<ul><li>Режисьор: Василена Радева</li><li>Сценография и костюми: Ралица Тонева</li><li>Снимки: Христо Христов</li><li>Драматично-куклен театър Шумен, 2008</li></ul>",
-        "width": "half"
+        "type": "columns",
+        "left": [
+          {
+            "type": "text",
+            "text": "<ul><li>Режисьор: Василена Радева</li><li>Сценография и костюми: Ралица Тонева</li><li>Снимки: Христо Христов</li><li>Драматично-куклен театър Шумен, 2008</li></ul>"
+          }
+        ],
+        "right": []
       },
       {
         "type": "gallery",
@@ -50,13 +54,17 @@
     "blocks": [
       {
         "type": "text",
-        "width": "full",
         "text": "<h4>by Ludmila Razumovska</h4>"
       },
       {
-        "type": "text",
-        "text": "<ul><li>Directed by Vasilena Radeva</li><li>Set and costume design by Ralitza Toneva</li><li>Photos by Hristo Hristov</li><li>Drama Puppet Theatre Shumen, 2008</li></ul>",
-        "width": "half"
+        "type": "columns",
+        "left": [
+          {
+            "type": "text",
+            "text": "<ul><li>Directed by Vasilena Radeva</li><li>Set and costume design by Ralitza Toneva</li><li>Photos by Hristo Hristov</li><li>Drama Puppet Theatre Shumen, 2008</li></ul>"
+          }
+        ],
+        "right": []
       },
       {
         "type": "gallery",

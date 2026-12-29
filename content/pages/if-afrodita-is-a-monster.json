@@ -9,9 +9,14 @@
     "description": "Ако Афродита е чудовище",
     "blocks": [
       {
-        "type": "text",
-        "text": "<ul><li>Концепция, хореография и режисура: Ива Свещарова</li><li>Изпълнители: Ана Петкова, Василия Дребова, Ива Свещарова</li><li>Драматург: Ангелина Георгиева</li><li>Музика: Цветан Момчилов</li><li>Костюми: Пола Попова</li><li>Осветление и сценография: Ралица Тонева</li><li>Снимки: Клара Стоянова, Теодора Симова (Луноход Студио)</li></ul>",
-        "width": "half"
+        "type": "columns",
+        "left": [
+          {
+            "type": "text",
+            "text": "<ul><li>Концепция, хореография и режисура: Ива Свещарова</li><li>Изпълнители: Ана Петкова, Василия Дребова, Ива Свещарова</li><li>Драматург: Ангелина Георгиева</li><li>Музика: Цветан Момчилов</li><li>Костюми: Пола Попова</li><li>Осветление и сценография: Ралица Тонева</li><li>Снимки: Клара Стоянова, Теодора Симова (Луноход Студио)</li></ul>"
+          }
+        ],
+        "right": []
       },
       {
         "type": "video",
@@ -44,9 +49,14 @@
     "description": "If Aphrodite was a Monster",
     "blocks": [
       {
-        "type": "text",
-        "text": "<ul><li>Concept, Choreography, and Direction: Iva Sveshtarova</li><li>Performers: Ana Petkova, Vasiliya Drebova, Iva Sveshtarova</li><li>Dramaturge: Angelina Georgieva</li><li>Music: Tsvetan Momchilov</li><li>Costumes: Pola Popova</li><li>Lighting and Scenography: Ralitza Toneva</li><li>Photos: Klara Stoyanova, Teodora Simova (Lunohod Studio)</li></ul>",
-        "width": "half"
+        "type": "columns",
+        "left": [
+          {
+            "type": "text",
+            "text": "<ul><li>Concept, Choreography, and Direction: Iva Sveshtarova</li><li>Performers: Ana Petkova, Vasiliya Drebova, Iva Sveshtarova</li><li>Dramaturge: Angelina Georgieva</li><li>Music: Tsvetan Momchilov</li><li>Costumes: Pola Popova</li><li>Lighting and Scenography: Ralitza Toneva</li><li>Photos: Klara Stoyanova, Teodora Simova (Lunohod Studio)</li></ul>"
+          }
+        ],
+        "right": []
       },
       {
         "type": "video",

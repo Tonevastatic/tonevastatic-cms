@@ -10,7 +10,6 @@
     "blocks": [
       {
         "type": "text",
-        "width": "full",
         "text": "<h5>видео в сътрудничество с Клара Стоянова</h5>"
       },
       {
@@ -53,7 +52,6 @@
     "blocks": [
       {
         "type": "text",
-        "width": "full",
         "text": "<h5>video in collaboration with Klara Stoyanova</h5>"
       },
       {

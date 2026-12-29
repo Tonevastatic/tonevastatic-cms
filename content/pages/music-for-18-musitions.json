@@ -10,7 +10,6 @@
     "blocks": [
       {
         "type": "text",
-        "width": "full",
         "text": "<h5>Стив Райх</h5>"
       },
       {
@@ -41,7 +40,6 @@
     "blocks": [
       {
         "type": "text",
-        "width": "full",
         "text": "<h5>Steve Reich</h5>"
       },
       {
@@ -62,7 +60,6 @@
       },
       {
         "type": "text",
-        "width": "full",
         "text": ""
       }
     ]

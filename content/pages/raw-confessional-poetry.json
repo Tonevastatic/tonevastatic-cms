@@ -10,13 +10,17 @@
     "blocks": [
       {
         "type": "text",
-        "width": "full",
         "text": "<h4>представление концерт (хибридна форма)</h4>"
       },
       {
-        "type": "text",
-        "text": "<ul><li>Идея и реализация Галина Борисова</li><li>Музика КАКЕ</li><li>Участват Галина Борисова, Елена Димитрова, Мартиан Табаков, Мартин Пенев и Невена Калудова</li><li>Сценография, костюми и осветление Ралица Тонева</li><li>Снимки и графичен дизайн Теодора Симова</li></ul>",
-        "width": "half"
+        "type": "columns",
+        "left": [
+          {
+            "type": "text",
+            "text": "<ul><li>Идея и реализация Галина Борисова</li><li>Музика КАКЕ</li><li>Участват Галина Борисова, Елена Димитрова, Мартиан Табаков, Мартин Пенев и Невена Калудова</li><li>Сценография, костюми и осветление Ралица Тонева</li><li>Снимки и графичен дизайн Теодора Симова</li></ul>"
+          }
+        ],
+        "right": []
       },
       {
         "type": "text",
@@ -44,13 +48,17 @@
     "blocks": [
       {
         "type": "text",
-        "width": "full",
         "text": "<h4>performance concert</h4>"
       },
       {
-        "type": "text",
-        "text": "<ul><li>Concept and realization Galina Borisova</li><li>Music KAKE</li><li>Featuring Galina Borisova, Elena Dimitrova, Martian Tabakov, Martin Penev and Nevena Kaludova</li><li>Set design, costumes and lighting Ralitsa Toneva</li><li>Photos and graphic design Teodora Simova</li></ul>",
-        "width": "half"
+        "type": "columns",
+        "left": [
+          {
+            "type": "text",
+            "text": "<ul><li>Concept and realization Galina Borisova</li><li>Music KAKE</li><li>Featuring Galina Borisova, Elena Dimitrova, Martian Tabakov, Martin Penev and Nevena Kaludova</li><li>Set design, costumes and lighting Ralitsa Toneva</li><li>Photos and graphic design Teodora Simova</li></ul>"
+          }
+        ],
+        "right": []
       },
       {
         "type": "text",

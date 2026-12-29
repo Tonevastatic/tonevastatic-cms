@@ -10,13 +10,17 @@
     "blocks": [
       {
         "type": "text",
-        "width": "full",
         "text": "<h4>В изложбата „Публика\" на Яна Лозева Emergency Theatre представя сценичен разказ на Цвета Софрониева, режисиран от Юлиана Сайска.</h4>"
       },
       {
-        "type": "text",
-        "text": "<ul><li>Драматург: Цвета Софрониева.</li><li>Режисьор: Юлиана Сайска</li><li>Музика: Елица Алексиева.</li><li>Сценография и светлинна среда: Ралица Тонева</li><li>Участват: Елена Димитрова, Юлиана Сайска, Яна Мороз, Елица Алексиева и Велислав Павлов</li><li>Фотограф: Мартин Атанасов</li><li>Галерия Куб -Топлоцентрала 2023</li></ul>",
-        "width": "half"
+        "type": "columns",
+        "left": [
+          {
+            "type": "text",
+            "text": "<ul><li>Драматург: Цвета Софрониева.</li><li>Режисьор: Юлиана Сайска</li><li>Музика: Елица Алексиева.</li><li>Сценография и светлинна среда: Ралица Тонева</li><li>Участват: Елена Димитрова, Юлиана Сайска, Яна Мороз, Елица Алексиева и Велислав Павлов</li><li>Фотограф: Мартин Атанасов</li><li>Галерия Куб -Топлоцентрала 2023</li></ul>"
+          }
+        ],
+        "right": []
       },
       {
         "type": "text",
@@ -45,13 +49,17 @@
     "blocks": [
       {
         "type": "text",
-        "width": "full",
         "text": "<h4>In Yana Lozeva's exhibition 'Audience', Emergency Theatre presents a performance based on texts by Tzveta Sofronieva.</h4>"
       },
       {
-        "type": "text",
-        "text": "<ul><li>Playwright: Tzveta Sofronieva.</li><li>Director: Juliana Saiska.</li><li>Music: Elitza Alexieva.</li><li>Stage and light design: Ralitza Toneva.</li><li>With Elena Dimitrova, Juliana Saiska, Yana Moroz, Elitza Alexieva and Velislav Pavlov</li><li>Photos by Martin Atanasov</li><li>Cube Gallery- Toplocentrala 2023</li></ul>",
-        "width": "half"
+        "type": "columns",
+        "left": [
+          {
+            "type": "text",
+            "text": "<ul><li>Playwright: Tzveta Sofronieva.</li><li>Director: Juliana Saiska.</li><li>Music: Elitza Alexieva.</li><li>Stage and light design: Ralitza Toneva.</li><li>With Elena Dimitrova, Juliana Saiska, Yana Moroz, Elitza Alexieva and Velislav Pavlov</li><li>Photos by Martin Atanasov</li><li>Cube Gallery- Toplocentrala 2023</li></ul>"
+          }
+        ],
+        "right": []
       },
       {
         "type": "text",

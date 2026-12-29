@@ -2,6 +2,12 @@
 // with the newest version's changes on hover) and by versions.html (the full list).
 // Each change to the editor gets the next version: add it at the top, one sentence per change.
 window.EDITOR_VERSIONS = [
+  { number: '3.3', date: '29 December 2026', changes: [
+    'The Text block has no Width choice: text is always full width.',
+    'Text inside Columns has no Width choice: each column is always half the page.',
+    'Text that was set to half width is now in a Columns block, in the left column, and looks the same on the site.',
+    'The Add block button no longer follows you down the page: it waits at the end of the blocks.',
+  ] },
   { number: '3.2', date: '29 December 2026', changes: [
     'Clicking the version under "Site Description" opens a page listing every version of the editor and its changes.',
   ] },

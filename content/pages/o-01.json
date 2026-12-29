@@ -5,7 +5,6 @@
     "blocks": [
       {
         "type": "text",
-        "width": "full",
         "text": "<p>2025</p>"
       },
       {
@@ -38,7 +37,6 @@
     "blocks": [
       {
         "type": "text",
-        "width": "full",
         "text": "<p>2025</p>"
       },
       {

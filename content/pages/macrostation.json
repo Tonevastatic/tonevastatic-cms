@@ -10,13 +10,17 @@
     "blocks": [
       {
         "type": "text",
-        "width": "full",
         "text": "<h5>аудио-визуален пърформанс</h5>"
       },
       {
-        "type": "text",
-        "text": "<ul><li>визия – Спартак Йорданов, Ралица Тонева</li><li>звук – Венцислав Диков</li></ul>",
-        "width": "half"
+        "type": "columns",
+        "left": [
+          {
+            "type": "text",
+            "text": "<ul><li>визия – Спартак Йорданов, Ралица Тонева</li><li>звук – Венцислав Диков</li></ul>"
+          }
+        ],
+        "right": []
       },
       {
         "type": "video",
@@ -72,13 +76,17 @@
     "blocks": [
       {
         "type": "text",
-        "width": "full",
         "text": "<h5>audio-visual performance</h5>"
       },
       {
-        "type": "text",
-        "text": "<ul><li>vision - Spartak Yordanov, Ralitza Toneva</li><li>sound - Ventzislav Dikov</li></ul>",
-        "width": "half"
+        "type": "columns",
+        "left": [
+          {
+            "type": "text",
+            "text": "<ul><li>vision - Spartak Yordanov, Ralitza Toneva</li><li>sound - Ventzislav Dikov</li></ul>"
+          }
+        ],
+        "right": []
       },
       {
         "type": "video",

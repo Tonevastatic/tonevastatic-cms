@@ -10,7 +10,6 @@
     "blocks": [
       {
         "type": "text",
-        "width": "full",
         "text": "<h4>стъкло, клони, коприна, процесорен вентилатор, диодно осветление</h4>"
       },
       {
@@ -48,7 +47,6 @@
     "blocks": [
       {
         "type": "text",
-        "width": "full",
         "text": "<h4>Found glass, silk, processor ventilator, wood, led lights</h4>"
       },
       {

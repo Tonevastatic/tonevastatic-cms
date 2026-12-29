@@ -10,13 +10,17 @@
     "blocks": [
       {
         "type": "text",
-        "width": "full",
         "text": "<h4>пърформанс инсталация</h4>"
       },
       {
-        "type": "text",
-        "text": "<ul><li>продукция: Studio EW</li><li>идея, хореография и музика: Станислав Генадиев</li><li>артистичен асистент: Виолета Витанова</li><li>участват: Елена Китова, Филип Миланов, Валери Миленков</li><li>осветление и костюми: Ралица Тонева</li><li>графичен дизайн: Александър Петров</li></ul>",
-        "width": "half"
+        "type": "columns",
+        "left": [
+          {
+            "type": "text",
+            "text": "<ul><li>продукция: Studio EW</li><li>идея, хореография и музика: Станислав Генадиев</li><li>артистичен асистент: Виолета Витанова</li><li>участват: Елена Китова, Филип Миланов, Валери Миленков</li><li>осветление и костюми: Ралица Тонева</li><li>графичен дизайн: Александър Петров</li></ul>"
+          }
+        ],
+        "right": []
       },
       {
         "type": "text",
@@ -44,13 +48,17 @@
     "blocks": [
       {
         "type": "text",
-        "width": "full",
         "text": "<h4>performance installation</h4>"
       },
       {
-        "type": "text",
-        "text": "<ul><li>Production: Studio EW</li><li>Concept, choreography, and music: Stanislav Genadiev</li><li>Artistic assistant: Violeta Vitanova</li><li>Performers: Elena Kitova, Filip Milanov, Valeri Milenkov</li><li>Lighting and costumes: Ralitza Toneva</li><li>Graphic design: Alexander Petrov</li></ul>",
-        "width": "half"
+        "type": "columns",
+        "left": [
+          {
+            "type": "text",
+            "text": "<ul><li>Production: Studio EW</li><li>Concept, choreography, and music: Stanislav Genadiev</li><li>Artistic assistant: Violeta Vitanova</li><li>Performers: Elena Kitova, Filip Milanov, Valeri Milenkov</li><li>Lighting and costumes: Ralitza Toneva</li><li>Graphic design: Alexander Petrov</li></ul>"
+          }
+        ],
+        "right": []
       },
       {
         "type": "text",

@@ -10,7 +10,6 @@
     "blocks": [
       {
         "type": "text",
-        "width": "full",
         "text": "<h4>имерсивна инсталация на Ралица Тонева</h4>"
       },
       {
@@ -73,7 +72,6 @@
     "blocks": [
       {
         "type": "text",
-        "width": "full",
         "text": "<h4>immersive installation by Ralitza Toneva</h4>"
       },
       {

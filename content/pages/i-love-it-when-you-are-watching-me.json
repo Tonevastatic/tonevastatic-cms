@@ -10,13 +10,17 @@
     "blocks": [
       {
         "type": "text",
-        "width": "full",
         "text": "<h4>Танцова работа на Жана Пенчева</h4>"
       },
       {
-        "type": "text",
-        "text": "<ul><li>Танц: Жана Пенчева</li><li>Музика: Цветан Момчилов</li><li>Светлинен дизайн и сцена: Ралица Тонева</li><li>Фото и видео документация: Гергели Офнер</li><li>Копродукция: Гараж Колектив, ICC и Жана Пенчева</li><li>С партньорството на Топлоцентрала, София</li><li>Weld, Стокхолм 2025</li></ul>",
-        "width": "half"
+        "type": "columns",
+        "left": [
+          {
+            "type": "text",
+            "text": "<ul><li>Танц: Жана Пенчева</li><li>Музика: Цветан Момчилов</li><li>Светлинен дизайн и сцена: Ралица Тонева</li><li>Фото и видео документация: Гергели Офнер</li><li>Копродукция: Гараж Колектив, ICC и Жана Пенчева</li><li>С партньорството на Топлоцентрала, София</li><li>Weld, Стокхолм 2025</li></ul>"
+          }
+        ],
+        "right": []
       },
       {
         "type": "text",
@@ -43,13 +47,17 @@
     "blocks": [
       {
         "type": "text",
-        "width": "full",
         "text": "<h4>a dance work by Zhana Penkova Pencheva</h4>"
       },
       {
-        "type": "text",
-        "text": "<ul><li>Dance: Zhana Pencheva</li><li>Music: Tsvetan Momchilov</li><li>Light Design &amp; stage: Ralitsa Toneva</li><li>Photo &amp; Video Documentation: Gergely</li><li>Co-Production by Garage Collective, ICC and Zhana Pencheva.</li><li>With the partnership of Toplocentrala, Sofia</li><li>Weld, Stockholm 2025</li></ul>",
-        "width": "half"
+        "type": "columns",
+        "left": [
+          {
+            "type": "text",
+            "text": "<ul><li>Dance: Zhana Pencheva</li><li>Music: Tsvetan Momchilov</li><li>Light Design &amp; stage: Ralitsa Toneva</li><li>Photo &amp; Video Documentation: Gergely</li><li>Co-Production by Garage Collective, ICC and Zhana Pencheva.</li><li>With the partnership of Toplocentrala, Sofia</li><li>Weld, Stockholm 2025</li></ul>"
+          }
+        ],
+        "right": []
       },
       {
         "type": "text",

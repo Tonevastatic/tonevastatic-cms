@@ -304,6 +304,7 @@ async function block(raw, c) {
         }
         html.push(`<div class="${hasVideo ? 'authors-wrapper' : 'prose'}">${inner}</div>`);
       }
+      if (!cols[1].length && !hasVideo) html.pop(); // an empty right column adds nothing (text in the left half only)
       return `<div class="grid c2">${html.join('')}</div>`;
     }
     case 'video': {

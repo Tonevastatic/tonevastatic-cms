@@ -10,7 +10,6 @@
     "blocks": [
       {
         "type": "text",
-        "width": "full",
         "text": "<h5>видеотриптих върху съвременна българска поезия В сътрудничество със Спартак Йорданов</h5>"
       },
       {
@@ -54,7 +53,6 @@
     "blocks": [
       {
         "type": "text",
-        "width": "full",
         "text": "<h5>Video triptych on contemporary Bulgarian poetry</h5>"
       },
       {

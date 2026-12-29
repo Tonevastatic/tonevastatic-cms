@@ -10,7 +10,6 @@
     "blocks": [
       {
         "type": "text",
-        "width": "full",
         "text": "<h4>Бурлеска пърформанс</h4>"
       },
       {
@@ -67,7 +66,6 @@
     "blocks": [
       {
         "type": "text",
-        "width": "full",
         "text": "<h4>Burlesque performance</h4>"
       },
       {
