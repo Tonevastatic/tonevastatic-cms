@@ -1,0 +1,13 @@
+{
+  "bg": {
+    "order": 6,
+    "title": "Test Section",
+    "hidden": false,
+    "intro": ""
+  },
+  "en": {
+    "order": 6,
+    "title": "Test Section",
+    "intro": ""
+  }
+}
