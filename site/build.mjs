@@ -336,6 +336,49 @@ async function build() {
   const siteRepo = (LIVE ? process.env.SITE_REPO : process.env.GITHUB_REPOSITORY) || '';
   write('404.html', t.notFound(siteRepo ? `/${siteRepo.split('/')[1]}/` : '/'));
 
+  // ---- for the editor's Media & Storage page (admin/media.html), preview only: where each
+  // picture is used, the video links, and what the built preview site is made of
+  if (!LIVE) {
+    const used = {};
+    const videos = [];
+    const note = (file, kind, d, where) => {
+      const slug = file.replace(/\.json$/, '');
+      const title = d.bg?.title || d.title || slug;
+      const href = kind === 'settings' ? `#/collections/${slug}` : `#/collections/${kind}/entries/${slug}`;
+      const doc = { title, href };
+      const walk = (v) => {
+        if (typeof v === 'string') {
+          if (v.startsWith('/images/')) (used[v] ||= []).some((x) => x.href === href) || used[v].push(doc);
+        } else if (Array.isArray(v)) v.forEach(walk);
+        else if (v && typeof v === 'object') {
+          if (v.type === 'video' && Array.isArray(v.urls) && where !== 'en') for (const u of v.urls) if (u && !videos.some((x) => x.url === u)) videos.push({ url: u, ...doc });
+          for (const [k, x] of Object.entries(v)) walk(x, k);
+        }
+      };
+      walk(d);
+    };
+    for (const kind of ['pages', 'sections', 'settings']) {
+      const dir = path.join(ROOT, 'content', kind);
+      for (const f of fs.readdirSync(dir).filter((n) => n.endsWith('.json'))) note(f, kind, JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')));
+    }
+    const files = [];
+    const list = (dir) => {
+      for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, e.name);
+        if (e.isDirectory()) list(full);
+        else files.push({ path: path.relative(OUT, full).split(path.sep).join('/'), size: fs.statSync(full).size });
+      }
+    };
+    list(OUT);
+    fs.writeFileSync(path.join(OUT, 'admin', 'media-index.json'), JSON.stringify({
+      built: new Date().toISOString(),
+      commit: process.env.GITHUB_SHA || '',
+      used,
+      videos,
+      preview: files.filter((f) => !f.path.startsWith('admin/')),
+    }));
+  }
+
   console.log(`Built the ${LIVE ? 'live site' : 'preview'}: ${written} pages, ${imageCache.size} pictures.`);
   if (problems.length) console.log('Check:\n  ' + [...new Set(problems)].join('\n  '));
 }

@@ -2,6 +2,11 @@
 // with the newest version's changes on hover) and by versions.html (the full list).
 // Each change to the editor gets the next version: add it at the top, one sentence per change.
 window.EDITOR_VERSIONS = [
+  { number: '4.3', date: '29 December 2026', changes: [
+    'Media & Storage no longer stops with "Failed to fetch": it reads where pictures are used from the preview build, and retries GitHub without signing in if needed.',
+    'Media & Storage shows both repositories side by side (tonevastatic-cms and tonevastatic): size with history, current files, website size and last change.',
+    'The Media & Storage item in the menu has a proper icon and lines up with the other items.',
+  ] },
   { number: '4.2', date: '29 December 2026', changes: [
     'Media & Storage, under Footer in the menu, lists every picture with its size, its copies on the website and the pages that use it, and shows how close the site is to GitHub\'s storage limits.',
     'Media & Storage also shows what takes the space, in the editor repository and on the website: pictures, videos, page texts, code and fonts.',
