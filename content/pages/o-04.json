@@ -1,45 +1,47 @@
 {
   "bg": {
-    "title": "Трудно обясним оптимизъм 4",
-    "section": "portraits",
     "order": 10,
+    "title": "Трудно обясним оптимизъм 4",
+    "blocks": [
+      {
+        "type": "gallery",
+        "images": [
+          "/images/ff3-3.webp",
+          "/images/ff3-1.webp",
+          "/images/ff3-5.webp",
+          "/images/ff3-2.webp",
+          "/images/ff3-4.webp"
+        ],
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "square": false
+      }
+    ],
+    "section": "test-sektsia",
     "draft": false,
     "narrow": true,
     "card_image": "/images/ff3-gallery.jpg",
-    "description": "",
-    "blocks": [
-      {
-        "type": "gallery",
-        "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
-        "images": [
-          "/images/ff3-3.webp",
-          "/images/ff3-1.webp",
-          "/images/ff3-5.webp",
-          "/images/ff3-2.webp",
-          "/images/ff3-4.webp"
-        ]
-      }
-    ]
+    "description": ""
   },
   "en": {
     "title": "Uncanny Optimism 4",
-    "description": "",
     "blocks": [
       {
         "type": "gallery",
-        "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
         "images": [
           "/images/ff3-3.webp",
           "/images/ff3-1.webp",
           "/images/ff3-5.webp",
           "/images/ff3-2.webp",
           "/images/ff3-4.webp"
-        ]
+        ],
+        "layout": "mosaic",
+        "columns": 3,
+        "place": "left",
+        "square": false
       }
-    ]
+    ],
+    "description": ""
   }
 }
