@@ -1,41 +1,45 @@
 {
   "bg": {
-    "title": "Трудно обясним оптимизъм",
-    "section": "portraits",
     "order": 6,
-    "draft": false,
-    "narrow": false,
-    "card_image": "/images/optimism-series-cover.webp",
-    "description": "",
+    "title": "Трудно обясним оптимизъм",
     "blocks": [
       {
         "type": "text",
+        "width": "full",
         "text": "<p>Серия портретни скици от натура и придружаващи фотографии, създадени в периода октомври-ноември 2022.<br/>\nС благодарност към Сашо, Снежина, Добрина, Васи и Кандо.</p>"
       },
       {
         "type": "image",
+        "place": "left",
         "image": "/images/logo-nfk.webp",
         "size": "logo",
-        "place": "left",
-        "caption": "С подкрепата на Национален фонд „Култура“\n2022"
+        "caption": "С подкрепата на Национален фонд „Култура“\n2022",
+        "alt": ""
       }
-    ]
+    ],
+    "section": "test-sektsia",
+    "draft": false,
+    "narrow": false,
+    "card_image": "/images/optimism-series-cover.webp",
+    "description": ""
   },
   "en": {
     "title": "Uncanny Optimism",
-    "description": "",
     "blocks": [
       {
         "type": "text",
+        "width": "full",
         "text": "<p>A series of portrait life drawings and accompanying photographs, created in the period October–November 2022.<br/>\nWith gratitude to Sasho, Snejina, Dobrina, Vasi, and Kando.</p>"
       },
       {
         "type": "image",
+        "place": "left",
         "image": "/images/logo-nfk.webp",
         "size": "logo",
-        "place": "left",
-        "caption": "Supported by National Culture Fund Bulgaria\n2022"
+        "caption": "Supported by National Culture Fund Bulgaria\n2022",
+        "alt": ""
       }
-    ]
+    ],
+    "description": ""
   }
 }
