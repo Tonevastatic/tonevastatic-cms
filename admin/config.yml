@@ -81,7 +81,7 @@ collections:
           - name: blocks
             label: Blocks
             label_singular: block
-            hint: "Add, remove and reorder blocks in the Bulgarian column: the English column follows. Pictures, videos and layout are the same in both languages; only the words are separate."
+            hint: "Add, remove and reorder blocks in the Bulgarian tab: the English tab follows. Pictures, videos and layout are the same in both languages; only the words are separate."
             widget: list
             i18n: true
             required: false

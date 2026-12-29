@@ -255,7 +255,59 @@
           }
         };
 
+        // ---- Language tabs: Bulgarian | English | Settings, instead of the two columns side by side.
+        // The editor still has its two columns underneath; these tabs choose which one shows
+        // (and, for Settings, its Settings group). Bulgarian is shown first on every page.
+        let langTab = 'bg';
+        let langTabFor = '';
+        const fieldGroupTab = (name) => {
+          for (const list of document.querySelectorAll('[role="tablist"][aria-label="Field Groups"]')) {
+            const tab = [...list.querySelectorAll('[role="tab"]')].find((t) => t.textContent.trim() === name);
+            if (tab && tab.getAttribute('aria-selected') !== 'true') tab.click();
+          }
+        };
+        const chooseTab = (tab) => {
+          langTab = tab;
+          fieldGroupTab(tab === 'settings' ? 'Settings' : 'Content');
+          languageTabs();
+        };
+        const languageTabs = () => {
+          const area = document.querySelector('.content-area');
+          const hasEn = document.querySelector('.pane[data-locale="en"]');
+          if (!area || !hasEn) return;
+          if (langTabFor !== location.hash.split('?')[0]) {
+            langTabFor = location.hash.split('?')[0];
+            langTab = 'bg';
+            fieldGroupTab('Content');
+          }
+          const hasSettings = Boolean(document.querySelector('[role="tablist"][aria-label="Field Groups"]'));
+          if (!hasSettings && langTab === 'settings') langTab = 'bg';
+          setAttr(area, 'data-tv-tab', langTab);
+          let bar = area.querySelector(':scope > .tv-lang-tabs');
+          if (!bar) {
+            bar = document.createElement('div');
+            bar.className = 'tv-lang-tabs';
+            bar.setAttribute('role', 'tablist');
+            bar.setAttribute('aria-label', 'Language and settings');
+            for (const [key, label] of [['bg', 'Bulgarian'], ['en', 'English'], ['settings', 'Settings']]) {
+              const b = document.createElement('button');
+              b.type = 'button';
+              b.setAttribute('role', 'tab');
+              b.dataset.tab = key;
+              b.textContent = label;
+              b.addEventListener('click', () => chooseTab(key));
+              bar.append(b);
+            }
+            area.prepend(bar);
+          }
+          for (const b of bar.children) {
+            setAttr(b, 'aria-selected', String(b.dataset.tab === langTab));
+            b.hidden = b.dataset.tab === 'settings' && !hasSettings;
+          }
+        };
+
         const updateAll = () => {
+          languageTabs();
           update();
           textToolbars();
           keepOpen();
@@ -319,6 +371,24 @@
       dialog.popup .combobox [role="listbox"] { max-height: calc(min(420px, 60vh) - 56px) !important; overflow-y: scroll !important; scrollbar-width: auto; scrollbar-color: #999 transparent; }
       dialog.popup .combobox [role="listbox"]::-webkit-scrollbar { width: 12px; }
       dialog.popup .combobox [role="listbox"]::-webkit-scrollbar-thumb { background: #999; border-radius: 6px; border: 3px solid transparent; background-clip: padding-box; }
+      /* Language tabs: Bulgarian | English | Settings */
+      .tv-lang-tabs { display: flex; gap: 4px; padding: 8px 16px 0; border-bottom: 1px solid rgba(127, 127, 127, 0.3); }
+      .tv-lang-tabs button { padding: 8px 18px; border: 0; border-bottom: 3px solid transparent; background: none; color: inherit; font: 600 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; cursor: pointer; opacity: 0.7; }
+      .tv-lang-tabs button[aria-selected="true"] { border-bottom-color: #1d5fd1; opacity: 1; }
+      .tv-lang-tabs button:hover { opacity: 1; }
+      .tv-lang-tabs button[hidden] { display: none; }
+      .content-area[data-tv-tab] { display: flex !important; flex-direction: column !important; }
+      .content-area[data-tv-tab] > .resizable-pane-group { flex: 1 1 auto; min-height: 0; }
+      [data-tv-tab] [role="tablist"][aria-label="Field Groups"],
+      [data-tv-tab] > button.swap-button,
+      [data-tv-tab] .resizable-handle { display: none !important; }
+      [data-tv-tab="bg"] .resizable-pane:has(.pane[data-locale="en"]),
+      [data-tv-tab="en"] .resizable-pane:has(.pane[data-locale="bg"]) { display: none !important; }
+      [data-tv-tab="bg"] .resizable-pane:has(.pane[data-locale="bg"]),
+      [data-tv-tab="en"] .resizable-pane:has(.pane[data-locale="en"]) { flex: 1 1 100% !important; max-width: none !important; width: 100% !important; }
+      /* Settings: the Bulgarian settings, then the English short description below */
+      [data-tv-tab="settings"] .resizable-pane-group { flex-direction: column !important; overflow-y: auto; }
+      [data-tv-tab="settings"] .resizable-pane { flex: 0 0 auto !important; width: 100% !important; max-width: none !important; height: auto !important; }
       .tv-block-buttons { display: inline-flex; margin-left: 4px; }
       /* while a toolbar button picks a style, the style menu stays out of sight */
       body.tv-silent-menu .content.menu { visibility: hidden !important; }
