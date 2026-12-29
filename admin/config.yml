@@ -249,7 +249,6 @@ singletons:
       - { name: facebook, label: Facebook, widget: string, required: false }
       - { name: instagram, label: Instagram, widget: string, required: false }
       - { name: email, label: Email for the contact form, widget: string }
-      - { name: show_upload, label: Show the message of the last save, widget: boolean, default: true, hint: "Left of the Facebook icon. Turn it off when the website is finished." }
   - name: site
     label: Site Description
     icon: info

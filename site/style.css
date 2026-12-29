@@ -1086,19 +1086,6 @@ a.card:focus-visible .card-title h3 {
     transition: none;
   }
 }
-/* message of the last upload to GitHub, left of the Facebook icon (assets/site.js) */
-.socials .upload-message {
-  font-size: 0.4em; /* the size of the © line */
-  font-weight: 500;
-  line-height: 1;
-  opacity: 0.6;
-  white-space: nowrap;
-  max-width: 18em;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  user-select: text;
-}
-
 /* landing page: title of the featured post */
 .fullscreen-link {
   position: fixed;

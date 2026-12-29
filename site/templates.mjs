@@ -133,7 +133,7 @@ ${c.body}
 		</div>
 		<section class="content">
 			<ul class="socials">
-${f.show_upload !== false && c.repo ? `				<li class="upload-message" hidden data-repo="${esc(c.repo)}"></li>\n` : ''}${f.facebook ? `				<li><a href="${esc(f.facebook)}" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a></li>\n` : ''}${f.instagram ? `				<li><a href="${esc(f.instagram)}" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a></li>\n` : ''}				<li><a href="${rel(c.contactHref)}" aria-label="${esc(c.t.contact)}"><i class="fa-solid fa-envelope"></i></a></li>
+${f.facebook ? `				<li><a href="${esc(f.facebook)}" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a></li>\n` : ''}${f.instagram ? `				<li><a href="${esc(f.instagram)}" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a></li>\n` : ''}				<li><a href="${rel(c.contactHref)}" aria-label="${esc(c.t.contact)}"><i class="fa-solid fa-envelope"></i></a></li>
 				<li class="copyright"><p>© ${new Date().getFullYear()} ${esc(c.t.name)}.</p></li>
 			</ul>
 		</section>

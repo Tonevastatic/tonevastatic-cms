@@ -2,6 +2,9 @@
 // with the newest version's changes on hover) and by versions.html (the full list).
 // Each change to the editor gets the next version: add it at the top, one sentence per change.
 window.EDITOR_VERSIONS = [
+  { number: '4.4', date: '29 December 2026', changes: [
+    'The line with the message of the last save, at the bottom of every page of the website, is gone, together with its setting in Footer.',
+  ] },
   { number: '4.3', date: '29 December 2026', changes: [
     'Media & Storage no longer stops with "Failed to fetch": it reads where pictures are used from the preview build, and retries GitHub without signing in if needed.',
     'Media & Storage shows both repositories side by side (tonevastatic-cms and tonevastatic): size with history, current files, website size and last change.',
