@@ -2,6 +2,9 @@
 // with the newest version's changes on hover) and by versions.html (the full list).
 // Each change to the editor gets the next version: add it at the top, one sentence per change.
 window.EDITOR_VERSIONS = [
+  { number: '4.7', date: '29 December 2026', changes: [
+    'The website\'s contact form no longer stays on "Sending" for ever: if the sending service does not answer within 25 seconds, it says the message was not sent and shows the address to write to.',
+  ] },
   { number: '4.6', date: '29 December 2026', changes: [
     'Media & Storage shows the real date of the last publish and the last save (the newest change on the main branch), not the last time anything was sent to the repository.',
   ] },

@@ -171,8 +171,13 @@ document.querySelectorAll(".gallery-component-wrapper").forEach(setUpGallery);
     button.disabled = true;
     status.className = "contact-status";
     status.textContent = form.dataset.sending;
+    // FormSubmit sometimes does not answer at all: after 25 seconds, say it was not sent
+    // (with the address to write to directly) instead of showing "Sending" for ever
+    var controller = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (controller) controller.abort(); }, 25000);
     fetch("https://formsubmit.co/ajax/" + TO, {
       method: "POST",
+      signal: controller ? controller.signal : undefined,
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({
         email: value("cf-email"),
@@ -198,6 +203,6 @@ document.querySelectorAll(".gallery-component-wrapper").forEach(setUpGallery);
         status.className = "contact-status err";
         status.textContent = form.dataset.notSent;
       })
-      .then(function () { button.disabled = false; });
+      .then(function () { clearTimeout(timer); button.disabled = false; });
   });
 })();
