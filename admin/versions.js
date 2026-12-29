@@ -2,6 +2,16 @@
 // with the newest version's changes on hover) and by versions.html (the full list).
 // Each change to the editor gets the next version: add it at the top, one sentence per change.
 window.EDITOR_VERSIONS = [
+  { number: '3.6', date: '29 December 2026', changes: [
+    'The Gallery layout is chosen from three cards with sketches: Mosaic, Rows or Squares.',
+    'The Gallery has a Picture size: Small, Medium or Large.',
+    'Gallery pictures are numbered thumbnails: drag to reorder, add with the button or by dropping files, with upload progress.',
+    'Clicking a gallery picture opens a panel with its captions and descriptions in both languages, Move to start / end, Replace and Remove.',
+    'Large photos are made smaller before upload (longest side 2560 px).',
+    'The English tab shows the gallery as a small strip; its pictures are changed in Bulgarian.',
+    'On the site, Rows fills each row edge to edge, and Squares crops every picture to a square; captions show in the full-screen view.',
+    'Items added to Columns in Bulgarian now appear in English too, with their pictures and video links.',
+  ] },
   { number: '3.5', date: '29 December 2026', changes: [
     'Save keeps you on the page you are editing instead of going back to the list.',
     'After the first Save of a new page you stay on the same tab.',

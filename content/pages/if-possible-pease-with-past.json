@@ -38,32 +38,77 @@
       {
         "type": "gallery",
         "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
-        "images": [
-          "/images/19s-1.webp",
-          "/images/20s-1.webp",
-          "/images/21s-1.jpg",
-          "/images/22s-1.webp",
-          "/images/23s-1.webp",
-          "/images/24s-1.webp",
-          "/images/26s-1.webp",
-          "/images/27s-1.webp",
-          "/images/28s-1.webp",
-          "/images/29s-1.webp",
-          "/images/30s-1.webp",
-          "/images/31s-1.webp",
-          "/images/33s-1.webp",
-          "/images/Varna25_11.webp",
-          "/images/Varna25_16.webp",
-          "/images/Varna25_19.webp",
-          "/images/Varna25_27.webp",
-          "/images/Varna25_28.webp",
-          "/images/Varna25_29.webp",
-          "/images/Varna25_30.webp",
-          "/images/Varna25_35.webp",
-          "/images/Varna25_36.webp",
-          "/images/Varna25_46.webp"
+        "size": "medium",
+        "pictures": [
+          {
+            "image": "/images/19s-1.webp"
+          },
+          {
+            "image": "/images/20s-1.webp"
+          },
+          {
+            "image": "/images/21s-1.jpg"
+          },
+          {
+            "image": "/images/22s-1.webp"
+          },
+          {
+            "image": "/images/23s-1.webp"
+          },
+          {
+            "image": "/images/24s-1.webp"
+          },
+          {
+            "image": "/images/26s-1.webp"
+          },
+          {
+            "image": "/images/27s-1.webp"
+          },
+          {
+            "image": "/images/28s-1.webp"
+          },
+          {
+            "image": "/images/29s-1.webp"
+          },
+          {
+            "image": "/images/30s-1.webp"
+          },
+          {
+            "image": "/images/31s-1.webp"
+          },
+          {
+            "image": "/images/33s-1.webp"
+          },
+          {
+            "image": "/images/Varna25_11.webp"
+          },
+          {
+            "image": "/images/Varna25_16.webp"
+          },
+          {
+            "image": "/images/Varna25_19.webp"
+          },
+          {
+            "image": "/images/Varna25_27.webp"
+          },
+          {
+            "image": "/images/Varna25_28.webp"
+          },
+          {
+            "image": "/images/Varna25_29.webp"
+          },
+          {
+            "image": "/images/Varna25_30.webp"
+          },
+          {
+            "image": "/images/Varna25_35.webp"
+          },
+          {
+            "image": "/images/Varna25_36.webp"
+          },
+          {
+            "image": "/images/Varna25_46.webp"
+          }
         ]
       }
     ]
@@ -102,32 +147,77 @@
       {
         "type": "gallery",
         "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
-        "images": [
-          "/images/19s-1.webp",
-          "/images/20s-1.webp",
-          "/images/21s-1.jpg",
-          "/images/22s-1.webp",
-          "/images/23s-1.webp",
-          "/images/24s-1.webp",
-          "/images/26s-1.webp",
-          "/images/27s-1.webp",
-          "/images/28s-1.webp",
-          "/images/29s-1.webp",
-          "/images/30s-1.webp",
-          "/images/31s-1.webp",
-          "/images/33s-1.webp",
-          "/images/Varna25_11.webp",
-          "/images/Varna25_16.webp",
-          "/images/Varna25_19.webp",
-          "/images/Varna25_27.webp",
-          "/images/Varna25_28.webp",
-          "/images/Varna25_29.webp",
-          "/images/Varna25_30.webp",
-          "/images/Varna25_35.webp",
-          "/images/Varna25_36.webp",
-          "/images/Varna25_46.webp"
+        "size": "medium",
+        "pictures": [
+          {
+            "image": "/images/19s-1.webp"
+          },
+          {
+            "image": "/images/20s-1.webp"
+          },
+          {
+            "image": "/images/21s-1.jpg"
+          },
+          {
+            "image": "/images/22s-1.webp"
+          },
+          {
+            "image": "/images/23s-1.webp"
+          },
+          {
+            "image": "/images/24s-1.webp"
+          },
+          {
+            "image": "/images/26s-1.webp"
+          },
+          {
+            "image": "/images/27s-1.webp"
+          },
+          {
+            "image": "/images/28s-1.webp"
+          },
+          {
+            "image": "/images/29s-1.webp"
+          },
+          {
+            "image": "/images/30s-1.webp"
+          },
+          {
+            "image": "/images/31s-1.webp"
+          },
+          {
+            "image": "/images/33s-1.webp"
+          },
+          {
+            "image": "/images/Varna25_11.webp"
+          },
+          {
+            "image": "/images/Varna25_16.webp"
+          },
+          {
+            "image": "/images/Varna25_19.webp"
+          },
+          {
+            "image": "/images/Varna25_27.webp"
+          },
+          {
+            "image": "/images/Varna25_28.webp"
+          },
+          {
+            "image": "/images/Varna25_29.webp"
+          },
+          {
+            "image": "/images/Varna25_30.webp"
+          },
+          {
+            "image": "/images/Varna25_35.webp"
+          },
+          {
+            "image": "/images/Varna25_36.webp"
+          },
+          {
+            "image": "/images/Varna25_46.webp"
+          }
         ]
       }
     ]

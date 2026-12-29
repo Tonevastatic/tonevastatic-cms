@@ -26,18 +26,35 @@
       {
         "type": "gallery",
         "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
-        "images": [
-          "/images/dream-1.webp",
-          "/images/dream-2.webp",
-          "/images/dream-3.webp",
-          "/images/dream-4.webp",
-          "/images/dream-5.webp",
-          "/images/dream-6.webp",
-          "/images/dream-7.webp",
-          "/images/dream-8.webp",
-          "/images/dream-9.webp"
+        "size": "medium",
+        "pictures": [
+          {
+            "image": "/images/dream-1.webp"
+          },
+          {
+            "image": "/images/dream-2.webp"
+          },
+          {
+            "image": "/images/dream-3.webp"
+          },
+          {
+            "image": "/images/dream-4.webp"
+          },
+          {
+            "image": "/images/dream-5.webp"
+          },
+          {
+            "image": "/images/dream-6.webp"
+          },
+          {
+            "image": "/images/dream-7.webp"
+          },
+          {
+            "image": "/images/dream-8.webp"
+          },
+          {
+            "image": "/images/dream-9.webp"
+          }
         ]
       }
     ]
@@ -64,18 +81,35 @@
       {
         "type": "gallery",
         "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
-        "images": [
-          "/images/dream-1.webp",
-          "/images/dream-2.webp",
-          "/images/dream-3.webp",
-          "/images/dream-4.webp",
-          "/images/dream-5.webp",
-          "/images/dream-6.webp",
-          "/images/dream-7.webp",
-          "/images/dream-8.webp",
-          "/images/dream-9.webp"
+        "size": "medium",
+        "pictures": [
+          {
+            "image": "/images/dream-1.webp"
+          },
+          {
+            "image": "/images/dream-2.webp"
+          },
+          {
+            "image": "/images/dream-3.webp"
+          },
+          {
+            "image": "/images/dream-4.webp"
+          },
+          {
+            "image": "/images/dream-5.webp"
+          },
+          {
+            "image": "/images/dream-6.webp"
+          },
+          {
+            "image": "/images/dream-7.webp"
+          },
+          {
+            "image": "/images/dream-8.webp"
+          },
+          {
+            "image": "/images/dream-9.webp"
+          }
         ]
       }
     ]

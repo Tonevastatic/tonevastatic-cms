@@ -26,21 +26,44 @@
       {
         "type": "gallery",
         "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
-        "images": [
-          "/images/contempt-1.jpg",
-          "/images/contempt-2.webp",
-          "/images/contempt-3.webp",
-          "/images/contempt-4.webp",
-          "/images/contempt-5.webp",
-          "/images/contempt-6.webp",
-          "/images/contempt-7.webp",
-          "/images/contempt-8.webp",
-          "/images/contempt-9.webp",
-          "/images/contempt-10.webp",
-          "/images/contempt-11.webp",
-          "/images/contempt-12.webp"
+        "size": "medium",
+        "pictures": [
+          {
+            "image": "/images/contempt-1.jpg"
+          },
+          {
+            "image": "/images/contempt-2.webp"
+          },
+          {
+            "image": "/images/contempt-3.webp"
+          },
+          {
+            "image": "/images/contempt-4.webp"
+          },
+          {
+            "image": "/images/contempt-5.webp"
+          },
+          {
+            "image": "/images/contempt-6.webp"
+          },
+          {
+            "image": "/images/contempt-7.webp"
+          },
+          {
+            "image": "/images/contempt-8.webp"
+          },
+          {
+            "image": "/images/contempt-9.webp"
+          },
+          {
+            "image": "/images/contempt-10.webp"
+          },
+          {
+            "image": "/images/contempt-11.webp"
+          },
+          {
+            "image": "/images/contempt-12.webp"
+          }
         ]
       }
     ]
@@ -67,21 +90,44 @@
       {
         "type": "gallery",
         "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
-        "images": [
-          "/images/contempt-1.jpg",
-          "/images/contempt-2.webp",
-          "/images/contempt-3.webp",
-          "/images/contempt-4.webp",
-          "/images/contempt-5.webp",
-          "/images/contempt-6.webp",
-          "/images/contempt-7.webp",
-          "/images/contempt-8.webp",
-          "/images/contempt-9.webp",
-          "/images/contempt-10.webp",
-          "/images/contempt-11.webp",
-          "/images/contempt-12.webp"
+        "size": "medium",
+        "pictures": [
+          {
+            "image": "/images/contempt-1.jpg"
+          },
+          {
+            "image": "/images/contempt-2.webp"
+          },
+          {
+            "image": "/images/contempt-3.webp"
+          },
+          {
+            "image": "/images/contempt-4.webp"
+          },
+          {
+            "image": "/images/contempt-5.webp"
+          },
+          {
+            "image": "/images/contempt-6.webp"
+          },
+          {
+            "image": "/images/contempt-7.webp"
+          },
+          {
+            "image": "/images/contempt-8.webp"
+          },
+          {
+            "image": "/images/contempt-9.webp"
+          },
+          {
+            "image": "/images/contempt-10.webp"
+          },
+          {
+            "image": "/images/contempt-11.webp"
+          },
+          {
+            "image": "/images/contempt-12.webp"
+          }
         ]
       }
     ]

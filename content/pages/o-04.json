@@ -5,17 +5,25 @@
     "blocks": [
       {
         "type": "gallery",
-        "images": [
-          "/images/ff3-3.webp",
-          "/images/ff3-1.webp",
-          "/images/ff3-5.webp",
-          "/images/ff3-2.webp",
-          "/images/ff3-4.webp"
-        ],
         "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
-        "square": false
+        "size": "medium",
+        "pictures": [
+          {
+            "image": "/images/ff3-3.webp"
+          },
+          {
+            "image": "/images/ff3-1.webp"
+          },
+          {
+            "image": "/images/ff3-5.webp"
+          },
+          {
+            "image": "/images/ff3-2.webp"
+          },
+          {
+            "image": "/images/ff3-4.webp"
+          }
+        ]
       }
     ],
     "section": "test-sektsia",
@@ -29,17 +37,25 @@
     "blocks": [
       {
         "type": "gallery",
-        "images": [
-          "/images/ff3-3.webp",
-          "/images/ff3-1.webp",
-          "/images/ff3-5.webp",
-          "/images/ff3-2.webp",
-          "/images/ff3-4.webp"
-        ],
         "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
-        "square": false
+        "size": "medium",
+        "pictures": [
+          {
+            "image": "/images/ff3-3.webp"
+          },
+          {
+            "image": "/images/ff3-1.webp"
+          },
+          {
+            "image": "/images/ff3-5.webp"
+          },
+          {
+            "image": "/images/ff3-2.webp"
+          },
+          {
+            "image": "/images/ff3-4.webp"
+          }
+        ]
       }
     ],
     "description": ""

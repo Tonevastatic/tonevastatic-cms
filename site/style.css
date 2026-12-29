@@ -1252,6 +1252,77 @@ a.card:focus-visible .card-title h3 {
   }
 }
 
+/* Rows: like lines of text; the pictures of a row are the same height and fill the
+   width, none is cropped (the rows are made when the site is built). Each picture's
+   share of the row is its width/height (--ar). */
+.gallery.layout-rows {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+.gallery-row {
+  display: flex;
+  gap: 12px;
+}
+.gallery-row .item {
+  flex: var(--ar) 1 0;
+  min-width: 0;
+}
+/* Squares: an even grid, every picture cut to a square */
+.gallery.layout-squares {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: calc(var(--gap) / 2);
+}
+.gallery.layout-squares .item img {
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+@media (max-width: 500px) {
+  /* phones: the rows are made again for the narrow screen, about 130px high */
+  .gallery.layout-rows {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .gallery-row {
+    display: contents;
+  }
+  .gallery-row .item,
+  .gallery-row.last .item {
+    flex: var(--ar) 1 calc(var(--ar) * 130px) !important;
+  }
+  .gallery.layout-rows::after {
+    content: "";
+    flex: 1000 1 0;
+  }
+  .gallery.layout-squares {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* the caption under the picture in the full-screen view */
+.modal-caption {
+  position: absolute;
+  left: 50%;
+  bottom: 1.25rem;
+  transform: translateX(-50%);
+  max-width: min(90vw, 60ch);
+  margin: 0;
+  padding: 0.4em 0.9em;
+  border-radius: 6px;
+  background: rgb(0 0 0 / 0.6);
+  color: #fff;
+  font-size: 0.95rem;
+  text-align: center;
+}
+.modal-caption:empty {
+  display: none;
+}
+.gallery .item img[data-caption] {
+  cursor: zoom-in;
+}
+
 /* one picture inside the text */
 .single-image {
   margin: 1.5rem 0;

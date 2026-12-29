@@ -5,21 +5,37 @@
     "blocks": [
       {
         "type": "gallery",
-        "images": [
-          "/images/mm2-featured.webp",
-          "/images/mm2-1.webp",
-          "/images/mm2-2.webp",
-          "/images/mm2-3.webp",
-          "/images/mm2-4.webp",
-          "/images/mm2-5.webp",
-          "/images/mm2-6.webp",
-          "/images/mm2-7.webp",
-          "/images/mm2-8.webp"
-        ],
         "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
-        "square": false
+        "size": "medium",
+        "pictures": [
+          {
+            "image": "/images/mm2-featured.webp"
+          },
+          {
+            "image": "/images/mm2-1.webp"
+          },
+          {
+            "image": "/images/mm2-2.webp"
+          },
+          {
+            "image": "/images/mm2-3.webp"
+          },
+          {
+            "image": "/images/mm2-4.webp"
+          },
+          {
+            "image": "/images/mm2-5.webp"
+          },
+          {
+            "image": "/images/mm2-6.webp"
+          },
+          {
+            "image": "/images/mm2-7.webp"
+          },
+          {
+            "image": "/images/mm2-8.webp"
+          }
+        ]
       }
     ],
     "section": "test-sektsia",
@@ -33,21 +49,37 @@
     "blocks": [
       {
         "type": "gallery",
-        "images": [
-          "/images/mm2-featured.webp",
-          "/images/mm2-1.webp",
-          "/images/mm2-2.webp",
-          "/images/mm2-3.webp",
-          "/images/mm2-4.webp",
-          "/images/mm2-5.webp",
-          "/images/mm2-6.webp",
-          "/images/mm2-7.webp",
-          "/images/mm2-8.webp"
-        ],
         "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
-        "square": false
+        "size": "medium",
+        "pictures": [
+          {
+            "image": "/images/mm2-featured.webp"
+          },
+          {
+            "image": "/images/mm2-1.webp"
+          },
+          {
+            "image": "/images/mm2-2.webp"
+          },
+          {
+            "image": "/images/mm2-3.webp"
+          },
+          {
+            "image": "/images/mm2-4.webp"
+          },
+          {
+            "image": "/images/mm2-5.webp"
+          },
+          {
+            "image": "/images/mm2-6.webp"
+          },
+          {
+            "image": "/images/mm2-7.webp"
+          },
+          {
+            "image": "/images/mm2-8.webp"
+          }
+        ]
       }
     ],
     "description": ""

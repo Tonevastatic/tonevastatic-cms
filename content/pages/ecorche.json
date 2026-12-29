@@ -16,11 +16,14 @@
       {
         "type": "gallery",
         "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
-        "images": [
-          "/images/4c.jpg",
-          "/images/3c.webp"
+        "size": "medium",
+        "pictures": [
+          {
+            "image": "/images/4c.jpg"
+          },
+          {
+            "image": "/images/3c.webp"
+          }
         ]
       }
     ]
@@ -37,11 +40,14 @@
       {
         "type": "gallery",
         "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
-        "images": [
-          "/images/4c.jpg",
-          "/images/3c.webp"
+        "size": "medium",
+        "pictures": [
+          {
+            "image": "/images/4c.jpg"
+          },
+          {
+            "image": "/images/3c.webp"
+          }
         ]
       }
     ]

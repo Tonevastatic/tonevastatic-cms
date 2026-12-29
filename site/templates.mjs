@@ -367,44 +367,91 @@ function video(url) {
 }
 
 /**
- * A gallery. The pictures keep the editor's order everywhere:
- *   mosaic  columns filled left to right, each picture under the shortest column
- *   grid    rows of equal cells (pictures cropped to squares if "square" is on)
- *   row     one row, all pictures the same height
- *   large   one picture under another, full width
- * With fewer pictures than columns, they keep their width and are placed
- * left, centre or right. On phones every gallery is one column.
+ * A gallery. The pictures keep the editor's order everywhere.
+ *   mosaic   columns; each picture goes under the shortest column and keeps its shape
+ *   rows     rows like lines of text, all pictures in a row the same height, none cropped
+ *   squares  an even grid, every picture cut to a square
+ * "size" is the picture size: small = more, smaller pictures; large = fewer, bigger ones
+ * (mosaic and squares: 4, 3 or 2 columns; rows: lower or taller rows).
+ * Each picture can have a caption (shown in the full-screen view) and a description
+ * for blind visitors, in each language. On phones mosaic is one column, squares two.
  */
+const GALLERY_COLUMNS = { small: 4, medium: 3, large: 2 };
+const ROW_HEIGHT = { small: 200, medium: 300, large: 460 };
+
+/** The pictures of a gallery block: [{ image, caption_bg, caption_en, alt_bg, alt_en }]. */
+const galleryPictures = (b) =>
+  Array.isArray(b.pictures) ? b.pictures.filter((p) => p && p.image)
+    : (b.images || []).map((src) => ({ image: typeof src === 'string' ? src : src.src })).filter((p) => p.image);
+
 async function gallery(b, c) {
-  const imgs = [];
-  for (const src of b.images || []) {
-    const img = await c.picture(typeof src === 'string' ? src : src.src);
-    if (img) imgs.push(img);
+  const pics = [];
+  for (const p of galleryPictures(b)) {
+    const img = await c.picture(p.image);
+    if (img) pics.push({ img, caption: p[`caption_${c.lang}`] || '', alt: p[`alt_${c.lang}`] || '' });
   }
-  if (!imgs.length) return '';
-  const layout = ['mosaic', 'grid', 'row', 'large'].includes(b.layout) ? b.layout : 'mosaic';
-  const cols = layout === 'large' ? 1 : Math.max(1, Math.min(4, Number(b.columns) || 3));
-  const used = layout === 'row' ? imgs.length : Math.min(cols, imgs.length);
-  const width = layout === 'large' ? 2048 : layout === 'row' ? Math.max(768, 2048 / imgs.length) : 1400 / cols;
-  const item = (img, i) => {
-    const s = img.pick(width);
-    const flex = layout === 'row' ? ` style="flex-grow:${(1 / img.ratio).toFixed(4)};order:${i}"` : ` style="order:${i}"`;
-    return `<div class="item"${flex}><img src="${c.rel(s.url)}" srcset="${srcset(img, c.rel)}" sizes="(max-width: 500px) 100vw, ${layout === 'large' ? '100vw' : Math.ceil(100 / (layout === 'row' ? 1 : cols)) + 'vw'}" alt="${esc(`${c.title} ${i + 1}`)}" loading="lazy" decoding="async" width="${s.w}" height="${s.h}" data-album-image="true" data-index="${i}" data-full="${c.rel(img.full.url)}"></div>`;
+  if (!pics.length) return '';
+  const layout = { grid: 'squares', row: 'rows', large: 'mosaic' }[b.layout] || (['mosaic', 'rows', 'squares'].includes(b.layout) ? b.layout : 'mosaic');
+  const legacyCols = { 1: 'large', 2: 'large', 3: 'medium', 4: 'small' }[Number(b.columns)];
+  const size = ['small', 'medium', 'large'].includes(b.size) ? b.size : legacyCols || 'medium';
+  const cols = GALLERY_COLUMNS[size];
+  const attrs = (p, i) => `alt="${esc(p.alt || `${c.title} ${i + 1}`)}" loading="lazy" decoding="async"`;
+  const data = (p, i) => `data-album-image="true" data-index="${i}" data-full="${c.rel(p.img.full.url)}"${p.caption ? ` data-caption="${esc(p.caption)}"` : ''}`;
+
+  if (layout === 'rows') {
+    // Split into rows for the full gallery width (1400px): add pictures to a row until it would be
+    // lower than the chosen height, keeping whichever is closer. Each row then fills the width.
+    // The last row keeps the chosen height instead of stretching.
+    const h = ROW_HEIGHT[size];
+    const W = 1400, GAP = 12;
+    const ar = (p) => 1 / p.img.ratio;
+    const heightOf = (row) => (W - GAP * (row.length - 1)) / row.reduce((t, p) => t + ar(p), 0);
+    const rows = [];
+    let row = [];
+    for (const p of pics.map((p, i) => ({ ...p, i }))) {
+      const next = [...row, p];
+      if (row.length && heightOf(next) < h && Math.abs(heightOf(row) - h) <= Math.abs(heightOf(next) - h)) {
+        rows.push(row);
+        row = [p];
+      } else row = next;
+    }
+    if (row.length) rows.push(row);
+    const html = rows.map((r, n) => {
+      const last = n === rows.length - 1 && heightOf(r) > h * 1.25;
+      const items = r.map((p) => {
+        const a = ar(p);
+        const shown = last ? h : heightOf(r);
+        const s = p.img.pick(Math.min(2048, Math.round(a * shown * 2)));
+        const style = last ? `--ar:${a.toFixed(4)};flex:0 0 ${((a * h) / W * 100).toFixed(3)}%` : `--ar:${a.toFixed(4)}`;
+        return `<div class="item" style="${style}"><img src="${c.rel(s.url)}" srcset="${srcset(p.img, c.rel)}" sizes="(max-width: 500px) 100vw, ${Math.round(a * shown)}px" ${attrs(p, p.i)} width="${s.w}" height="${s.h}" ${data(p, p.i)}></div>`;
+      }).join('');
+      return `<div class="gallery-row${last ? ' last' : ''}">${items}</div>`;
+    }).join('');
+    return `<div class="gallery-component-wrapper"><div class="gallery layout-rows size-${size}">${html}</div>${LIGHTBOX}</div>`;
+  }
+
+  if (layout === 'squares') {
+    const items = pics.map((p, i) => {
+      const s = p.img.pick(Math.round(2 * 1400 / cols / Math.min(1, 1 / p.img.ratio)));
+      return `<div class="item"><img src="${c.rel(s.url)}" srcset="${srcset(p.img, c.rel)}" sizes="(max-width: 500px) 50vw, ${Math.ceil(100 / cols)}vw" ${attrs(p, i)} width="${s.w}" height="${s.h}" ${data(p, i)}></div>`;
+    }).join('');
+    return `<div class="gallery-component-wrapper"><div class="gallery layout-squares size-${size}" style="--cols:${cols}">${items}</div>${LIGHTBOX}</div>`;
+  }
+
+  // mosaic (as the site has always shown galleries)
+  const used = Math.min(cols, pics.length);
+  const item = (p, i) => {
+    const s = p.img.pick(1400 / cols);
+    return `<div class="item" style="order:${i}"><img src="${c.rel(s.url)}" srcset="${srcset(p.img, c.rel)}" sizes="(max-width: 500px) 100vw, ${Math.ceil(100 / cols)}vw" ${attrs(p, i)} width="${s.w}" height="${s.h}" ${data(p, i)}></div>`;
   };
-  let inner;
-  if (layout === 'mosaic' && cols > 1) {
-    const columns = Array.from({ length: used }, () => ({ h: 0, html: '' }));
-    imgs.forEach((img, i) => {
-      const col = columns.reduce((a, b2) => (b2.h < a.h - 0.001 ? b2 : a));
-      col.html += item(img, i);
-      col.h += img.ratio + 0.05;
-    });
-    inner = columns.map((col) => `<div class="gallery-col">${col.html}</div>`).join('');
-  } else {
-    inner = imgs.map(item).join('');
-  }
-  const place = ['center', 'right'].includes(b.place) ? b.place : 'left';
-  const cls = [`gallery`, `layout-${layout}`, `cols-${cols}`, `place-${place}`, layout !== 'row' && used < cols ? `few few-${used}` : '', b.square ? 'square' : ''].filter(Boolean).join(' ');
+  const columns = Array.from({ length: used }, () => ({ h: 0, html: '' }));
+  pics.forEach((p, i) => {
+    const col = columns.reduce((a, b2) => (b2.h < a.h - 0.001 ? b2 : a));
+    col.html += item(p, i);
+    col.h += p.img.ratio + 0.05;
+  });
+  const inner = columns.map((col) => `<div class="gallery-col">${col.html}</div>`).join('');
+  const cls = ['gallery', 'layout-mosaic', `cols-${cols}`, 'place-left', used < cols ? `few few-${used}` : ''].filter(Boolean).join(' ');
   return `<div class="gallery-component-wrapper"><div class="${cls}" style="--cols:${cols};--used:${used}">${inner}</div>${LIGHTBOX}</div>`;
 }
 

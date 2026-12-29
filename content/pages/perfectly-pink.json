@@ -33,15 +33,26 @@
       {
         "type": "gallery",
         "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
-        "images": [
-          "/images/perfectly-pink-cover.jpg",
-          "/images/perfectly-pink-3.webp",
-          "/images/perfectly-pink-2.webp",
-          "/images/perfectly-pink-1.webp",
-          "/images/perfectly-pink-4.webp",
-          "/images/perfectly-pink-5.webp"
+        "size": "medium",
+        "pictures": [
+          {
+            "image": "/images/perfectly-pink-cover.jpg"
+          },
+          {
+            "image": "/images/perfectly-pink-3.webp"
+          },
+          {
+            "image": "/images/perfectly-pink-2.webp"
+          },
+          {
+            "image": "/images/perfectly-pink-1.webp"
+          },
+          {
+            "image": "/images/perfectly-pink-4.webp"
+          },
+          {
+            "image": "/images/perfectly-pink-5.webp"
+          }
         ]
       }
     ]
@@ -75,15 +86,26 @@
       {
         "type": "gallery",
         "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
-        "images": [
-          "/images/perfectly-pink-cover.jpg",
-          "/images/perfectly-pink-3.webp",
-          "/images/perfectly-pink-2.webp",
-          "/images/perfectly-pink-1.webp",
-          "/images/perfectly-pink-4.webp",
-          "/images/perfectly-pink-5.webp"
+        "size": "medium",
+        "pictures": [
+          {
+            "image": "/images/perfectly-pink-cover.jpg"
+          },
+          {
+            "image": "/images/perfectly-pink-3.webp"
+          },
+          {
+            "image": "/images/perfectly-pink-2.webp"
+          },
+          {
+            "image": "/images/perfectly-pink-1.webp"
+          },
+          {
+            "image": "/images/perfectly-pink-4.webp"
+          },
+          {
+            "image": "/images/perfectly-pink-5.webp"
+          }
         ]
       }
     ]

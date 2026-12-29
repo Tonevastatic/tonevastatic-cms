@@ -11,15 +11,26 @@
       {
         "type": "gallery",
         "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
-        "images": [
-          "/images/corpus-1.jpg",
-          "/images/corpus-2.webp",
-          "/images/corpus-3.webp",
-          "/images/corpus-4.webp",
-          "/images/corpus-5.webp",
-          "/images/corpus-6.webp"
+        "size": "medium",
+        "pictures": [
+          {
+            "image": "/images/corpus-1.jpg"
+          },
+          {
+            "image": "/images/corpus-2.webp"
+          },
+          {
+            "image": "/images/corpus-3.webp"
+          },
+          {
+            "image": "/images/corpus-4.webp"
+          },
+          {
+            "image": "/images/corpus-5.webp"
+          },
+          {
+            "image": "/images/corpus-6.webp"
+          }
         ]
       }
     ]
@@ -31,15 +42,26 @@
       {
         "type": "gallery",
         "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
-        "images": [
-          "/images/corpus-1.jpg",
-          "/images/corpus-2.webp",
-          "/images/corpus-3.webp",
-          "/images/corpus-4.webp",
-          "/images/corpus-5.webp",
-          "/images/corpus-6.webp"
+        "size": "medium",
+        "pictures": [
+          {
+            "image": "/images/corpus-1.jpg"
+          },
+          {
+            "image": "/images/corpus-2.webp"
+          },
+          {
+            "image": "/images/corpus-3.webp"
+          },
+          {
+            "image": "/images/corpus-4.webp"
+          },
+          {
+            "image": "/images/corpus-5.webp"
+          },
+          {
+            "image": "/images/corpus-6.webp"
+          }
         ]
       }
     ]

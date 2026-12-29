@@ -26,29 +26,68 @@
       {
         "type": "gallery",
         "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
-        "images": [
-          "/images/hedda-1.webp",
-          "/images/hedda-2.webp",
-          "/images/hedda-3.jpg",
-          "/images/hedda-4.webp",
-          "/images/hedda-5.webp",
-          "/images/hedda-6.webp",
-          "/images/hedda-7.webp",
-          "/images/hedda-8.webp",
-          "/images/hedda-9.webp",
-          "/images/hedda-10.webp",
-          "/images/hedda-11.webp",
-          "/images/hedda-12.webp",
-          "/images/hedda-13.webp",
-          "/images/hedda-14.webp",
-          "/images/hedda-15.webp",
-          "/images/hedda-16.webp",
-          "/images/hedda-17.webp",
-          "/images/hedda-18.webp",
-          "/images/hedda-19.webp",
-          "/images/hedda-20.webp"
+        "size": "medium",
+        "pictures": [
+          {
+            "image": "/images/hedda-1.webp"
+          },
+          {
+            "image": "/images/hedda-2.webp"
+          },
+          {
+            "image": "/images/hedda-3.jpg"
+          },
+          {
+            "image": "/images/hedda-4.webp"
+          },
+          {
+            "image": "/images/hedda-5.webp"
+          },
+          {
+            "image": "/images/hedda-6.webp"
+          },
+          {
+            "image": "/images/hedda-7.webp"
+          },
+          {
+            "image": "/images/hedda-8.webp"
+          },
+          {
+            "image": "/images/hedda-9.webp"
+          },
+          {
+            "image": "/images/hedda-10.webp"
+          },
+          {
+            "image": "/images/hedda-11.webp"
+          },
+          {
+            "image": "/images/hedda-12.webp"
+          },
+          {
+            "image": "/images/hedda-13.webp"
+          },
+          {
+            "image": "/images/hedda-14.webp"
+          },
+          {
+            "image": "/images/hedda-15.webp"
+          },
+          {
+            "image": "/images/hedda-16.webp"
+          },
+          {
+            "image": "/images/hedda-17.webp"
+          },
+          {
+            "image": "/images/hedda-18.webp"
+          },
+          {
+            "image": "/images/hedda-19.webp"
+          },
+          {
+            "image": "/images/hedda-20.webp"
+          }
         ]
       }
     ]
@@ -75,29 +114,68 @@
       {
         "type": "gallery",
         "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
-        "images": [
-          "/images/hedda-1.webp",
-          "/images/hedda-2.webp",
-          "/images/hedda-3.jpg",
-          "/images/hedda-4.webp",
-          "/images/hedda-5.webp",
-          "/images/hedda-6.webp",
-          "/images/hedda-7.webp",
-          "/images/hedda-8.webp",
-          "/images/hedda-9.webp",
-          "/images/hedda-10.webp",
-          "/images/hedda-11.webp",
-          "/images/hedda-12.webp",
-          "/images/hedda-13.webp",
-          "/images/hedda-14.webp",
-          "/images/hedda-15.webp",
-          "/images/hedda-16.webp",
-          "/images/hedda-17.webp",
-          "/images/hedda-18.webp",
-          "/images/hedda-19.webp",
-          "/images/hedda-20.webp"
+        "size": "medium",
+        "pictures": [
+          {
+            "image": "/images/hedda-1.webp"
+          },
+          {
+            "image": "/images/hedda-2.webp"
+          },
+          {
+            "image": "/images/hedda-3.jpg"
+          },
+          {
+            "image": "/images/hedda-4.webp"
+          },
+          {
+            "image": "/images/hedda-5.webp"
+          },
+          {
+            "image": "/images/hedda-6.webp"
+          },
+          {
+            "image": "/images/hedda-7.webp"
+          },
+          {
+            "image": "/images/hedda-8.webp"
+          },
+          {
+            "image": "/images/hedda-9.webp"
+          },
+          {
+            "image": "/images/hedda-10.webp"
+          },
+          {
+            "image": "/images/hedda-11.webp"
+          },
+          {
+            "image": "/images/hedda-12.webp"
+          },
+          {
+            "image": "/images/hedda-13.webp"
+          },
+          {
+            "image": "/images/hedda-14.webp"
+          },
+          {
+            "image": "/images/hedda-15.webp"
+          },
+          {
+            "image": "/images/hedda-16.webp"
+          },
+          {
+            "image": "/images/hedda-17.webp"
+          },
+          {
+            "image": "/images/hedda-18.webp"
+          },
+          {
+            "image": "/images/hedda-19.webp"
+          },
+          {
+            "image": "/images/hedda-20.webp"
+          }
         ]
       }
     ]

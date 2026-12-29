@@ -38,15 +38,26 @@
       {
         "type": "gallery",
         "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
-        "images": [
-          "/images/lilac-cover.jpg",
-          "/images/lilac-4.webp",
-          "/images/lilac-3.webp",
-          "/images/lilac-2.webp",
-          "/images/lilac-1.webp",
-          "/images/lilac-5.webp"
+        "size": "medium",
+        "pictures": [
+          {
+            "image": "/images/lilac-cover.jpg"
+          },
+          {
+            "image": "/images/lilac-4.webp"
+          },
+          {
+            "image": "/images/lilac-3.webp"
+          },
+          {
+            "image": "/images/lilac-2.webp"
+          },
+          {
+            "image": "/images/lilac-1.webp"
+          },
+          {
+            "image": "/images/lilac-5.webp"
+          }
         ]
       }
     ]
@@ -85,15 +96,26 @@
       {
         "type": "gallery",
         "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
-        "images": [
-          "/images/lilac-cover.jpg",
-          "/images/lilac-4.webp",
-          "/images/lilac-3.webp",
-          "/images/lilac-2.webp",
-          "/images/lilac-1.webp",
-          "/images/lilac-5.webp"
+        "size": "medium",
+        "pictures": [
+          {
+            "image": "/images/lilac-cover.jpg"
+          },
+          {
+            "image": "/images/lilac-4.webp"
+          },
+          {
+            "image": "/images/lilac-3.webp"
+          },
+          {
+            "image": "/images/lilac-2.webp"
+          },
+          {
+            "image": "/images/lilac-1.webp"
+          },
+          {
+            "image": "/images/lilac-5.webp"
+          }
         ]
       }
     ]

@@ -38,15 +38,26 @@
       {
         "type": "gallery",
         "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
-        "images": [
-          "/images/KAKE-1.webp",
-          "/images/KAKE-2.webp",
-          "/images/KAKE-3.webp",
-          "/images/KAKE-4.webp",
-          "/images/KAKE-5.webp",
-          "/images/KAKE-6.webp"
+        "size": "medium",
+        "pictures": [
+          {
+            "image": "/images/KAKE-1.webp"
+          },
+          {
+            "image": "/images/KAKE-2.webp"
+          },
+          {
+            "image": "/images/KAKE-3.webp"
+          },
+          {
+            "image": "/images/KAKE-4.webp"
+          },
+          {
+            "image": "/images/KAKE-5.webp"
+          },
+          {
+            "image": "/images/KAKE-6.webp"
+          }
         ]
       }
     ]
@@ -85,15 +96,26 @@
       {
         "type": "gallery",
         "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
-        "images": [
-          "/images/KAKE-1.webp",
-          "/images/KAKE-2.webp",
-          "/images/KAKE-3.webp",
-          "/images/KAKE-4.webp",
-          "/images/KAKE-5.webp",
-          "/images/KAKE-6.webp"
+        "size": "medium",
+        "pictures": [
+          {
+            "image": "/images/KAKE-1.webp"
+          },
+          {
+            "image": "/images/KAKE-2.webp"
+          },
+          {
+            "image": "/images/KAKE-3.webp"
+          },
+          {
+            "image": "/images/KAKE-4.webp"
+          },
+          {
+            "image": "/images/KAKE-5.webp"
+          },
+          {
+            "image": "/images/KAKE-6.webp"
+          }
         ]
       }
     ]

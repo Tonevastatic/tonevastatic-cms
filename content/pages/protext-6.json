@@ -26,18 +26,35 @@
       {
         "type": "gallery",
         "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
-        "images": [
-          "/images/protext-1.jpg",
-          "/images/protext-2.webp",
-          "/images/protext-3.webp",
-          "/images/protext-4.webp",
-          "/images/protext-5.webp",
-          "/images/protext-6.webp",
-          "/images/protext-7.webp",
-          "/images/protext-8.webp",
-          "/images/protext-9.webp"
+        "size": "medium",
+        "pictures": [
+          {
+            "image": "/images/protext-1.jpg"
+          },
+          {
+            "image": "/images/protext-2.webp"
+          },
+          {
+            "image": "/images/protext-3.webp"
+          },
+          {
+            "image": "/images/protext-4.webp"
+          },
+          {
+            "image": "/images/protext-5.webp"
+          },
+          {
+            "image": "/images/protext-6.webp"
+          },
+          {
+            "image": "/images/protext-7.webp"
+          },
+          {
+            "image": "/images/protext-8.webp"
+          },
+          {
+            "image": "/images/protext-9.webp"
+          }
         ]
       }
     ]
@@ -64,18 +81,35 @@
       {
         "type": "gallery",
         "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
-        "images": [
-          "/images/protext-1.jpg",
-          "/images/protext-2.webp",
-          "/images/protext-3.webp",
-          "/images/protext-4.webp",
-          "/images/protext-5.webp",
-          "/images/protext-6.webp",
-          "/images/protext-7.webp",
-          "/images/protext-8.webp",
-          "/images/protext-9.webp"
+        "size": "medium",
+        "pictures": [
+          {
+            "image": "/images/protext-1.jpg"
+          },
+          {
+            "image": "/images/protext-2.webp"
+          },
+          {
+            "image": "/images/protext-3.webp"
+          },
+          {
+            "image": "/images/protext-4.webp"
+          },
+          {
+            "image": "/images/protext-5.webp"
+          },
+          {
+            "image": "/images/protext-6.webp"
+          },
+          {
+            "image": "/images/protext-7.webp"
+          },
+          {
+            "image": "/images/protext-8.webp"
+          },
+          {
+            "image": "/images/protext-9.webp"
+          }
         ]
       }
     ]

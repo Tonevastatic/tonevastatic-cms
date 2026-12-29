@@ -31,14 +31,23 @@
       {
         "type": "gallery",
         "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
-        "images": [
-          "/images/watch-1.webp",
-          "/images/watch-2.webp",
-          "/images/watch-3.webp",
-          "/images/watch-4.webp",
-          "/images/watch-5.webp"
+        "size": "medium",
+        "pictures": [
+          {
+            "image": "/images/watch-1.webp"
+          },
+          {
+            "image": "/images/watch-2.webp"
+          },
+          {
+            "image": "/images/watch-3.webp"
+          },
+          {
+            "image": "/images/watch-4.webp"
+          },
+          {
+            "image": "/images/watch-5.webp"
+          }
         ]
       }
     ]
@@ -70,14 +79,23 @@
       {
         "type": "gallery",
         "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
-        "images": [
-          "/images/watch-1.webp",
-          "/images/watch-2.webp",
-          "/images/watch-3.webp",
-          "/images/watch-4.webp",
-          "/images/watch-5.webp"
+        "size": "medium",
+        "pictures": [
+          {
+            "image": "/images/watch-1.webp"
+          },
+          {
+            "image": "/images/watch-2.webp"
+          },
+          {
+            "image": "/images/watch-3.webp"
+          },
+          {
+            "image": "/images/watch-4.webp"
+          },
+          {
+            "image": "/images/watch-5.webp"
+          }
         ]
       }
     ]

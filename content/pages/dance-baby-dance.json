@@ -26,11 +26,14 @@
       {
         "type": "gallery",
         "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
-        "images": [
-          "/images/dance-baby-1.webp",
-          "/images/dance-cover.jpg"
+        "size": "medium",
+        "pictures": [
+          {
+            "image": "/images/dance-baby-1.webp"
+          },
+          {
+            "image": "/images/dance-cover.jpg"
+          }
         ]
       }
     ]
@@ -57,11 +60,14 @@
       {
         "type": "gallery",
         "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
-        "images": [
-          "/images/dance-baby-1.webp",
-          "/images/dance-cover.jpg"
+        "size": "medium",
+        "pictures": [
+          {
+            "image": "/images/dance-baby-1.webp"
+          },
+          {
+            "image": "/images/dance-cover.jpg"
+          }
         ]
       }
     ]

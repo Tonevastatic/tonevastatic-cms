@@ -31,15 +31,26 @@
       {
         "type": "gallery",
         "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
-        "images": [
-          "/images/rcp-6.webp",
-          "/images/rcp-23.webp",
-          "/images/rcp-29.webp",
-          "/images/rcp-39.webp",
-          "/images/rcp-42.webp",
-          "/images/rcp-43.webp"
+        "size": "medium",
+        "pictures": [
+          {
+            "image": "/images/rcp-6.webp"
+          },
+          {
+            "image": "/images/rcp-23.webp"
+          },
+          {
+            "image": "/images/rcp-29.webp"
+          },
+          {
+            "image": "/images/rcp-39.webp"
+          },
+          {
+            "image": "/images/rcp-42.webp"
+          },
+          {
+            "image": "/images/rcp-43.webp"
+          }
         ]
       }
     ]
@@ -71,15 +82,26 @@
       {
         "type": "gallery",
         "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
-        "images": [
-          "/images/rcp-6.webp",
-          "/images/rcp-23.webp",
-          "/images/rcp-29.webp",
-          "/images/rcp-39.webp",
-          "/images/rcp-42.webp",
-          "/images/rcp-43.webp"
+        "size": "medium",
+        "pictures": [
+          {
+            "image": "/images/rcp-6.webp"
+          },
+          {
+            "image": "/images/rcp-23.webp"
+          },
+          {
+            "image": "/images/rcp-29.webp"
+          },
+          {
+            "image": "/images/rcp-39.webp"
+          },
+          {
+            "image": "/images/rcp-42.webp"
+          },
+          {
+            "image": "/images/rcp-43.webp"
+          }
         ]
       }
     ]

@@ -26,13 +26,20 @@
       {
         "type": "gallery",
         "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
-        "images": [
-          "/images/enemy-1-1.webp",
-          "/images/enemy-2-1.webp",
-          "/images/enemy-3.webp",
-          "/images/enemy-4.webp"
+        "size": "medium",
+        "pictures": [
+          {
+            "image": "/images/enemy-1-1.webp"
+          },
+          {
+            "image": "/images/enemy-2-1.webp"
+          },
+          {
+            "image": "/images/enemy-3.webp"
+          },
+          {
+            "image": "/images/enemy-4.webp"
+          }
         ]
       }
     ]
@@ -59,13 +66,20 @@
       {
         "type": "gallery",
         "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
-        "images": [
-          "/images/enemy-1-1.webp",
-          "/images/enemy-2-1.webp",
-          "/images/enemy-3.webp",
-          "/images/enemy-4.webp"
+        "size": "medium",
+        "pictures": [
+          {
+            "image": "/images/enemy-1-1.webp"
+          },
+          {
+            "image": "/images/enemy-2-1.webp"
+          },
+          {
+            "image": "/images/enemy-3.webp"
+          },
+          {
+            "image": "/images/enemy-4.webp"
+          }
         ]
       }
     ]

@@ -33,16 +33,29 @@
       {
         "type": "gallery",
         "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
-        "images": [
-          "/images/OO13.webp",
-          "/images/Orlin-Ogn1.jpg",
-          "/images/Orlin-Ogn4jpg.webp",
-          "/images/87325007_4305710099455229_1946658171309260800_o.webp",
-          "/images/87373909_4305709709455268_1960779375238447104_o.webp",
-          "/images/88108983_4305709212788651_8306132236936151040_o.webp",
-          "/images/88166285_4305708386122067_2980262044164423680_o.webp"
+        "size": "medium",
+        "pictures": [
+          {
+            "image": "/images/OO13.webp"
+          },
+          {
+            "image": "/images/Orlin-Ogn1.jpg"
+          },
+          {
+            "image": "/images/Orlin-Ogn4jpg.webp"
+          },
+          {
+            "image": "/images/87325007_4305710099455229_1946658171309260800_o.webp"
+          },
+          {
+            "image": "/images/87373909_4305709709455268_1960779375238447104_o.webp"
+          },
+          {
+            "image": "/images/88108983_4305709212788651_8306132236936151040_o.webp"
+          },
+          {
+            "image": "/images/88166285_4305708386122067_2980262044164423680_o.webp"
+          }
         ]
       }
     ]
@@ -76,16 +89,29 @@
       {
         "type": "gallery",
         "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
-        "images": [
-          "/images/OO13.webp",
-          "/images/Orlin-Ogn1.jpg",
-          "/images/Orlin-Ogn4jpg.webp",
-          "/images/87325007_4305710099455229_1946658171309260800_o.webp",
-          "/images/87373909_4305709709455268_1960779375238447104_o.webp",
-          "/images/88108983_4305709212788651_8306132236936151040_o.webp",
-          "/images/88166285_4305708386122067_2980262044164423680_o.webp"
+        "size": "medium",
+        "pictures": [
+          {
+            "image": "/images/OO13.webp"
+          },
+          {
+            "image": "/images/Orlin-Ogn1.jpg"
+          },
+          {
+            "image": "/images/Orlin-Ogn4jpg.webp"
+          },
+          {
+            "image": "/images/87325007_4305710099455229_1946658171309260800_o.webp"
+          },
+          {
+            "image": "/images/87373909_4305709709455268_1960779375238447104_o.webp"
+          },
+          {
+            "image": "/images/88108983_4305709212788651_8306132236936151040_o.webp"
+          },
+          {
+            "image": "/images/88166285_4305708386122067_2980262044164423680_o.webp"
+          }
         ]
       }
     ]

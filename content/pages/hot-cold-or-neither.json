@@ -28,18 +28,35 @@
       {
         "type": "gallery",
         "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
-        "images": [
-          "/images/3s_1.webp",
-          "/images/5s_1.webp",
-          "/images/6Vs_1.webp",
-          "/images/8s_1.webp",
-          "/images/9s_1.webp",
-          "/images/10s_1.webp",
-          "/images/11s_1.webp",
-          "/images/14s_1.webp",
-          "/images/15s_1.webp"
+        "size": "medium",
+        "pictures": [
+          {
+            "image": "/images/3s_1.webp"
+          },
+          {
+            "image": "/images/5s_1.webp"
+          },
+          {
+            "image": "/images/6Vs_1.webp"
+          },
+          {
+            "image": "/images/8s_1.webp"
+          },
+          {
+            "image": "/images/9s_1.webp"
+          },
+          {
+            "image": "/images/10s_1.webp"
+          },
+          {
+            "image": "/images/11s_1.webp"
+          },
+          {
+            "image": "/images/14s_1.webp"
+          },
+          {
+            "image": "/images/15s_1.webp"
+          }
         ]
       }
     ]
@@ -68,18 +85,35 @@
       {
         "type": "gallery",
         "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
-        "images": [
-          "/images/3s_1.webp",
-          "/images/5s_1.webp",
-          "/images/6Vs_1.webp",
-          "/images/8s_1.webp",
-          "/images/9s_1.webp",
-          "/images/10s_1.webp",
-          "/images/11s_1.webp",
-          "/images/14s_1.webp",
-          "/images/15s_1.webp"
+        "size": "medium",
+        "pictures": [
+          {
+            "image": "/images/3s_1.webp"
+          },
+          {
+            "image": "/images/5s_1.webp"
+          },
+          {
+            "image": "/images/6Vs_1.webp"
+          },
+          {
+            "image": "/images/8s_1.webp"
+          },
+          {
+            "image": "/images/9s_1.webp"
+          },
+          {
+            "image": "/images/10s_1.webp"
+          },
+          {
+            "image": "/images/11s_1.webp"
+          },
+          {
+            "image": "/images/14s_1.webp"
+          },
+          {
+            "image": "/images/15s_1.webp"
+          }
         ]
       }
     ]

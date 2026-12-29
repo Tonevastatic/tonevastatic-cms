@@ -33,20 +33,41 @@
       {
         "type": "gallery",
         "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
-        "images": [
-          "/images/enemy-1.webp",
-          "/images/enemy-2.webp",
-          "/images/enemy-3-1.webp",
-          "/images/enemy-4-1.webp",
-          "/images/enemy-5.webp",
-          "/images/enemy-6.webp",
-          "/images/enemy-7.webp",
-          "/images/enemy-4.webp",
-          "/images/enemy-3.webp",
-          "/images/enemy-2-1.webp",
-          "/images/enemy-1-1.webp"
+        "size": "medium",
+        "pictures": [
+          {
+            "image": "/images/enemy-1.webp"
+          },
+          {
+            "image": "/images/enemy-2.webp"
+          },
+          {
+            "image": "/images/enemy-3-1.webp"
+          },
+          {
+            "image": "/images/enemy-4-1.webp"
+          },
+          {
+            "image": "/images/enemy-5.webp"
+          },
+          {
+            "image": "/images/enemy-6.webp"
+          },
+          {
+            "image": "/images/enemy-7.webp"
+          },
+          {
+            "image": "/images/enemy-4.webp"
+          },
+          {
+            "image": "/images/enemy-3.webp"
+          },
+          {
+            "image": "/images/enemy-2-1.webp"
+          },
+          {
+            "image": "/images/enemy-1-1.webp"
+          }
         ]
       }
     ]
@@ -80,20 +101,41 @@
       {
         "type": "gallery",
         "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
-        "images": [
-          "/images/enemy-1.webp",
-          "/images/enemy-2.webp",
-          "/images/enemy-3-1.webp",
-          "/images/enemy-4-1.webp",
-          "/images/enemy-5.webp",
-          "/images/enemy-6.webp",
-          "/images/enemy-7.webp",
-          "/images/enemy-4.webp",
-          "/images/enemy-3.webp",
-          "/images/enemy-2-1.webp",
-          "/images/enemy-1-1.webp"
+        "size": "medium",
+        "pictures": [
+          {
+            "image": "/images/enemy-1.webp"
+          },
+          {
+            "image": "/images/enemy-2.webp"
+          },
+          {
+            "image": "/images/enemy-3-1.webp"
+          },
+          {
+            "image": "/images/enemy-4-1.webp"
+          },
+          {
+            "image": "/images/enemy-5.webp"
+          },
+          {
+            "image": "/images/enemy-6.webp"
+          },
+          {
+            "image": "/images/enemy-7.webp"
+          },
+          {
+            "image": "/images/enemy-4.webp"
+          },
+          {
+            "image": "/images/enemy-3.webp"
+          },
+          {
+            "image": "/images/enemy-2-1.webp"
+          },
+          {
+            "image": "/images/enemy-1-1.webp"
+          }
         ]
       }
     ]

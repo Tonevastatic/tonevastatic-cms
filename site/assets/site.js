@@ -75,6 +75,13 @@ function setUpGallery(gallery) {
     if (!image) return;
     big.setAttribute("src", image.dataset.full || image.src);
     big.dataset.index = String(index);
+    var caption = modal.querySelector(".modal-caption");
+    if (!caption) {
+      caption = document.createElement("p");
+      caption.className = "modal-caption";
+      modal.appendChild(caption);
+    }
+    caption.textContent = image.dataset.caption || "";
     prevButton.style.display = index === 0 ? "none" : "flex";
     nextButton.style.display = index === last ? "none" : "flex";
   }

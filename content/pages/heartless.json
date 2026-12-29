@@ -26,20 +26,41 @@
       {
         "type": "gallery",
         "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
-        "images": [
-          "/images/heartless-1.webp",
-          "/images/heartless-2.jpg",
-          "/images/heartless-3.webp",
-          "/images/heartless-4.webp",
-          "/images/heartless-5.webp",
-          "/images/heartless-6.webp",
-          "/images/heartless-7.webp",
-          "/images/heartless-8.webp",
-          "/images/heartless-9.webp",
-          "/images/heartless-10.webp",
-          "/images/heartless-11.webp"
+        "size": "medium",
+        "pictures": [
+          {
+            "image": "/images/heartless-1.webp"
+          },
+          {
+            "image": "/images/heartless-2.jpg"
+          },
+          {
+            "image": "/images/heartless-3.webp"
+          },
+          {
+            "image": "/images/heartless-4.webp"
+          },
+          {
+            "image": "/images/heartless-5.webp"
+          },
+          {
+            "image": "/images/heartless-6.webp"
+          },
+          {
+            "image": "/images/heartless-7.webp"
+          },
+          {
+            "image": "/images/heartless-8.webp"
+          },
+          {
+            "image": "/images/heartless-9.webp"
+          },
+          {
+            "image": "/images/heartless-10.webp"
+          },
+          {
+            "image": "/images/heartless-11.webp"
+          }
         ]
       }
     ]
@@ -66,20 +87,41 @@
       {
         "type": "gallery",
         "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
-        "images": [
-          "/images/heartless-1.webp",
-          "/images/heartless-2.jpg",
-          "/images/heartless-3.webp",
-          "/images/heartless-4.webp",
-          "/images/heartless-5.webp",
-          "/images/heartless-6.webp",
-          "/images/heartless-7.webp",
-          "/images/heartless-8.webp",
-          "/images/heartless-9.webp",
-          "/images/heartless-10.webp",
-          "/images/heartless-11.webp"
+        "size": "medium",
+        "pictures": [
+          {
+            "image": "/images/heartless-1.webp"
+          },
+          {
+            "image": "/images/heartless-2.jpg"
+          },
+          {
+            "image": "/images/heartless-3.webp"
+          },
+          {
+            "image": "/images/heartless-4.webp"
+          },
+          {
+            "image": "/images/heartless-5.webp"
+          },
+          {
+            "image": "/images/heartless-6.webp"
+          },
+          {
+            "image": "/images/heartless-7.webp"
+          },
+          {
+            "image": "/images/heartless-8.webp"
+          },
+          {
+            "image": "/images/heartless-9.webp"
+          },
+          {
+            "image": "/images/heartless-10.webp"
+          },
+          {
+            "image": "/images/heartless-11.webp"
+          }
         ]
       }
     ]

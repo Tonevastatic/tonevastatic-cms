@@ -18,6 +18,7 @@
       } catch (e) {}
     </script>
     <script src="https://unpkg.com/@sveltia/cms@5/dist/sveltia-cms.js"></script>
+    <script src="gallery.js"></script>
     <!-- Changes to the editor: a Preview button next to Save, and no copy/translate buttons. -->
     <script>
       (() => {
@@ -507,6 +508,60 @@
       [data-tv-tab="settings"] .resizable-pane { flex: 0 0 auto !important; width: 100% !important; max-width: none !important; height: auto !important; }
       /* the Add block button stays at the end of the list instead of following you down the page */
       .pane .toolbar.bottom { position: static !important; }
+      /* ===== Gallery block (admin/gallery.js) ===== */
+      .tvg-layouts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+      .tvg-layout { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 10px 12px 12px; border: 1px solid #c9ced6; border-radius: 8px; background: #fff; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+      .tvg-layout:hover { border-color: #8a94a3; }
+      .tvg-layout.on { border: 2px solid #1d5fd1; padding: 9px 11px 11px; background: #f2f6fd; }
+      .tvg-layout svg { width: 72px; height: 48px; margin-bottom: 4px; }
+      .tvg-layout svg rect { fill: #b9c0cb; rx: 1.5; }
+      .tvg-layout.on svg rect { fill: #1d5fd1; opacity: 0.75; }
+      .tvg-layout strong { font-size: 14px; }
+      .tvg-layout span { font-size: 12px; opacity: 0.75; line-height: 1.35; }
+      .tvg { position: relative; }
+      .tvg-help, .tvg-shared { margin: 0 0 8px; font-size: 13px; opacity: 0.75; }
+      .tvg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
+      .tvg-thumb { position: relative; aspect-ratio: 1; border-radius: 6px; overflow: hidden; background: #e7e9ed; cursor: grab; outline-offset: 2px; }
+      .tvg-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+      .tvg-thumb:hover img { filter: brightness(1.08); }
+      .tvg-thumb:focus-visible { outline: 2px solid #1d5fd1; }
+      .tvg-thumb.dragging { opacity: 0.35; }
+      .tvg-thumb.before { box-shadow: -5px 0 0 -1px #1d5fd1; overflow: visible; }
+      .tvg-thumb.after { box-shadow: 5px 0 0 -1px #1d5fd1; overflow: visible; }
+      .tvg-thumb.captioned::after { content: "Aa"; position: absolute; right: 5px; bottom: 5px; padding: 0 4px; border-radius: 4px; background: rgb(0 0 0 / 0.55); color: #fff; font: 600 10px/16px system-ui, sans-serif; }
+      .tvg-num { position: absolute; left: 5px; top: 5px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: rgb(255 255 255 / 0.92); color: #111; font: 600 11px/20px system-ui, sans-serif; text-align: center; box-sizing: border-box; }
+      .tvg-noimg { display: grid; place-items: center; height: 100%; opacity: 0.5; }
+      .tvg-upload { margin-top: 10px; padding: 10px 12px; border: 1px solid #c9ced6; border-radius: 8px; background: #fff; font-size: 13px; }
+      .tvg-upload span { opacity: 0.7; margin-left: 6px; }
+      .tvg-bar { height: 6px; margin-top: 8px; border-radius: 3px; background: #e7e9ed; overflow: hidden; }
+      .tvg-bar i { display: block; height: 100%; background: #1d5fd1; transition: width 0.3s; }
+      .tvg-errors { margin-top: 10px; padding: 8px 12px; border-radius: 8px; background: #fdecea; color: #8a1c13; font-size: 13px; }
+      .tvg-errors p { margin: 4px 0; }
+      .tvg-drop { margin-top: 10px; padding: 16px; border: 2px dashed #c9ced6; border-radius: 10px; text-align: center; font-size: 13px; }
+      .tvg-drop p { margin: 10px auto 6px; max-width: 52ch; opacity: 0.8; line-height: 1.45; }
+      .tvg-dropping .tvg-drop { border-color: #1d5fd1; background: #f2f6fd; }
+      .tvg-add { padding: 8px 16px; border: 0; border-radius: 6px; background: #1d5fd1; color: #fff; font: 600 14px system-ui, sans-serif; cursor: pointer; }
+      .tvg-link { border: 0; background: none; color: #1d5fd1; font: inherit; text-decoration: underline; cursor: pointer; padding: 0; }
+      .tvg-strip { display: flex; flex-wrap: wrap; gap: 6px; }
+      .tvg-thumb.tvg-small { width: 56px; cursor: pointer; }
+      .tvg-small .tvg-num { min-width: 16px; height: 16px; font-size: 10px; line-height: 16px; left: 3px; top: 3px; }
+      .tvg-panel-back { position: fixed; inset: 0; z-index: 1000; background: rgb(0 0 0 / 0.25); }
+      .tvg-panel { position: absolute; top: 0; right: 0; bottom: 0; width: min(380px, 100vw); overflow-y: auto; padding: 16px 18px 24px; background: #fff; color: #111; box-shadow: -8px 0 24px rgb(0 0 0 / 0.18); display: flex; flex-direction: column; gap: 12px; font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+      .tvg-panel header { display: flex; align-items: baseline; gap: 6px; }
+      .tvg-panel header span { opacity: 0.6; }
+      .tvg-close { margin-left: auto; border: 0; background: none; font-size: 18px; cursor: pointer; color: inherit; }
+      .tvg-thumb.tvg-big { aspect-ratio: auto; height: 220px; cursor: default; background: #f1f2f4; }
+      .tvg-thumb.tvg-big img { object-fit: contain; }
+      .tvg-field { display: flex; flex-direction: column; gap: 4px; font-weight: 600; font-size: 13px; }
+      .tvg-field textarea { font: 400 14px/1.4 system-ui, sans-serif; padding: 6px 8px; border: 1px solid #c9ced6; border-radius: 6px; resize: vertical; }
+      .tvg-note { margin: 0; font-size: 12px; opacity: 0.65; }
+      .tvg-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
+      .tvg-actions button { padding: 7px 10px; border: 1px solid #c9ced6; border-radius: 6px; background: #fff; font: 500 13px system-ui, sans-serif; cursor: pointer; color: #111; }
+      .tvg-actions button:disabled { opacity: 0.4; cursor: default; }
+      .tvg-actions .tvg-danger { color: #b3261e; border-color: #e3b5b0; }
+      /* the English tab shows the pictures only as a small strip (layout and size are set in Bulgarian) */
+      .pane[data-locale="en"] section.field[data-typed-key-path$="<gallery>.layout"],
+      .pane[data-locale="en"] section.field[data-typed-key-path$="<gallery>.size"] { display: none !important; }
       #tv-version { display: block; padding: 10px 12px 4px; font-size: 12px; opacity: 0.6; width: fit-content; color: inherit; text-decoration: none; }
       #tv-version:hover { text-decoration: underline; }
       #tv-version:hover { opacity: 1; }

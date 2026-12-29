@@ -26,25 +26,56 @@
       {
         "type": "gallery",
         "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
-        "images": [
-          "/images/sestri-4.webp",
-          "/images/sestri-2.webp",
-          "/images/sestri-7.webp",
-          "/images/sestri-3.webp",
-          "/images/sestri-5.webp",
-          "/images/sestri-1.jpg",
-          "/images/sestri-6.webp",
-          "/images/sestri-9.webp",
-          "/images/sestri-10.webp",
-          "/images/sestri-16.webp",
-          "/images/sestri-8.webp",
-          "/images/sestri-11.webp",
-          "/images/sestri-13.webp",
-          "/images/sestri-14.webp",
-          "/images/sestri-15.webp",
-          "/images/sestri-12.webp"
+        "size": "medium",
+        "pictures": [
+          {
+            "image": "/images/sestri-4.webp"
+          },
+          {
+            "image": "/images/sestri-2.webp"
+          },
+          {
+            "image": "/images/sestri-7.webp"
+          },
+          {
+            "image": "/images/sestri-3.webp"
+          },
+          {
+            "image": "/images/sestri-5.webp"
+          },
+          {
+            "image": "/images/sestri-1.jpg"
+          },
+          {
+            "image": "/images/sestri-6.webp"
+          },
+          {
+            "image": "/images/sestri-9.webp"
+          },
+          {
+            "image": "/images/sestri-10.webp"
+          },
+          {
+            "image": "/images/sestri-16.webp"
+          },
+          {
+            "image": "/images/sestri-8.webp"
+          },
+          {
+            "image": "/images/sestri-11.webp"
+          },
+          {
+            "image": "/images/sestri-13.webp"
+          },
+          {
+            "image": "/images/sestri-14.webp"
+          },
+          {
+            "image": "/images/sestri-15.webp"
+          },
+          {
+            "image": "/images/sestri-12.webp"
+          }
         ]
       }
     ]
@@ -71,25 +102,56 @@
       {
         "type": "gallery",
         "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
-        "images": [
-          "/images/sestri-4.webp",
-          "/images/sestri-2.webp",
-          "/images/sestri-7.webp",
-          "/images/sestri-3.webp",
-          "/images/sestri-5.webp",
-          "/images/sestri-1.jpg",
-          "/images/sestri-6.webp",
-          "/images/sestri-9.webp",
-          "/images/sestri-10.webp",
-          "/images/sestri-16.webp",
-          "/images/sestri-8.webp",
-          "/images/sestri-11.webp",
-          "/images/sestri-13.webp",
-          "/images/sestri-14.webp",
-          "/images/sestri-15.webp",
-          "/images/sestri-12.webp"
+        "size": "medium",
+        "pictures": [
+          {
+            "image": "/images/sestri-4.webp"
+          },
+          {
+            "image": "/images/sestri-2.webp"
+          },
+          {
+            "image": "/images/sestri-7.webp"
+          },
+          {
+            "image": "/images/sestri-3.webp"
+          },
+          {
+            "image": "/images/sestri-5.webp"
+          },
+          {
+            "image": "/images/sestri-1.jpg"
+          },
+          {
+            "image": "/images/sestri-6.webp"
+          },
+          {
+            "image": "/images/sestri-9.webp"
+          },
+          {
+            "image": "/images/sestri-10.webp"
+          },
+          {
+            "image": "/images/sestri-16.webp"
+          },
+          {
+            "image": "/images/sestri-8.webp"
+          },
+          {
+            "image": "/images/sestri-11.webp"
+          },
+          {
+            "image": "/images/sestri-13.webp"
+          },
+          {
+            "image": "/images/sestri-14.webp"
+          },
+          {
+            "image": "/images/sestri-15.webp"
+          },
+          {
+            "image": "/images/sestri-12.webp"
+          }
         ]
       }
     ]

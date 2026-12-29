@@ -33,22 +33,47 @@
       {
         "type": "gallery",
         "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
-        "images": [
-          "/images/the-boy-cover.jpg",
-          "/images/the-boy-1.webp",
-          "/images/the-boy-2.webp",
-          "/images/the-boy-5.webp",
-          "/images/the-boy-3.webp",
-          "/images/the-boy-4.webp",
-          "/images/the-boy-6.webp",
-          "/images/the-boy-7.webp",
-          "/images/the-boy-8.webp",
-          "/images/the-boy-9.webp",
-          "/images/the-boy-10.webp",
-          "/images/the-boy-11.webp",
-          "/images/new-6a9a9630.webp"
+        "size": "medium",
+        "pictures": [
+          {
+            "image": "/images/the-boy-cover.jpg"
+          },
+          {
+            "image": "/images/the-boy-1.webp"
+          },
+          {
+            "image": "/images/the-boy-2.webp"
+          },
+          {
+            "image": "/images/the-boy-5.webp"
+          },
+          {
+            "image": "/images/the-boy-3.webp"
+          },
+          {
+            "image": "/images/the-boy-4.webp"
+          },
+          {
+            "image": "/images/the-boy-6.webp"
+          },
+          {
+            "image": "/images/the-boy-7.webp"
+          },
+          {
+            "image": "/images/the-boy-8.webp"
+          },
+          {
+            "image": "/images/the-boy-9.webp"
+          },
+          {
+            "image": "/images/the-boy-10.webp"
+          },
+          {
+            "image": "/images/the-boy-11.webp"
+          },
+          {
+            "image": "/images/new-6a9a9630.webp"
+          }
         ]
       }
     ]
@@ -82,22 +107,47 @@
       {
         "type": "gallery",
         "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
-        "images": [
-          "/images/the-boy-cover.jpg",
-          "/images/the-boy-1.webp",
-          "/images/the-boy-2.webp",
-          "/images/the-boy-5.webp",
-          "/images/the-boy-3.webp",
-          "/images/the-boy-4.webp",
-          "/images/the-boy-6.webp",
-          "/images/the-boy-7.webp",
-          "/images/the-boy-8.webp",
-          "/images/the-boy-9.webp",
-          "/images/the-boy-10.webp",
-          "/images/the-boy-11.webp",
-          "/images/new-6a9a9630.webp"
+        "size": "medium",
+        "pictures": [
+          {
+            "image": "/images/the-boy-cover.jpg"
+          },
+          {
+            "image": "/images/the-boy-1.webp"
+          },
+          {
+            "image": "/images/the-boy-2.webp"
+          },
+          {
+            "image": "/images/the-boy-5.webp"
+          },
+          {
+            "image": "/images/the-boy-3.webp"
+          },
+          {
+            "image": "/images/the-boy-4.webp"
+          },
+          {
+            "image": "/images/the-boy-6.webp"
+          },
+          {
+            "image": "/images/the-boy-7.webp"
+          },
+          {
+            "image": "/images/the-boy-8.webp"
+          },
+          {
+            "image": "/images/the-boy-9.webp"
+          },
+          {
+            "image": "/images/the-boy-10.webp"
+          },
+          {
+            "image": "/images/the-boy-11.webp"
+          },
+          {
+            "image": "/images/new-6a9a9630.webp"
+          }
         ]
       }
     ]

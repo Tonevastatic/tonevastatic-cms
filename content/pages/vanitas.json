@@ -16,15 +16,26 @@
       {
         "type": "gallery",
         "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
-        "images": [
-          "/images/vanitas-1.webp",
-          "/images/vanitas-2.webp",
-          "/images/vanitas-3.webp",
-          "/images/vanitas-4.webp",
-          "/images/vanitas-5.webp",
-          "/images/vanitas-6.webp"
+        "size": "medium",
+        "pictures": [
+          {
+            "image": "/images/vanitas-1.webp"
+          },
+          {
+            "image": "/images/vanitas-2.webp"
+          },
+          {
+            "image": "/images/vanitas-3.webp"
+          },
+          {
+            "image": "/images/vanitas-4.webp"
+          },
+          {
+            "image": "/images/vanitas-5.webp"
+          },
+          {
+            "image": "/images/vanitas-6.webp"
+          }
         ]
       }
     ]
@@ -41,15 +52,26 @@
       {
         "type": "gallery",
         "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
-        "images": [
-          "/images/vanitas-1.webp",
-          "/images/vanitas-2.webp",
-          "/images/vanitas-3.webp",
-          "/images/vanitas-4.webp",
-          "/images/vanitas-5.webp",
-          "/images/vanitas-6.webp"
+        "size": "medium",
+        "pictures": [
+          {
+            "image": "/images/vanitas-1.webp"
+          },
+          {
+            "image": "/images/vanitas-2.webp"
+          },
+          {
+            "image": "/images/vanitas-3.webp"
+          },
+          {
+            "image": "/images/vanitas-4.webp"
+          },
+          {
+            "image": "/images/vanitas-5.webp"
+          },
+          {
+            "image": "/images/vanitas-6.webp"
+          }
         ]
       }
     ]

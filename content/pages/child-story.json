@@ -33,18 +33,35 @@
       {
         "type": "gallery",
         "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
-        "images": [
-          "/images/child-1.webp",
-          "/images/child-2.webp",
-          "/images/child-3.webp",
-          "/images/child-4.webp",
-          "/images/child-5.webp",
-          "/images/child-6.webp",
-          "/images/child-7.webp",
-          "/images/child-8.webp",
-          "/images/child-9.webp"
+        "size": "medium",
+        "pictures": [
+          {
+            "image": "/images/child-1.webp"
+          },
+          {
+            "image": "/images/child-2.webp"
+          },
+          {
+            "image": "/images/child-3.webp"
+          },
+          {
+            "image": "/images/child-4.webp"
+          },
+          {
+            "image": "/images/child-5.webp"
+          },
+          {
+            "image": "/images/child-6.webp"
+          },
+          {
+            "image": "/images/child-7.webp"
+          },
+          {
+            "image": "/images/child-8.webp"
+          },
+          {
+            "image": "/images/child-9.webp"
+          }
         ]
       }
     ]
@@ -78,18 +95,35 @@
       {
         "type": "gallery",
         "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
-        "images": [
-          "/images/child-1.webp",
-          "/images/child-2.webp",
-          "/images/child-3.webp",
-          "/images/child-4.webp",
-          "/images/child-5.webp",
-          "/images/child-6.webp",
-          "/images/child-7.webp",
-          "/images/child-8.webp",
-          "/images/child-9.webp"
+        "size": "medium",
+        "pictures": [
+          {
+            "image": "/images/child-1.webp"
+          },
+          {
+            "image": "/images/child-2.webp"
+          },
+          {
+            "image": "/images/child-3.webp"
+          },
+          {
+            "image": "/images/child-4.webp"
+          },
+          {
+            "image": "/images/child-5.webp"
+          },
+          {
+            "image": "/images/child-6.webp"
+          },
+          {
+            "image": "/images/child-7.webp"
+          },
+          {
+            "image": "/images/child-8.webp"
+          },
+          {
+            "image": "/images/child-9.webp"
+          }
         ]
       }
     ]

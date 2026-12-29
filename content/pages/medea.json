@@ -26,14 +26,23 @@
       {
         "type": "gallery",
         "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
-        "images": [
-          "/images/medea-1.webp",
-          "/images/medea-2.webp",
-          "/images/medea-3.webp",
-          "/images/medea-4.webp",
-          "/images/medea-5.webp"
+        "size": "medium",
+        "pictures": [
+          {
+            "image": "/images/medea-1.webp"
+          },
+          {
+            "image": "/images/medea-2.webp"
+          },
+          {
+            "image": "/images/medea-3.webp"
+          },
+          {
+            "image": "/images/medea-4.webp"
+          },
+          {
+            "image": "/images/medea-5.webp"
+          }
         ]
       }
     ]
@@ -60,14 +69,23 @@
       {
         "type": "gallery",
         "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
-        "images": [
-          "/images/medea-1.webp",
-          "/images/medea-2.webp",
-          "/images/medea-3.webp",
-          "/images/medea-4.webp",
-          "/images/medea-5.webp"
+        "size": "medium",
+        "pictures": [
+          {
+            "image": "/images/medea-1.webp"
+          },
+          {
+            "image": "/images/medea-2.webp"
+          },
+          {
+            "image": "/images/medea-3.webp"
+          },
+          {
+            "image": "/images/medea-4.webp"
+          },
+          {
+            "image": "/images/medea-5.webp"
+          }
         ]
       }
     ]

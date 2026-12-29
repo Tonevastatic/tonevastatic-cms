@@ -31,18 +31,35 @@
       {
         "type": "gallery",
         "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
-        "images": [
-          "/images/personal-hell.jpg",
-          "/images/dscf3118.webp",
-          "/images/dscf3152.webp",
-          "/images/dscf3214.webp",
-          "/images/dscf3292.webp",
-          "/images/dscf4868.webp",
-          "/images/dscf4895.webp",
-          "/images/dscf4912.webp",
-          "/images/dscf4971.webp"
+        "size": "medium",
+        "pictures": [
+          {
+            "image": "/images/personal-hell.jpg"
+          },
+          {
+            "image": "/images/dscf3118.webp"
+          },
+          {
+            "image": "/images/dscf3152.webp"
+          },
+          {
+            "image": "/images/dscf3214.webp"
+          },
+          {
+            "image": "/images/dscf3292.webp"
+          },
+          {
+            "image": "/images/dscf4868.webp"
+          },
+          {
+            "image": "/images/dscf4895.webp"
+          },
+          {
+            "image": "/images/dscf4912.webp"
+          },
+          {
+            "image": "/images/dscf4971.webp"
+          }
         ]
       }
     ]
@@ -74,18 +91,35 @@
       {
         "type": "gallery",
         "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
-        "images": [
-          "/images/personal-hell.jpg",
-          "/images/dscf3118.webp",
-          "/images/dscf3152.webp",
-          "/images/dscf3214.webp",
-          "/images/dscf3292.webp",
-          "/images/dscf4868.webp",
-          "/images/dscf4895.webp",
-          "/images/dscf4912.webp",
-          "/images/dscf4971.webp"
+        "size": "medium",
+        "pictures": [
+          {
+            "image": "/images/personal-hell.jpg"
+          },
+          {
+            "image": "/images/dscf3118.webp"
+          },
+          {
+            "image": "/images/dscf3152.webp"
+          },
+          {
+            "image": "/images/dscf3214.webp"
+          },
+          {
+            "image": "/images/dscf3292.webp"
+          },
+          {
+            "image": "/images/dscf4868.webp"
+          },
+          {
+            "image": "/images/dscf4895.webp"
+          },
+          {
+            "image": "/images/dscf4912.webp"
+          },
+          {
+            "image": "/images/dscf4971.webp"
+          }
         ]
       }
     ]

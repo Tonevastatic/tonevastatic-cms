@@ -102,7 +102,9 @@ collections:
                     i18n: true
                     required: false
                     types: &column_types
-                      - { name: text, label: Text, fields: [ *text_field ] }
+                      # "paired" (invisible) makes the editor pair the column items: an item added in Bulgarian
+                      # appears in English at once, with its pictures and video links (texts stay empty)
+                      - { name: text, label: Text, fields: [ { name: paired, widget: hidden, default: true, i18n: sync }, *text_field ] }
                       - { name: image, label: Picture, fields: [ &picture_field { name: image, label: Picture, widget: image, i18n: sync, required: false }, &caption_field { name: caption, label: Caption (optional), widget: text, i18n: true, required: false }, &alt_field { name: alt, label: Picture description (for blind visitors and search engines), widget: string, i18n: true, required: false } ] }
                       - { name: video, label: Video, fields: [ &links_field { name: urls, label: "Links (YouTube, Vimeo or Facebook)", widget: list, i18n: sync, required: false, field: { name: url, label: Link, widget: string } } ] }
                   - name: right
@@ -114,11 +116,9 @@ collections:
               - name: gallery
                 label: Gallery
                 fields:
-                  - { name: images, label: Pictures, widget: image, multiple: true, i18n: sync, required: false, hint: Drag the pictures to reorder them. }
-                  - { name: layout, label: Layout, widget: select, i18n: sync, default: mosaic, options: [{ label: Mosaic, value: mosaic }, { label: Even grid, value: grid }, { label: One row, value: row }, { label: One under another (large), value: large }] }
-                  - { name: columns, label: Columns, widget: select, i18n: sync, default: 3, options: [{ label: "1", value: 1 }, { label: "2", value: 2 }, { label: "3", value: 3 }, { label: "4", value: 4 }] }
-                  - { name: place, label: Placement (when the pictures do not fill a row), widget: select, i18n: sync, default: left, options: [{ label: Left, value: left }, { label: Center, value: center }, { label: Right, value: right }] }
-                  - { name: square, label: Crop to squares (even grid only), widget: boolean, i18n: sync, default: false, required: false }
+                  - { name: layout, label: Layout, widget: tvlayout, i18n: sync, default: mosaic }
+                  - { name: size, label: Picture size, widget: select, i18n: sync, default: medium, hint: "How big the pictures are on the website: Small fits more in each row, Large fewer and bigger.", options: [{ label: Small, value: small }, { label: Medium, value: medium }, { label: Large, value: large }] }
+                  - { name: pictures, label: Pictures, widget: tvpictures, i18n: sync, required: false }
               - name: image
                 label: Picture
                 fields:

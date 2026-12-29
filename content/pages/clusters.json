@@ -33,12 +33,17 @@
       {
         "type": "gallery",
         "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
-        "images": [
-          "/images/clusters-1.jpg",
-          "/images/clusters-2.webp",
-          "/images/clusters-3.webp"
+        "size": "medium",
+        "pictures": [
+          {
+            "image": "/images/clusters-1.jpg"
+          },
+          {
+            "image": "/images/clusters-2.webp"
+          },
+          {
+            "image": "/images/clusters-3.webp"
+          }
         ]
       }
     ]
@@ -72,12 +77,17 @@
       {
         "type": "gallery",
         "layout": "mosaic",
-        "columns": 3,
-        "place": "left",
-        "images": [
-          "/images/clusters-1.jpg",
-          "/images/clusters-2.webp",
-          "/images/clusters-3.webp"
+        "size": "medium",
+        "pictures": [
+          {
+            "image": "/images/clusters-1.jpg"
+          },
+          {
+            "image": "/images/clusters-2.webp"
+          },
+          {
+            "image": "/images/clusters-3.webp"
+          }
         ]
       }
     ]
