@@ -266,11 +266,79 @@
             if (tab && tab.getAttribute('aria-selected') !== 'true') tab.click();
           }
         };
+        // Keep the same spot when switching language: find the field at the top of the shown
+        // language, and scroll the other language so the same field is at the same place.
+        const scrollerOf = (pane) => {
+          for (let e = pane?.querySelector('section.field'); e && e !== document.body; e = e.parentElement) {
+            const o = getComputedStyle(e).overflowY;
+            if (o === 'auto' || o === 'scroll') return e;
+          }
+          return null;
+        };
+        const topField = (pane, scroller) => {
+          const top = scroller.getBoundingClientRect().top;
+          let found = null;
+          for (const f of pane.querySelectorAll('section.field[data-key-path]')) {
+            const r = f.getBoundingClientRect();
+            if (r.height && r.top <= top + 4 && r.bottom > top + 4) found = f; // the deepest one on the top line
+          }
+          if (!found) return null;
+          const anchor = { path: found.dataset.keyPath, offset: found.getBoundingClientRect().top - top };
+          const m = anchor.path.match(/^(\w+)\.(\d+)/);
+          const item = m && blockItem(pane, m[1], +m[2]);
+          if (item) Object.assign(anchor, { list: m[1], index: +m[2], itemOffset: item.getBoundingClientRect().top - top });
+          return anchor;
+        };
+        // The box of block number "index" in a list (there even before its contents are drawn)
+        const blockItem = (pane, list, index) => {
+          const field = pane.querySelector(`section.field[data-key-path="${list}"]`);
+          if (!field) return null;
+          const items = [...field.querySelectorAll('.item[role="group"]')].filter((i) => i.closest('section.field') === field);
+          return items[index] || null;
+        };
         const chooseTab = (tab) => {
+          const fromPane = document.querySelector(`.pane[data-locale="${langTab === 'en' ? 'en' : 'bg'}"]`);
+          const fromScroller = scrollerOf(fromPane);
+          const anchor = langTab !== 'settings' && tab !== 'settings' && fromScroller ? topField(fromPane, fromScroller) : null;
+          const ratio = fromScroller ? fromScroller.scrollTop : 0;
           langTab = tab;
           fieldGroupTab(tab === 'settings' ? 'Settings' : 'Content');
           languageTabs();
+          if (tab === 'settings') return;
+          // The other language draws its blocks only as they come into view, so the field may not
+          // exist yet: scroll down step by step until it does, then line it up (twice, as blocks
+          // above it may still be drawing).
+          const toPane = document.querySelector(`.pane[data-locale="${tab}"]`);
+          let tries = 0;
+          let lined = 0;
+          let started = false;
+          const step = () => {
+            const toScroller = scrollerOf(toPane);
+            if (!toScroller) {
+              if (++tries < 40) setTimeout(step, 60); // still being drawn
+              return;
+            }
+            if (!started) {
+              started = true;
+              toScroller.scrollTop = ratio;
+            }
+            if (!anchor) return;
+            const top = toScroller.getBoundingClientRect().top;
+            const target = toPane.querySelector(`section.field[data-key-path="${CSS.escape(anchor.path)}"]`);
+            if (target) {
+              toScroller.scrollTop += target.getBoundingClientRect().top - top - anchor.offset;
+              if (++lined < 3) setTimeout(step, 120);
+              return;
+            }
+            // not drawn yet: bring its block into view, then try again
+            const item = anchor.list && blockItem(toPane, anchor.list, anchor.index);
+            if (item) toScroller.scrollTop += item.getBoundingClientRect().top - top - anchor.itemOffset;
+            if (++tries < 40) setTimeout(step, 80);
+          };
+          requestAnimationFrame(step);
         };
+
+        // The tabs sit in each language's own header (the bar that stays at the top while scrolling)
         const languageTabs = () => {
           const area = document.querySelector('.content-area');
           const hasEn = document.querySelector('.pane[data-locale="en"]');
@@ -283,26 +351,30 @@
           const hasSettings = Boolean(document.querySelector('[role="tablist"][aria-label="Field Groups"]'));
           if (!hasSettings && langTab === 'settings') langTab = 'bg';
           setAttr(area, 'data-tv-tab', langTab);
-          let bar = area.querySelector(':scope > .tv-lang-tabs');
-          if (!bar) {
-            bar = document.createElement('div');
-            bar.className = 'tv-lang-tabs';
-            bar.setAttribute('role', 'tablist');
-            bar.setAttribute('aria-label', 'Language and settings');
-            for (const [key, label] of [['bg', 'Bulgarian'], ['en', 'English'], ['settings', 'Settings']]) {
-              const b = document.createElement('button');
-              b.type = 'button';
-              b.setAttribute('role', 'tab');
-              b.dataset.tab = key;
-              b.textContent = label;
-              b.addEventListener('click', () => chooseTab(key));
-              bar.append(b);
+          for (const header of document.querySelectorAll('.pane[data-locale] > .inner > .header')) {
+            let bar = header.querySelector('.tv-lang-tabs');
+            if (!bar) {
+              bar = document.createElement('div');
+              bar.className = 'tv-lang-tabs';
+              bar.setAttribute('role', 'tablist');
+              bar.setAttribute('aria-label', 'Language and settings');
+              for (const [key, label] of [['bg', 'Bulgarian'], ['en', 'English'], ['settings', 'Settings']]) {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.setAttribute('role', 'tab');
+                b.dataset.tab = key;
+                b.textContent = label;
+                b.addEventListener('click', () => chooseTab(key));
+                bar.append(b);
+              }
+              const where = header.querySelector('[aria-label="Switch Locale"]');
+              if (where) where.before(bar); // where the language label was
+              else header.prepend(bar);
             }
-            area.prepend(bar);
-          }
-          for (const b of bar.children) {
-            setAttr(b, 'aria-selected', String(b.dataset.tab === langTab));
-            b.hidden = b.dataset.tab === 'settings' && !hasSettings;
+            for (const b of bar.children) {
+              setAttr(b, 'aria-selected', String(b.dataset.tab === langTab));
+              if (b.hidden !== (b.dataset.tab === 'settings' && !hasSettings)) b.hidden = !b.hidden;
+            }
           }
         };
 
@@ -372,11 +444,18 @@
       dialog.popup .combobox [role="listbox"]::-webkit-scrollbar { width: 12px; }
       dialog.popup .combobox [role="listbox"]::-webkit-scrollbar-thumb { background: #999; border-radius: 6px; border: 3px solid transparent; background-clip: padding-box; }
       /* Language tabs: Bulgarian | English | Settings */
-      .tv-lang-tabs { display: flex; gap: 4px; padding: 8px 16px 0; border-bottom: 1px solid rgba(127, 127, 127, 0.3); }
-      .tv-lang-tabs button { padding: 8px 18px; border: 0; border-bottom: 3px solid transparent; background: none; color: inherit; font: 600 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; cursor: pointer; opacity: 0.7; }
+      .tv-lang-tabs { display: flex; gap: 2px; align-self: stretch; }
+      .tv-lang-tabs button { padding: 6px 14px; border: 0; border-bottom: 3px solid transparent; background: none; color: inherit; font: 600 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; cursor: pointer; opacity: 0.7; }
       .tv-lang-tabs button[aria-selected="true"] { border-bottom-color: #1d5fd1; opacity: 1; }
       .tv-lang-tabs button:hover { opacity: 1; }
       .tv-lang-tabs button[hidden] { display: none; }
+      /* the tabs replace the language label; on Settings the English part below keeps its label */
+      [data-tv-tab] .pane .header [aria-label="Switch Locale"] { display: none !important; }
+      [data-tv-tab="settings"] .pane[data-locale="en"] .header [aria-label="Switch Locale"] { display: flex !important; }
+      [data-tv-tab="settings"] .pane[data-locale="en"] .header .tv-lang-tabs { display: none; }
+      /* no "7 blocks" / "1 link" counters at the top of lists */
+      .pane .toolbar.top > .label .summary { display: none !important; }
+      .pane .toolbar.top:has(> .label .summary):not(:has(button:not([hidden]))) { display: none !important; }
       .content-area[data-tv-tab] { display: flex !important; flex-direction: column !important; }
       .content-area[data-tv-tab] > .resizable-pane-group { flex: 1 1 auto; min-height: 0; }
       [data-tv-tab] [role="tablist"][aria-label="Field Groups"],
