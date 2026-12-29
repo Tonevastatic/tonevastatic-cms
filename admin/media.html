@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Media &amp; Storage · Ralitza Toneva</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <style>
+    :root { color-scheme: light dark; --line: rgba(127, 127, 127, 0.25); --soft: rgba(127, 127, 127, 0.08); --muted: rgba(127, 127, 127, 0.95); }
+    body { font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 1180px; margin: 2rem auto 4rem; padding: 0 1.25rem; }
+    a { color: #2f6fdf; }
+    nav { margin-bottom: 1.25rem; font-size: 0.95rem; }
+    h1 { font-size: 1.6rem; margin: 0 0 0.25rem; }
+    h2 { font-size: 1.15rem; margin: 2.25rem 0 0.75rem; }
+    .intro { margin: 0 0 1.5rem; color: var(--muted); }
+    .meters { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+    .meter { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; background: var(--soft); }
+    .meter h3 { margin: 0 0 2px; font-size: 1rem; }
+    .meter .what { margin: 0 0 10px; font-size: 0.82rem; color: var(--muted); }
+    .meter .num { font-size: 1.35rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+    .meter .num small { font-size: 0.85rem; font-weight: 400; color: var(--muted); }
+    .bar { position: relative; height: 10px; margin: 8px 0 6px; border-radius: 5px; background: rgba(127, 127, 127, 0.2); overflow: hidden; }
+    .bar i { position: absolute; inset: 0 auto 0 0; border-radius: 5px; background: #2e9d5b; }
+    .bar.warn i { background: #d99a1b; }
+    .bar.danger i { background: #c9372c; }
+    .meter .note { margin: 4px 0 0; font-size: 0.82rem; }
+    .stats { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 0 0 1rem; }
+    .stats div b { display: block; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+    .stats div span { font-size: 0.82rem; color: var(--muted); }
+    .tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 10px; }
+    .tools input, .tools select { font: inherit; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: inherit; }
+    .tools input { flex: 1 1 220px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th { text-align: left; font-weight: 600; font-size: 0.8rem; color: var(--muted); padding: 6px 8px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: Canvas; }
+    td { padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+    td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    th.n { text-align: right; }
+    td.thumb { width: 64px; }
+    td.thumb img { width: 56px; height: 56px; object-fit: cover; border-radius: 4px; display: block; background: var(--soft); }
+    td.name { word-break: break-all; }
+    .used { font-size: 0.82rem; }
+    .used a { text-decoration: none; }
+    .tag { display: inline-block; padding: 0 6px; margin-left: 4px; border-radius: 4px; font-size: 0.72rem; font-weight: 600; line-height: 18px; vertical-align: 1px; }
+    .tag.big { background: #f6e3a4; color: #5c4400; }
+    .tag.unused { background: rgba(127, 127, 127, 0.18); }
+    .tag.huge { background: #f6c9c4; color: #7a1b12; }
+    .status { padding: 14px 16px; border-radius: 8px; background: var(--soft); }
+    .error { background: #fdecea; color: #8a1c13; }
+    .muted { color: var(--muted); font-size: 0.85rem; }
+    .videos li { margin: 2px 0; }
+    .stack { display: flex; height: 12px; margin: 8px 0 10px; border-radius: 6px; overflow: hidden; background: rgba(127, 127, 127, 0.2); }
+    .stack i { display: block; min-width: 2px; }
+    table.parts { font-size: 0.85rem; }
+    table.parts td { padding: 3px 6px; border-bottom: 0; }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 8px; vertical-align: -1px; }
+  </style>
+</head>
+<body>
+  <nav><a href="./">← Editor</a></nav>
+  <h1>Media &amp; Storage</h1>
+  <p class="intro">Every picture uploaded to the site, how much space it takes, and how close the site is to GitHub's limits.</p>
+  <div id="app"><p class="status">Reading the site's files from GitHub…</p></div>
+
+  <script>
+    const OWNER = 'Tonevastatic';
+    const CMS = 'tonevastatic-cms'; // the editor's repository: originals and content
+    const LIVE = 'tonevastatic'; // the live website's repository: the built site
+    const GB = 1024 ** 3;
+    // GitHub's limits (docs.github.com, "About large files on GitHub" and "GitHub Pages limits"):
+    // repositories ideally under 1 GB (5 GB strongly recommended), files over 100 MB are refused,
+    // a published GitHub Pages site may be no larger than 1 GB.
+    const LIMITS = { repo: 1 * GB, repoStrong: 5 * GB, pages: 1 * GB, file: 100 * 1024 ** 2 };
+    const BIG = 5 * 1024 ** 2; // pictures over 5 MB are flagged: they are larger than the site needs
+
+    const token = (() => { try { return JSON.parse(localStorage.getItem('sveltia-cms.user') || '{}').token; } catch { return null; } })();
+    const headers = token ? { Authorization: `Bearer ${token}` } : {};
+    const app = document.getElementById('app');
+    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const size = (b) => (b >= GB ? `${(b / GB).toFixed(2)} GB` : b >= 1024 ** 2 ? `${(b / 1024 ** 2).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`);
+
+    const rest = async (path) => {
+      const r = await fetch(`https://api.github.com/${path}`, { headers, cache: 'no-store' });
+      if (!r.ok) throw new Error(`GitHub answered ${r.status} for ${path}`);
+      return r.json();
+    };
+    const graphql = async (query) => {
+      const r = await fetch('https://api.github.com/graphql', { method: 'POST', headers: { ...headers, 'Content-Type': 'application/json' }, body: JSON.stringify({ query }) });
+      const j = await r.json();
+      if (!r.ok || j.errors) throw new Error((j.errors && j.errors[0].message) || `GitHub answered ${r.status}`);
+      return j.data;
+    };
+    const folder = (repo, path, withText) => `${path.replace(/\W/g, '_')}: repository(owner: "${OWNER}", name: "${repo}") { object(expression: "main:${path}") { ... on Tree { entries { name type object { ... on Blob { byteSize ${withText ? 'text' : ''} } } } } } }`;
+
+    const meter = (title, what, used, limit, note) => {
+      const pct = Math.min(100, (used / limit) * 100);
+      const cls = pct >= 85 ? 'danger' : pct >= 60 ? 'warn' : '';
+      return `<div class="meter"><h3>${title}</h3><p class="what">${what}</p>
+        <div class="num">${size(used)} <small>of ${size(limit)} · ${pct < 1 ? '<1' : Math.round(pct)}%</small></div>
+        <div class="bar ${cls}"><i style="width:${Math.max(pct, 0.6)}%"></i></div>
+        <p class="note">${note}</p></div>`;
+    };
+
+    async function main() {
+      if (!token) {
+        app.innerHTML = '<p class="status error">Sign in to the editor first, then open this page again from the editor.</p>';
+        return;
+      }
+      const [cmsRepo, liveRepo, liveTree, cmsTree, data] = await Promise.all([
+        rest(`repos/${OWNER}/${CMS}`),
+        rest(`repos/${OWNER}/${LIVE}`),
+        rest(`repos/${OWNER}/${LIVE}/git/trees/HEAD?recursive=1`).catch(() => null),
+        rest(`repos/${OWNER}/${CMS}/git/trees/HEAD?recursive=1`).catch(() => null),
+        graphql(`{ ${folder(CMS, 'images')} ${folder(CMS, 'content/pages', true)} ${folder(CMS, 'content/sections', true)} ${folder(CMS, 'content/settings', true)} }`),
+      ]);
+
+      // pictures: the originals in images/
+      const files = (data.images.object?.entries || []).filter((e) => e.type === 'blob').map((e) => ({ name: e.name, bytes: e.object.byteSize }));
+      const isVideo = (n) => /\.(mp4|mov|webm|m4v|avi|mkv)$/i.test(n);
+      const pictures = files.filter((f) => !isVideo(f.name));
+      const videoFiles = files.filter((f) => isVideo(f.name));
+
+      // where each picture is used, and the video links
+      const docs = [];
+      for (const key of ['content_pages', 'content_sections', 'content_settings']) {
+        for (const e of data[key].object?.entries || []) {
+          if (!e.object?.text) continue;
+          let d; try { d = JSON.parse(e.object.text); } catch { continue; }
+          const slug = e.name.replace(/\.json$/, '');
+          const kind = key.split('_')[1];
+          const title = d.bg?.title || d.title || d.name_bg || slug;
+          const href = kind === 'settings' ? `./#/collections/${slug}` : `./#/collections/${kind}/entries/${slug}`;
+          docs.push({ text: e.object.text, title, href, kind, d });
+        }
+      }
+      for (const p of pictures) {
+        p.path = `/images/${p.name}`;
+        p.usedOn = docs.filter((x) => x.text.includes(`"${p.path}"`));
+      }
+      const videoLinks = [];
+      const walk = (v, doc) => {
+        if (Array.isArray(v)) v.forEach((x) => walk(x, doc));
+        else if (v && typeof v === 'object') {
+          if (v.type === 'video' && Array.isArray(v.urls)) for (const u of v.urls) if (u && !videoLinks.some((x) => x.url === u)) videoLinks.push({ url: u, doc });
+          Object.values(v).forEach((x) => walk(x, doc));
+        }
+      };
+      docs.filter((x) => x.kind === 'pages').forEach((doc) => walk(doc.d.bg || {}, doc));
+
+      // the copies the website makes of each picture (in the live site's images/)
+      const liveFiles = liveTree ? liveTree.tree.filter((t) => t.type === 'blob') : [];
+      const liveSize = liveFiles.reduce((t, f) => t + f.size, 0);
+      for (const p of pictures) {
+        const stem = p.name.replace(/\.[^.]+$/, '');
+        const copies = liveFiles.filter((f) => f.path.startsWith(`images/${stem}-`) && /^-\d+\.\w+$/.test(f.path.slice(`images/${stem}`.length)) || f.path === `images/${p.name}`);
+        p.site = copies.reduce((t, f) => t + f.size, 0);
+      }
+      const total = pictures.reduce((t, p) => t + p.bytes, 0);
+      const unused = pictures.filter((p) => !p.usedOn.length);
+      const unusedBytes = unused.reduce((t, p) => t + p.bytes, 0);
+      const big = pictures.filter((p) => p.bytes > BIG);
+
+      const cmsBytes = cmsRepo.size * 1024; // GitHub gives KB, history included
+
+      // what the current files are made of
+      const kinds = [
+        ['Pictures', '#3b7dd8'], ['Videos', '#8e5bd1'], ['Page texts', '#2e9d5b'], ['Code', '#d99a1b'], ['Fonts', '#c9372c'], ['Other', '#9aa3ad'],
+      ];
+      const kindOf = (path, live) => {
+        if (/\.(mp4|mov|webm|m4v|avi|mkv)$/i.test(path)) return 'Videos';
+        if (/\.(jpe?g|png|gif|webp|avif|svg|heic|ico)$/i.test(path) && !/^assets\//.test(path)) return 'Pictures';
+        if (/\.(woff2?|ttf|otf|eot)$/i.test(path)) return 'Fonts';
+        if (live ? /\.html$/i.test(path) && !/^admin\//.test(path) : /^content\//.test(path)) return 'Page texts';
+        if (/\.(js|mjs|css|ya?ml|json|html|md|sh|txt)$/i.test(path) || /^\.(github|nojekyll|gitignore)/.test(path)) return 'Code';
+        return 'Other';
+      };
+      const breakdown = (tree, live) => {
+        const sums = Object.fromEntries(kinds.map(([k]) => [k, { bytes: 0, files: 0 }]));
+        for (const f of tree ? tree.tree.filter((t) => t.type === 'blob') : []) {
+          const k = kindOf(f.path, live);
+          sums[k].bytes += f.size;
+          sums[k].files += 1;
+        }
+        return sums;
+      };
+      const parts = (title, what, sums) => {
+        const all = Object.values(sums).reduce((t, x) => t + x.bytes, 0) || 1;
+        const shown = kinds.filter(([k]) => sums[k].files);
+        return `<div class="meter"><h3>${title}</h3><p class="what">${what}</p>
+          <div class="num">${size(all)} <small>in ${Object.values(sums).reduce((t, x) => t + x.files, 0)} files</small></div>
+          <div class="stack">${shown.map(([k, c]) => `<i style="width:${(sums[k].bytes / all) * 100}%;background:${c}" title="${k}"></i>`).join('')}</div>
+          <table class="parts">${shown.map(([k, c]) => `<tr><td><span class="dot" style="background:${c}"></span>${k}</td><td class="n">${sums[k].files} files</td><td class="n">${size(sums[k].bytes)}</td><td class="n">${sums[k].bytes / all < 0.01 ? '<1' : Math.round((sums[k].bytes / all) * 100)}%</td></tr>`).join('')}</table></div>`;
+      };
+      const liveBytes = liveRepo.size * 1024;
+
+      app.innerHTML = `
+        <div class="meters">
+          ${meter('The published website', 'Everything visitors download from the live site: pages and the website copies of every picture.', liveSize, LIMITS.pages,
+            'GitHub Pages refuses to publish a site larger than 1 GB. This is the limit that matters most.')}
+          ${meter('Editor repository', 'Your original pictures and the page texts, with every earlier version (the history).', cmsBytes, LIMITS.repo,
+            `GitHub recommends under 1 GB, and strongly under 5 GB. Includes deleted pictures, which stay in the history.`)}
+          ${meter('Live site repository', 'The published website with every earlier version, including the old WordPress site.', liveBytes, LIMITS.repo,
+            'GitHub recommends under 1 GB for a GitHub Pages repository.')}
+        </div>
+
+        <h2>Overview: what takes the space</h2>
+        <div class="meters">
+          ${parts('Editor repository, current files', 'Original pictures, page texts, and the code that builds the site and the editor. Earlier versions are not counted here.', breakdown(cmsTree, false))}
+          ${parts('The published website', 'What visitors download: web copies of the pictures, the pages in both languages, code and fonts.', breakdown(liveTree, true))}
+        </div>
+        <p class="muted">Code: the site's building code, its look (CSS), the editor and its settings. Videos are links to YouTube, Vimeo or Facebook and take no space.</p>
+
+        <h2>Pictures</h2>
+        <div class="stats">
+          <div><b>${pictures.length}</b><span>pictures</span></div>
+          <div><b>${size(total)}</b><span>originals in total</span></div>
+          <div><b>${size(pictures.reduce((t, p) => t + p.site, 0))}</b><span>their copies on the website</span></div>
+          <div><b>${size(total / Math.max(1, pictures.length))}</b><span>average original</span></div>
+          <div><b>${unused.length}</b><span>not used on any page${unused.length ? ` (${size(unusedBytes)})` : ''}</span></div>
+          <div><b>${big.length}</b><span>over ${size(BIG)}</span></div>
+        </div>
+        <p class="muted">The site makes smaller copies of every picture (300 to 2048 px wide) for visitors. A single file can be at most 100 MB; the editor makes new photos smaller than 2560 px before uploading.</p>
+        <div class="tools">
+          <input id="q" type="search" placeholder="Find a picture or page…" aria-label="Find a picture or page">
+          <select id="sort" aria-label="Order">
+            <option value="size">Largest first</option>
+            <option value="name">By name</option>
+            <option value="unused">Not used first</option>
+          </select>
+        </div>
+        <table>
+          <thead><tr><th></th><th>File</th><th class="n">Original</th><th class="n">On the website</th><th>Used on</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+
+        <h2>Videos</h2>
+        <p>${videoFiles.length ? `${videoFiles.length} video files, ${size(videoFiles.reduce((t, f) => t + f.bytes, 0))}: ${videoFiles.map((f) => esc(f.name)).join(', ')}.` : 'No video files are stored on the site: every video is a YouTube, Vimeo or Facebook link, so videos take no space here.'}</p>
+        <details><summary>${videoLinks.length} video links</summary>
+          <ul class="videos">${videoLinks.map((v) => `<li><a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.url)}</a> · <a href="${v.doc.href}">${esc(v.doc.title)}</a></li>`).join('')}</ul>
+        </details>
+        <p class="muted" style="margin-top:2rem">Read from GitHub just now. ${liveTree ? '' : 'The live site could not be read, so its sizes are missing.'}</p>`;
+
+      const rows = document.getElementById('rows');
+      const q = document.getElementById('q');
+      const sortBy = document.getElementById('sort');
+      const thumb = (p) => {
+        const m = p.name.match(/^(.+)\.([a-z0-9]+)$/i);
+        const ext = m ? m[2].toLowerCase() : '';
+        const out = ext === 'png' || ext === 'gif' ? 'webp' : ext === 'jpeg' ? 'jpg' : ext;
+        return m ? `../images/${m[1]}-300.${out}` : '';
+      };
+      const draw = () => {
+        const term = q.value.trim().toLowerCase();
+        let list = pictures.filter((p) => !term || p.name.toLowerCase().includes(term) || p.usedOn.some((d) => d.title.toLowerCase().includes(term)));
+        list = list.slice().sort(sortBy.value === 'name' ? (a, b) => a.name.localeCompare(b.name)
+          : sortBy.value === 'unused' ? (a, b) => (a.usedOn.length ? 1 : 0) - (b.usedOn.length ? 1 : 0) || b.bytes - a.bytes
+          : (a, b) => b.bytes - a.bytes);
+        rows.innerHTML = list.map((p) => `<tr>
+          <td class="thumb"><a href="../images/${encodeURIComponent(p.name)}" target="_blank" rel="noopener"><img src="${thumb(p)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='../images/${encodeURIComponent(p.name)}'"></a></td>
+          <td class="name">${esc(p.name)}${p.bytes > LIMITS.file * 0.5 ? '<span class="tag huge">near the 100 MB limit</span>' : p.bytes > BIG ? '<span class="tag big">large</span>' : ''}${p.usedOn.length ? '' : '<span class="tag unused">not used</span>'}</td>
+          <td class="n">${size(p.bytes)}</td>
+          <td class="n">${p.site ? size(p.site) : '–'}</td>
+          <td class="used">${p.usedOn.map((d) => `<a href="${d.href}">${esc(d.title)}</a>`).join(', ') || '<span class="muted">nowhere</span>'}</td>
+        </tr>`).join('') || '<tr><td colspan="5" class="muted">No pictures match.</td></tr>';
+      };
+      q.addEventListener('input', draw);
+      sortBy.addEventListener('change', draw);
+      draw();
+    }
+    main().catch((e) => { app.innerHTML = `<p class="status error">Could not read the site's files: ${esc(e.message)}</p>`; });
+  </script>
+</body>
+</html>
