@@ -12,22 +12,18 @@
       },
       {
         "type": "gallery",
-        "layout": "rows",
-        "size": "large",
-        "pictures": [
-          {
-            "image": "/images/11s_1.webp"
-          },
-          {
-            "image": "/images/10s_1.webp"
-          },
-          {
-            "image": "/images/14s_1.webp"
-          },
-          {
-            "image": "/images/15s_1.webp"
-          }
-        ]
+        "size": "medium",
+        "layout": "row",
+        "pictures": "",
+        "place": "left",
+        "columns": 1,
+        "images": [
+          "/images/11s_1.webp",
+          "/images/10s_1.webp",
+          "/images/14s_1.webp",
+          "/images/15s_1.webp"
+        ],
+        "square": false
       },
       {
         "type": "text",
@@ -40,6 +36,7 @@
         "left": [
           {
             "type": "text",
+            "paired": true,
             "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec nisl diam, gravida non laoreet ac, pulvinar vel nisi. Suspendisse tincidunt, nulla et varius venenatis, odio ante dapibus massa, vel feugiat risus orci et neque. Suspendisse in porta augue. Praesent vehicula est turpis, in pharetra ante rhoncus eget. Quisque maximus quam a dapibus rhoncus. Aliquam a nisl dapibus, ultrices odio non, tempor nunc. Phasellus placerat neque mi, ut eleifend nulla feugiat vitae. Morbi molestie tellus ut dictum vulputate. Sed tempus cursus aliquet. Duis congue metus non arcu egestas, vitae lacinia enim interdum. Morbi porttitor arcu eget mattis egestas. Morbi sagittis tortor ex, sit amet vehicula metus mattis id. Nam quis lobortis leo. Nullam vel tristique urna. Nullam nisl dolor, vestibulum sit amet luctus in, sodales quis felis. Sed fermentum eget ex eget porttitor</p>",
             "style": "normal"
           }
@@ -51,12 +48,14 @@
         "left": [
           {
             "type": "text",
+            "paired": true,
             "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec nisl diam, gravida non laoreet ac, pulvinar vel nisi. Suspendisse tincidunt, nulla et varius venenatis, odio ante dapibus massa, vel feugiat risus orci et neque. Suspendisse in porta augue. Praesent vehicula est turpis, in pharetra ante rhoncus eget. Quisque maximus quam a dapibus rhoncus. Aliquam a nisl dapibus, ultrices odio non, tempor nunc. Phasellus placerat neque mi, ut eleifend nulla feugiat vitae. Morbi molestie tellus ut dictum vulputate. Sed tempus cursus aliquet. Duis congue metus non arcu egestas, vitae lacinia enim interdum. Morbi porttitor arcu eget mattis egestas. Morbi sagittis tortor ex, sit amet vehicula metus mattis id. Nam quis lobortis leo. Nullam vel tristique urna. Nullam nisl dolor, vestibulum sit amet luctus in, sodales quis felis. Sed fermentum eget ex eget porttitor</p>"
           }
         ],
         "right": [
           {
             "type": "text",
+            "paired": true,
             "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec nisl diam, gravida non laoreet ac, pulvinar vel nisi. Suspendisse tincidunt, nulla et varius venenatis, odio ante dapibus massa, vel feugiat risus orci et neque. Suspendisse in porta augue. Praesent vehicula est turpis, in pharetra ante rhoncus eget. Quisque maximus quam a dapibus rhoncus. Aliquam a nisl dapibus, ultrices odio non, tempor nunc. Phasellus placerat neque mi, ut eleifend nulla feugiat vitae. Morbi molestie tellus ut dictum vulputate. Sed tempus cursus aliquet. Duis congue metus non arcu egestas, vitae lacinia enim interdum. Morbi porttitor arcu eget mattis egestas. Morbi sagittis tortor ex, sit amet vehicula metus mattis id. Nam quis lobortis leo. Nullam vel tristique urna. Nullam nisl dolor, vestibulum sit amet luctus in, sodales quis felis. Sed fermentum eget ex eget porttitor</p>"
           }
         ]
@@ -66,31 +65,48 @@
         "left": [
           {
             "type": "text",
+            "paired": true,
             "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec nisl diam, gravida non laoreet ac, pulvinar vel nisi. Suspendisse tincidunt, nulla et varius venenatis, odio ante dapibus massa, vel feugiat risus orci et neque. Suspendisse in porta augue. Praesent vehicula est turpis, in pharetra ante rhoncus eget. Quisque maximus quam a dapibus rhoncus. Aliquam a nisl dapibus, ultrices odio non, tempor nunc. Phasellus placerat neque mi, ut eleifend nulla feugiat vitae. Morbi molestie tellus ut dictum vulputate. Sed tempus cursus aliquet. Duis congue metus non arcu egestas, vitae lacinia enim interdum. Morbi porttitor arcu eget mattis egestas. Morbi sagittis tortor ex, sit amet vehicula metus mattis id. Nam quis lobortis leo. Nullam vel tristique urna. Nullam nisl dolor, vestibulum sit amet luctus in, sodales quis felis. Sed fermentum eget ex eget porttitor</p>"
           },
           {
             "type": "text",
+            "paired": true,
             "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec nisl diam, gravida non laoreet ac, pulvinar vel nisi. Suspendisse tincidunt, nulla et varius venenatis, odio ante dapibus massa, vel feugiat risus orci et neque. Suspendisse in porta augue. Praesent vehicula est turpis, in pharetra ante rhoncus eget. Quisque maximus quam a dapibus rhoncus. Aliquam a nisl dapibus, ultrices odio non, tempor nunc. Phasellus placerat neque mi, ut eleifend nulla feugiat vitae. Morbi molestie tellus ut dictum vulputate. Sed tempus cursus aliquet. Duis congue metus non arcu egestas, vitae lacinia enim interdum. Morbi porttitor arcu eget mattis egestas. Morbi sagittis tortor ex, sit amet vehicula metus mattis id. Nam quis lobortis leo. Nullam vel tristique urna. Nullam nisl dolor, vestibulum sit amet luctus in, sodales quis felis. Sed fermentum eget ex eget porttitor</p>"
           }
         ],
         "right": [
           {
             "type": "text",
+            "paired": true,
             "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec nisl diam, gravida non laoreet ac, pulvinar vel nisi. Suspendisse tincidunt, nulla et varius venenatis, odio ante dapibus massa, vel feugiat risus orci et neque. Suspendisse in porta augue. Praesent vehicula est turpis, in pharetra ante rhoncus eget. Quisque maximus quam a dapibus rhoncus. Aliquam a nisl dapibus, ultrices odio non, tempor nunc. Phasellus placerat neque mi, ut eleifend nulla feugiat vitae. Morbi molestie tellus ut dictum vulputate. Sed tempus cursus aliquet. Duis congue metus non arcu egestas, vitae lacinia enim interdum. Morbi porttitor arcu eget mattis egestas. Morbi sagittis tortor ex, sit amet vehicula metus mattis id. Nam quis lobortis leo. Nullam vel tristique urna. Nullam nisl dolor, vestibulum sit amet luctus in, sodales quis felis. Sed fermentum eget ex eget porttitor</p>"
           },
           {
             "type": "text",
+            "paired": true,
             "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec nisl diam, gravida non laoreet ac, pulvinar vel nisi. Suspendisse tincidunt, nulla et varius venenatis, odio ante dapibus massa, vel feugiat risus orci et neque. Suspendisse in porta augue. Praesent vehicula est turpis, in pharetra ante rhoncus eget. Quisque maximus quam a dapibus rhoncus. Aliquam a nisl dapibus, ultrices odio non, tempor nunc. Phasellus placerat neque mi, ut eleifend nulla feugiat vitae. Morbi molestie tellus ut dictum vulputate. Sed tempus cursus aliquet. Duis congue metus non arcu egestas, vitae lacinia enim interdum. Morbi porttitor arcu eget mattis egestas. Morbi sagittis tortor ex, sit amet vehicula metus mattis id. Nam quis lobortis leo. Nullam vel tristique urna. Nullam nisl dolor, vestibulum sit amet luctus in, sodales quis felis. Sed fermentum eget ex eget porttitor</p>"
           },
           {
             "type": "text",
+            "paired": true,
             "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec nisl diam, gravida non laoreet ac, pulvinar vel nisi. Suspendisse tincidunt, nulla et varius venenatis, odio ante dapibus massa, vel feugiat risus orci et neque. Suspendisse in porta augue. Praesent vehicula est turpis, in pharetra ante rhoncus eget. Quisque maximus quam a dapibus rhoncus. Aliquam a nisl dapibus, ultrices odio non, tempor nunc. Phasellus placerat neque mi, ut eleifend nulla feugiat vitae. Morbi molestie tellus ut dictum vulputate. Sed tempus cursus aliquet. Duis congue metus non arcu egestas, vitae lacinia enim interdum. Morbi porttitor arcu eget mattis egestas. Morbi sagittis tortor ex, sit amet vehicula metus mattis id. Nam quis lobortis leo. Nullam vel tristique urna. Nullam nisl dolor, vestibulum sit amet luctus in, sodales quis felis. Sed fermentum eget ex eget porttitor</p>"
           }
         ]
       },
       {
         "type": "columns",
-        "left": [],
+        "left": [
+          {
+            "type": "text",
+            "paired": true,
+            "text": ""
+          },
+          {
+            "type": "image",
+            "image": "",
+            "caption": "",
+            "alt": ""
+          }
+        ],
         "right": []
       },
       {
@@ -112,24 +128,24 @@
       {
         "type": "image",
         "size": "large",
-        "place": "center",
         "image": "/images/11s_1.webp",
+        "place": "center",
         "caption": "",
         "alt": ""
       },
       {
         "type": "image",
         "size": "medium",
-        "place": "center",
         "image": "/images/11s_1.webp",
+        "place": "center",
         "caption": "",
         "alt": ""
       },
       {
         "type": "image",
         "size": "small",
-        "place": "center",
         "image": "/images/11s_1.webp",
+        "place": "center",
         "caption": "",
         "alt": ""
       }
@@ -154,22 +170,18 @@
       },
       {
         "type": "gallery",
-        "layout": "rows",
-        "size": "large",
-        "pictures": [
-          {
-            "image": "/images/11s_1.webp"
-          },
-          {
-            "image": "/images/10s_1.webp"
-          },
-          {
-            "image": "/images/14s_1.webp"
-          },
-          {
-            "image": "/images/15s_1.webp"
-          }
-        ]
+        "size": "medium",
+        "layout": "row",
+        "pictures": "",
+        "place": "left",
+        "columns": 1,
+        "images": [
+          "/images/11s_1.webp",
+          "/images/10s_1.webp",
+          "/images/14s_1.webp",
+          "/images/15s_1.webp"
+        ],
+        "square": false
       },
       {
         "type": "text",
@@ -182,6 +194,7 @@
         "left": [
           {
             "type": "text",
+            "paired": true,
             "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec nisl diam, gravida non laoreet ac, pulvinar vel nisi. Suspendisse tincidunt, nulla et varius venenatis, odio ante dapibus massa, vel feugiat risus orci et neque. Suspendisse in porta augue. Praesent vehicula est turpis, in pharetra ante rhoncus eget. Quisque maximus quam a dapibus rhoncus. Aliquam a nisl dapibus, ultrices odio non, tempor nunc. Phasellus placerat neque mi, ut eleifend nulla feugiat vitae. Morbi molestie tellus ut dictum vulputate. Sed tempus cursus aliquet. Duis congue metus non arcu egestas, vitae lacinia enim interdum. Morbi porttitor arcu eget mattis egestas. Morbi sagittis tortor ex, sit amet vehicula metus mattis id. Nam quis lobortis leo. Nullam vel tristique urna. Nullam nisl dolor, vestibulum sit amet luctus in, sodales quis felis. Sed fermentum eget ex eget porttitor</p>",
             "style": "normal"
           }
@@ -193,12 +206,14 @@
         "left": [
           {
             "type": "text",
+            "paired": true,
             "text": ""
           }
         ],
         "right": [
           {
             "type": "text",
+            "paired": true,
             "text": ""
           }
         ]
@@ -208,31 +223,48 @@
         "left": [
           {
             "type": "text",
+            "paired": true,
             "text": ""
           },
           {
             "type": "text",
+            "paired": true,
             "text": ""
           }
         ],
         "right": [
           {
             "type": "text",
+            "paired": true,
             "text": ""
           },
           {
             "type": "text",
+            "paired": true,
             "text": ""
           },
           {
             "type": "text",
+            "paired": true,
             "text": ""
           }
         ]
       },
       {
         "type": "columns",
-        "left": [],
+        "left": [
+          {
+            "type": "text",
+            "paired": true,
+            "text": ""
+          },
+          {
+            "type": "image",
+            "image": "",
+            "caption": "",
+            "alt": ""
+          }
+        ],
         "right": []
       },
       {
@@ -254,24 +286,24 @@
       {
         "type": "image",
         "size": "large",
-        "place": "center",
         "image": "/images/11s_1.webp",
+        "place": "center",
         "caption": "",
         "alt": ""
       },
       {
         "type": "image",
         "size": "medium",
-        "place": "center",
         "image": "/images/11s_1.webp",
+        "place": "center",
         "caption": "",
         "alt": ""
       },
       {
         "type": "image",
         "size": "small",
-        "place": "center",
         "image": "/images/11s_1.webp",
+        "place": "center",
         "caption": "",
         "alt": ""
       }
