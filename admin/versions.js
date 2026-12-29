@@ -2,6 +2,11 @@
 // with the newest version's changes on hover) and by versions.html (the full list).
 // Each change to the editor gets the next version: add it at the top, one sentence per change.
 window.EDITOR_VERSIONS = [
+  { number: '4.5', date: '29 December 2026', changes: [
+    'The Home Page\'s Featured page no longer has an Add Page button: pages are created only in the Pages list.',
+    'On the website, very long web addresses in a text wrap onto the next line instead of running off a phone screen.',
+    'The Publish page says that orphaned sections are left out, like drafts.',
+  ] },
   { number: '4.4', date: '29 December 2026', changes: [
     'The line with the message of the last save, at the bottom of every page of the website, is gone, together with its setting in Footer.',
   ] },

@@ -690,7 +690,8 @@
       [data-tv-sections] > span[data-tv-child="true"]::before { content: "↳"; margin-right: 6px; opacity: 0.45; }
       /* sections are added and changed only in the Sections list, not from a page or section */
       section.field[data-key-path="section"] button[aria-haspopup="dialog"],
-      section.field[data-key-path="parent"] button[aria-haspopup="dialog"] { display: none !important; }
+      section.field[data-key-path="parent"] button[aria-haspopup="dialog"],
+      section.field[data-key-path="featured"] button[aria-haspopup="dialog"] { display: none !important; }
       [data-tv-sections] > span[data-tv-off="hidden"] label::after { content: " · hidden"; opacity: 0.6; font-style: italic; }
       [data-tv-sections] > span[data-tv-off="orphaned"] label::after { content: " · orphaned"; opacity: 0.6; font-style: italic; }
       [data-tv-sections] > span[data-tv-hide] { display: none !important; }

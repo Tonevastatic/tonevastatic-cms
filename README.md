@@ -7,33 +7,44 @@ Two websites come from here:
   a banner at the top of every page.
 - **Live site** (https://tonevastatic.github.io/tonevastatic/, repository
   Tonevastatic/tonevastatic): changes only when **Publish to live site** is
-  clicked in the editor. Drafts and hidden sections are left out.
+  clicked in the editor. Drafts, hidden sections and orphaned sections are left out.
+  Publish replaces everything in the live repository with a fresh build, so this
+  repository is the only source of truth: never edit the live repository by hand.
 
 The editor is at **/admin/** (Sveltia CMS). Every save is a commit here.
 
 | Folder | What it holds |
 |---|---|
 | `content/pages/` | one file per page, Bulgarian and English together |
-| `content/sections/` | the sections (a section can sit inside another one) |
+| `content/sections/` | the sections; `menu.json` is "Menu Top-Level", the top of the tree: the sections under it are the site menu, and a section whose parent is None is orphaned (not on the website) |
 | `content/settings/` | home page, contact page, footer, descriptions |
 | `images/` | the uploaded pictures, full size |
-| `admin/` | the editor: `config.yml` (fields), `index.html` (extra buttons and lists, see below), `publish.html` (the Publish page) |
+| `admin/` | the editor: `config.yml` (fields), `index.html` (additions, see below), `gallery.js` (the Gallery block's layout cards and pictures), `publish.html` (the Publish page), `media.html` (Media & Storage), `versions.html` + `versions.js` (the editor's versions) |
 | `site/` | how the pages are made: `build.mjs`, `templates.mjs`, `style.css`, `assets/`; `former-addresses.json` keeps every page's address from the move to this editor, so old links forward to where the page is now |
 | `tools/` | the one-time conversion from the old site, and a page-by-page comparison |
 | `.github/workflows/` | `publish.yml` builds the preview on every save; `publish-live.yml` builds the live site and pushes it to the live repository (needs the secret `LIVE_SITE_TOKEN`) |
 
-## Additions to the editor (`admin/index.html`)
+## Additions to the editor (`admin/index.html`, `admin/gallery.js`)
 
-- Preview button next to Save; Preview site and Publish buttons at the bottom right.
+- Bulgarian | English | Settings tabs instead of two columns; switching keeps the place on the page.
+- Save keeps you on the page; View (right of Save) opens it on the preview site.
+- Blocks are paired: added, removed and moved in Bulgarian, English follows; pictures, video links,
+  gallery and sizes are shared by both languages, texts are separate.
 - Text toolbar: the first menu only sets the text size; lists and quote have their own buttons.
-- No copy/translate buttons between the languages; blocks are always open.
-- Pages list grouped by section, in the section tree, empty sections included;
-  Sections list shown as a tree. The sections are read from GitHub.
+- Gallery block: layout cards (Mosaic, Rows, Squares), picture size, numbered thumbnails to drag,
+  uploads with progress (photos made smaller than 2560 px), a side panel per picture.
+- Pages list: Orphan pages first, then the section tree with empty sections; Draft labels;
+  no Sort, Filter or Group. Sections list shown as a tree. The sections are read from GitHub.
+- Section choices shown as a tree; a section cannot be put inside itself; no Add/Edit buttons
+  inside the choices (sections and pages are created only in their lists).
+- Media & Storage (menu, under Footer) and the version under Site Description.
+- Publish to live site button at the bottom right.
 
 ## Snapshots
 
-Branches to go back to: `snapshot-2026-12-29-editor` (this repository) and
-`snapshot-2026-12-28-wordpress` (the live repository, the last WordPress version).
+Branches to go back to: `snapshot-2026-12-29-editor`, `-editor-2`, `-editor-3` (this repository,
+editor 4.4 is the latest) and, in the live repository, `snapshot-2026-12-28-wordpress` (the last
+WordPress version) and `snapshot-2026-12-29-website` (the live site before the first Publish from here).
 
 ## On a computer
 

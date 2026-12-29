@@ -1425,3 +1425,8 @@ body.is-preview .section-header {
 .entry > .grid.size-large {
   max-width: none;
 }
+
+/* very long words and web addresses in the text wrap instead of running off a phone screen */
+.entry :is(p, li, h2, h3, h4, h5, blockquote, figcaption) {
+  overflow-wrap: anywhere;
+}
