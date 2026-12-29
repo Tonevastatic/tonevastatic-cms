@@ -5,8 +5,8 @@
     "blocks": [
       {
         "type": "gallery",
-        "layout": "mosaic",
         "size": "medium",
+        "layout": "mosaic",
         "pictures": [
           {
             "image": "/images/ff3-3.webp"
@@ -26,7 +26,7 @@
         ]
       }
     ],
-    "section": "test-sektsia",
+    "section": "portraits",
     "draft": false,
     "card_image": "/images/ff3-gallery.jpg",
     "description": ""
@@ -36,8 +36,8 @@
     "blocks": [
       {
         "type": "gallery",
-        "layout": "mosaic",
         "size": "medium",
+        "layout": "mosaic",
         "pictures": [
           {
             "image": "/images/ff3-3.webp"
