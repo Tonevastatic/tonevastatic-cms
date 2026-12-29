@@ -1,18 +1,41 @@
 # Website of Ralitza Toneva
 
-The content is edited at **/admin/** (the editor, Sveltia CMS). Every save
-goes into this repository, and GitHub then builds the website and publishes
-it (see the Actions tab). Nothing needs to be installed.
+Two websites come from here:
+
+- **Preview** (this repository, https://tonevastatic.github.io/tonevastatic-cms/):
+  every save in the editor rebuilds it in about a minute. Drafts are shown, with
+  a banner at the top of every page.
+- **Live site** (https://tonevastatic.github.io/tonevastatic/, repository
+  Tonevastatic/tonevastatic): changes only when **Publish to live site** is
+  clicked in the editor. Drafts and hidden sections are left out.
+
+The editor is at **/admin/** (Sveltia CMS). Every save is a commit here.
 
 | Folder | What it holds |
 |---|---|
 | `content/pages/` | one file per page, Bulgarian and English together |
-| `content/sections/` | the menu sections |
+| `content/sections/` | the sections (a section can sit inside another one) |
 | `content/settings/` | home page, contact page, footer, descriptions |
 | `images/` | the uploaded pictures, full size |
-| `admin/` | the editor and its settings (`config.yml`) |
+| `admin/` | the editor: `config.yml` (fields), `index.html` (extra buttons and lists, see below), `publish.html` (the Publish page) |
 | `site/` | how the pages are made: `build.mjs`, `templates.mjs`, `style.css`, `assets/` |
 | `tools/` | the one-time conversion from the old site, and a page-by-page comparison |
+| `.github/workflows/` | `publish.yml` builds the preview on every save; `publish-live.yml` builds the live site and pushes it to the live repository (needs the secret `LIVE_SITE_TOKEN`) |
 
-To build the site on a computer: `npm install`, then `npm run build`; the
-website is then in `_site/`.
+## Additions to the editor (`admin/index.html`)
+
+- Preview button next to Save; Preview site and Publish buttons at the bottom right.
+- Text toolbar: the first menu only sets the text size; lists and quote have their own buttons.
+- No copy/translate buttons between the languages; blocks are always open.
+- Pages list grouped by section, in the section tree, empty sections included;
+  Sections list shown as a tree. The sections are read from GitHub.
+
+## Snapshots
+
+Branches to go back to: `snapshot-2026-12-29-editor` (this repository) and
+`snapshot-2026-12-28-wordpress` (the live repository, the last WordPress version).
+
+## On a computer
+
+`npm install`, then `npm run build` (preview) or `SITE_MODE=live npm run build`
+(live site); the website is then in `_site/`.

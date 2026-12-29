@@ -91,7 +91,7 @@ collections:
                 label: Text
                 fields: &text_fields
                   - { name: width, label: Width, widget: select, i18n: duplicate_if_empty, default: full, options: [{ label: Full width, value: full }, { label: Half width, value: half }] }
-                  - { name: text, label: Text, widget: richtext, format: html, i18n: true, buttons: [heading-two, heading-three, heading-four, heading-five, bold, italic, underline, strikethrough, link, bulleted-list, numbered-list, quote, align] }
+                  - { name: text, label: Text, widget: richtext, editor_components: [], format: html, i18n: true, required: false, buttons: [heading-two, heading-three, heading-four, heading-five, bold, italic, underline, strikethrough, link, bulleted-list, numbered-list, quote, align] }
               - name: columns
                 label: Columns
                 hint: Two columns side by side. Each column can hold text, pictures and videos.
@@ -104,12 +104,12 @@ collections:
                     types: &column_types
                       - { name: text, label: Text, fields: *text_fields }
                       - { name: image, label: Picture, fields: &image_fields [
-                          { name: image, label: Picture, widget: image, i18n: sync },
+                          { name: image, label: Picture, widget: image, i18n: sync, required: false },
                           { name: size, label: Size, widget: select, i18n: sync, default: large, options: [{ label: Very small (logo), value: logo }, { label: Small, value: small }, { label: Medium, value: medium }, { label: Large, value: large }] },
                           { name: place, label: Placement, widget: select, i18n: sync, default: center, options: [{ label: Left, value: left }, { label: Center, value: center }, { label: Right, value: right }] },
                           { name: caption, label: Caption (optional), widget: text, i18n: true, required: false },
                           { name: alt, label: Picture description (for blind visitors and search engines), widget: string, i18n: true, required: false } ] }
-                      - { name: video, label: Video, fields: &video_fields [ { name: urls, label: Links (YouTube or Vimeo), widget: list, i18n: sync, field: { name: url, label: Link, widget: string } } ] }
+                      - { name: video, label: Video, fields: &video_fields [ { name: urls, label: "Links (YouTube, Vimeo or Facebook)", widget: list, i18n: sync, required: false, field: { name: url, label: Link, widget: string } } ] }
                   - name: right
                     label: Right column
                     widget: list
@@ -119,7 +119,7 @@ collections:
               - name: gallery
                 label: Gallery
                 fields:
-                  - { name: images, label: Pictures, widget: image, multiple: true, i18n: sync, hint: Drag the pictures to reorder them. }
+                  - { name: images, label: Pictures, widget: image, multiple: true, i18n: sync, required: false, hint: Drag the pictures to reorder them. }
                   - { name: layout, label: Layout, widget: select, i18n: sync, default: mosaic, options: [{ label: Mosaic, value: mosaic }, { label: Even grid, value: grid }, { label: One row, value: row }, { label: One under another (large), value: large }] }
                   - { name: columns, label: Columns, widget: select, i18n: sync, default: 3, options: [{ label: "1", value: 1 }, { label: "2", value: 2 }, { label: "3", value: 3 }, { label: "4", value: 4 }] }
                   - { name: place, label: Placement (when the pictures do not fill a row), widget: select, i18n: sync, default: left, options: [{ label: Left, value: left }, { label: Center, value: center }, { label: Right, value: right }] }
@@ -136,7 +136,7 @@ collections:
               - name: html
                 label: HTML code (advanced)
                 fields:
-                  - { name: html, label: HTML, widget: code, i18n: true, default_language: html, output_code_only: true }
+                  - { name: html, label: HTML, widget: code, i18n: true, required: false, default_language: html, output_code_only: true }
       - name: settings
         label: Settings
         fields:
@@ -179,7 +179,7 @@ collections:
     label: Sections (menu)
     label_singular: Section
     icon: menu
-    description: The sections of the website. Drag them to reorder; sections inside another section keep the same order on its page.
+    description: The sections of the website, with the sections inside them indented. To change their order, use Reorder.
     folder: content/sections
     format: json
     extension: json
@@ -208,7 +208,7 @@ collections:
         widget: image
         required: false
       - { name: hidden, label: Hidden, widget: boolean, default: false, required: false, hint: "Its pages, and the sections inside it, are kept but not shown on the website." }
-      - { name: intro, label: Introduction (optional), widget: richtext, format: html, i18n: true, required: false, buttons: [bold, italic, link] }
+      - { name: intro, label: Introduction (optional), widget: richtext, editor_components: [], format: html, i18n: true, required: false, buttons: [bold, italic, link] }
 
 # ------------------------------------------------------------ settings
 singletons:
@@ -236,7 +236,7 @@ singletons:
     i18n: true
     fields:
       - { name: title, label: Title, widget: string, i18n: true }
-      - { name: text, label: Text above the form, widget: richtext, format: html, i18n: true, buttons: [bold, italic, link] }
+      - { name: text, label: Text above the form, widget: richtext, editor_components: [], format: html, i18n: true, buttons: [bold, italic, link] }
   - name: footer
     label: Footer
     icon: bottom_navigation

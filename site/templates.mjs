@@ -296,7 +296,7 @@ async function block(raw, c) {
       const hasVideo = cols.some(isVideo);
       const html = [];
       for (const col of cols) {
-        if (isVideo(col)) { html.push(video(col[0].urls[0])); continue; }
+        if (isVideo(col)) { html.push(video(urlOf(col[0].urls[0]))); continue; }
         let inner = '';
         for (const raw of col) {
           const x = upgrade(raw);
@@ -307,7 +307,7 @@ async function block(raw, c) {
       return `<div class="grid c2">${html.join('')}</div>`;
     }
     case 'video': {
-      const urls = (b.urls || []).filter(Boolean);
+      const urls = (b.urls || []).map(urlOf).filter(Boolean);
       if (!urls.length) return '';
       return urls.length === 1
         ? `<div class="top-margin">${video(urls[0])}</div>`
@@ -334,6 +334,9 @@ async function block(raw, c) {
       return '';
   }
 }
+
+/** A video link as the editor saves it: plain text (or, from elsewhere, { url }). */
+const urlOf = (u) => (u && typeof u === 'object' ? u.url : u);
 
 /** A video player for a YouTube, Vimeo or Facebook address. */
 function video(url) {
@@ -417,7 +420,6 @@ export function redirect(to, title, { fresh = false } = {}) {
 	<meta charset="UTF-8">
 	<title>${esc(title)}</title>${go}
 	<meta http-equiv="refresh" content="0; url=${to}">
-	<link rel="icon" href="assets/favicon.ico">
 </head>
 <body><a href="${to}">${esc(title)}</a></body>
 </html>
