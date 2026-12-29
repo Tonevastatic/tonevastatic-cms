@@ -116,7 +116,9 @@
 
         // ---- Blocks are always open: no expand / collapse
         const keepOpen = () => {
-          for (const b of document.querySelectorAll('button[aria-expanded="false"][aria-label="Expand"]')) b.click();
+          for (const b of document.querySelectorAll('button[aria-expanded="false"][aria-label="Expand"]')) {
+            if (!b.closest('.combobox')) b.click(); // a dropdown's arrow has the same label: leave it alone
+          }
           for (const item of document.querySelectorAll('button, [role="menuitem"]')) {
             if (!item.hidden && /^(Expand|Collapse) All$/.test(item.textContent.trim())) item.hidden = true;
           }
@@ -278,10 +280,10 @@
       button[aria-label^="Translate from"] { display: none !important; }
       [role="menuitem"][hidden], [role="menuitemcheckbox"][hidden], button[hidden] { display: none !important; }
       /* no expand / collapse arrows on blocks; the block names stay */
-      button[aria-expanded][aria-label="Collapse"],
-      button[aria-expanded][aria-label="Expand"] { pointer-events: none; }
-      button[aria-expanded][aria-label="Collapse"] > .material-symbols-outlined,
-      button[aria-expanded][aria-label="Expand"] > .material-symbols-outlined { display: none; }
+      :not(.combobox) > button[aria-expanded][aria-label="Collapse"],
+      :not(.combobox) > button[aria-expanded][aria-label="Expand"] { pointer-events: none; }
+      :not(.combobox) > button[aria-expanded][aria-label="Collapse"] > .material-symbols-outlined,
+      :not(.combobox) > button[aria-expanded][aria-label="Expand"] > .material-symbols-outlined { display: none; }
       /* Text block: no line between Width and the text */
       section.field[data-typed-key-path$="<text>.width"]::after { display: none !important; }
       /* Section tree in the Pages and Sections lists */
@@ -294,6 +296,11 @@
       [data-tv-tree] .tv-empty:not([data-tv-depth="0"]) .tv-empty-title::before { content: "↳ "; opacity: 0.6; }
       .tv-empty-title { padding: 8px 12px 8px 40px; border: 1px solid rgba(127, 127, 127, 0.3); background: rgba(127, 127, 127, 0.1); font-size: 14px; }
       .tv-empty-note { padding: 12px 12px 12px 56px; font-size: 13px; opacity: 0.6; font-style: italic; }
+      /* Dropdown lists: fit on the screen, with a scrollbar that is always visible */
+      dialog.popup .content.combobox { max-height: min(420px, 60vh) !important; }
+      dialog.popup .combobox [role="listbox"] { max-height: calc(min(420px, 60vh) - 56px) !important; overflow-y: scroll !important; scrollbar-width: auto; scrollbar-color: #999 transparent; }
+      dialog.popup .combobox [role="listbox"]::-webkit-scrollbar { width: 12px; }
+      dialog.popup .combobox [role="listbox"]::-webkit-scrollbar-thumb { background: #999; border-radius: 6px; border: 3px solid transparent; background-clip: padding-box; }
       .tv-block-buttons { display: inline-flex; margin-left: 4px; }
       /* while a toolbar button picks a style, the style menu stays out of sight */
       body.tv-silent-menu .content.menu { visibility: hidden !important; }
