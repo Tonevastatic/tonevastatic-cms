@@ -10,6 +10,13 @@
   <body>
     <!-- The editor (Sveltia CMS). Its settings are in config.yml next to this file. -->
     <script src="versions.js"></script>
+    <script>
+      // Stay on the page after Save (the editor's own setting "close the editor after saving" is turned off).
+      try {
+        const prefs = JSON.parse(localStorage.getItem('sveltia-cms.prefs') || '{}') || {};
+        if (prefs.closeOnSave !== false) localStorage.setItem('sveltia-cms.prefs', JSON.stringify({ ...prefs, closeOnSave: false }));
+      } catch (e) {}
+    </script>
     <script src="https://unpkg.com/@sveltia/cms@5/dist/sveltia-cms.js"></script>
     <!-- Changes to the editor: a Preview button next to Save, and no copy/translate buttons. -->
     <script>
@@ -261,7 +268,9 @@
         // (and, for Settings, its Settings group). Bulgarian is shown first on every page.
         let langTab = 'bg';
         let langTabFor = '';
+        let ownGroupChange = 0;
         const fieldGroupTab = (name) => {
+          ownGroupChange = Date.now();
           for (const list of document.querySelectorAll('[role="tablist"][aria-label="Field Groups"]')) {
             const tab = [...list.querySelectorAll('[role="tab"]')].find((t) => t.textContent.trim() === name);
             if (tab && tab.getAttribute('aria-selected') !== 'true') tab.click();
@@ -344,13 +353,24 @@
           const area = document.querySelector('.content-area');
           const hasEn = document.querySelector('.pane[data-locale="en"]');
           if (!area || !hasEn) return;
-          if (langTabFor !== location.hash.split('?')[0]) {
-            langTabFor = location.hash.split('?')[0];
-            langTab = 'bg';
-            fieldGroupTab('Content');
+          const here = location.hash.split('?')[0];
+          if (langTabFor !== here) {
+            // a new page that was just saved for the first time is the same page: keep its tab
+            const justSaved = langTabFor.endsWith('/new') && here.startsWith(langTabFor.replace(/\/new$/, '/entries/'));
+            langTabFor = here;
+            if (!justSaved) {
+              langTab = 'bg';
+              fieldGroupTab('Content');
+            }
           }
           const hasSettings = Boolean(document.querySelector('[role="tablist"][aria-label="Field Groups"]'));
           if (!hasSettings && langTab === 'settings') langTab = 'bg';
+          // the editor itself can switch groups, e.g. to show a missing Section on Save: follow it
+          const shownGroup = document.querySelector('[role="tablist"][aria-label="Field Groups"] [role="tab"][aria-selected="true"]')?.textContent.trim();
+          if (hasSettings && shownGroup && Date.now() - ownGroupChange > 600) {
+            if (shownGroup === 'Settings' && langTab !== 'settings') langTab = 'settings';
+            else if (shownGroup === 'Content' && langTab === 'settings') langTab = 'bg';
+          }
           setAttr(area, 'data-tv-tab', langTab);
           for (const header of document.querySelectorAll('.pane[data-locale] > .inner > .header')) {
             let bar = header.querySelector('.tv-lang-tabs');

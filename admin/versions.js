@@ -2,6 +2,11 @@
 // with the newest version's changes on hover) and by versions.html (the full list).
 // Each change to the editor gets the next version: add it at the top, one sentence per change.
 window.EDITOR_VERSIONS = [
+  { number: '3.5', date: '29 December 2026', changes: [
+    'Save keeps you on the page you are editing instead of going back to the list.',
+    'After the first Save of a new page you stay on the same tab.',
+    'If Save finds a missing Section, the Settings tab opens to show it.',
+  ] },
   { number: '3.4', date: '29 December 2026', changes: [
     'Text, Video and Picture blocks have a Size: Large (the full width of the page), Medium (the width of the galleries) or Small (half of that, centred).',
     'Existing text and single videos are Large and rows of videos are Medium, so the site looks the same as before.',
