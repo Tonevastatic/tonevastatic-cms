@@ -2,6 +2,9 @@
 // with the newest version's changes on hover) and by versions.html (the full list).
 // Each change to the editor gets the next version: add it at the top, one sentence per change.
 window.EDITOR_VERSIONS = [
+  { number: '4.0', date: '29 December 2026', changes: [
+    'The Narrow layout option is gone, and the 15 pages that used it now have the normal full-width layout.',
+  ] },
   { number: '3.9', date: '29 December 2026', changes: [
     'The mouse wheel scrolls the Settings tab again.',
     'The Pages and Sections lists have no Sort, Filter or Group buttons: they always follow the menu.',

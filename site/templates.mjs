@@ -206,17 +206,11 @@ export async function cards(c) {
 /** A post or series page: back link, title, blocks, cards of its pages, sponsors. */
 export async function postPage(c) {
   const rel = (to) => c.link(c.here, to);
-  let back = '';
-  if (c.narrow) {
-    const links = c.crumbs.map((b) => `<a href="${rel(b.href)}">${esc(b.title)}</a>`);
-    back = links.length === 1 ? `${links[0]} /` : `<div class="breadcrumbs">${links.join(' / ')}</div>`;
-  } else {
-    const parent = c.crumbs[c.crumbs.length - 1];
-    back = `<a href="${rel(parent.href)}">&larr; ${esc(parent.title)}</a>`;
-  }
+  const parent = c.crumbs[c.crumbs.length - 1];
+  const back = `<a href="${rel(parent.href)}">&larr; ${esc(parent.title)}</a>`;
   const { main, cardsPlaced } = await renderBlocks(c.blocks, { ...c, rel, introClass: c.series ? 'series-intro prose' : 'prose' });
-  const open = c.narrow ? '<article class="detail entry">' : '<div class="entry">';
-  const close = c.narrow ? '</article>' : '</div>';
+  const open = '<div class="entry">';
+  const close = '</div>';
   return `	<section class="section">
 		${back}
 		${open}

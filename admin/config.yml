@@ -152,11 +152,6 @@ collections:
             hint: While this is on, the page is not shown on the website.
             widget: boolean
             default: true
-          - name: narrow
-            label: Narrow layout
-            hint: "A narrower page with the section name above the title (as on the drawing pages)."
-            widget: boolean
-            default: false
           - name: card_image
             label: Card picture
             hint: The picture shown for this page in its section, and when the page is shared.

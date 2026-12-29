@@ -269,7 +269,7 @@ async function build() {
       const section = sectionBySlug.get(page.bg.section);
       const crumbs = sectionChain(section).map((x) => ({ href: urls.section(lang, x.slug), title: inLang(x, lang).title }));
       const blocks = p.blocks || [];
-      const body = await t.postPage({ ...ctx, here, title: p.title, blocks, crumbs, narrow: Boolean(page.bg.narrow), cards: '', series: false });
+      const body = await t.postPage({ ...ctx, here, title: p.title, blocks, crumbs, cards: '', series: false });
       const card = await picture(page.bg.card_image);
       write(here, frame(here, p.title, body, {
         draft: Boolean(page.bg.draft),
