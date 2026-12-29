@@ -5,13 +5,13 @@
     "blocks": [
       {
         "type": "text",
-        "text": "<p>2025</p>",
-        "size": "large"
+        "size": "large",
+        "text": "<p>2025</p>"
       },
       {
         "type": "gallery",
-        "layout": "mosaic",
         "size": "medium",
+        "layout": "mosaic",
         "pictures": [
           {
             "image": "/images/mm-featured.webp"
@@ -43,7 +43,7 @@
         ]
       }
     ],
-    "section": "test-sektsia",
+    "section": "portraits",
     "draft": false,
     "card_image": "/images/mm-gallery.jpg",
     "description": "#1"
@@ -53,13 +53,13 @@
     "blocks": [
       {
         "type": "text",
-        "text": "<p>2025</p>",
-        "size": "large"
+        "size": "large",
+        "text": "<p>2025</p>"
       },
       {
         "type": "gallery",
-        "layout": "mosaic",
         "size": "medium",
+        "layout": "mosaic",
         "pictures": [
           {
             "image": "/images/mm-featured.webp"
