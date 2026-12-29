@@ -2,6 +2,9 @@
 // with the newest version's changes on hover) and by versions.html (the full list).
 // Each change to the editor gets the next version: add it at the top, one sentence per change.
 window.EDITOR_VERSIONS = [
+  { number: '4.8', date: '29 December 2026', changes: [
+    'The website\'s contact form says "sent" at once and sends the message in the background, also if the visitor closes the page; if sending fails while they are still there, their text comes back with the address to write to.',
+  ] },
   { number: '4.7', date: '29 December 2026', changes: [
     'The website\'s contact form no longer stays on "Sending" for ever: if the sending service does not answer within 25 seconds, it says the message was not sent and shows the address to write to.',
   ] },
