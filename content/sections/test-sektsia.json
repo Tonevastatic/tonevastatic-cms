@@ -2,7 +2,7 @@
   "bg": {
     "order": 5,
     "title": "Тест Секция",
-    "parent": "",
+    "parent": "portraits",
     "card_image": "/images/11s_1.webp",
     "hidden": false,
     "intro": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed accumsan varius vulputate. Nullam aliquam euismod diam, eget condimentum mauris congue sit amet. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Sed eget consequat elit, nec auctor diam. Integer imperdiet eros eu sem congue, id feugiat arcu ultricies. Nullam pulvinar purus non elit tempor aliquet. Curabitur felis tellus, iaculis fringilla augue a, lacinia ultrices arcu. Nullam nunc enim, rutrum nec est sit amet, lacinia vehicula sapien. Sed ut tortor eu mauris tincidunt vehicula sit amet vel sapien. Curabitur dignissim sodales ipsum non ornare.</p>"
