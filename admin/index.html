@@ -455,7 +455,8 @@
       [data-tv-tab="settings"] .pane[data-locale="en"] .header .tv-lang-tabs { display: none; }
       /* no "7 blocks" / "1 link" counters at the top of lists */
       .pane .toolbar.top > .label .summary { display: none !important; }
-      .pane .toolbar.top:has(> .label .summary):not(:has(button:not([hidden]))) { display: none !important; }
+      /* the whole bar goes, unless the list is empty and the bar holds its Add button */
+      .pane .toolbar.top:has(> .label .summary):not(:has(button[data-label^="Add"])) { display: none !important; }
       .content-area[data-tv-tab] { display: flex !important; flex-direction: column !important; }
       .content-area[data-tv-tab] > .resizable-pane-group { flex: 1 1 auto; min-height: 0; }
       [data-tv-tab] [role="tablist"][aria-label="Field Groups"],
