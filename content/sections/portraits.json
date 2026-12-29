@@ -1,10 +1,11 @@
 {
   "bg": {
+    "order": 5,
     "title": "Портрети",
-    "order": 4,
     "hidden": false
   },
   "en": {
+    "order": 5,
     "title": "Portraits"
   }
 }
