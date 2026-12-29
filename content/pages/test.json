@@ -4,11 +4,6 @@
     "title": "Test",
     "blocks": [
       {
-        "type": "text",
-        "width": "full",
-        "text": "<p>Test</p>"
-      },
-      {
         "type": "video",
         "urls": [
           "https://youtu.be/h1BsKIP4uYM?si=nz_F3FKJdrE8McXM"
@@ -22,34 +17,53 @@
           "/images/14s_1.webp",
           "/images/15s_1.webp"
         ],
-        "layout": "mosaic",
-        "columns": 3,
+        "layout": "row",
+        "columns": 1,
         "place": "left",
         "square": false
       },
       {
         "type": "text",
         "width": "full",
-        "text": "<p>Test 2345</p>"
+        "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec nisl diam, gravida non laoreet ac, pulvinar vel nisi. Suspendisse tincidunt, nulla et varius venenatis, odio ante dapibus massa, vel feugiat risus orci et neque. Suspendisse in porta augue. Praesent vehicula est turpis, in pharetra ante rhoncus eget. Quisque maximus quam a dapibus rhoncus. Aliquam a nisl dapibus, ultrices odio non, tempor nunc. Phasellus placerat neque mi, ut eleifend nulla feugiat vitae. Morbi molestie tellus ut dictum vulputate. Sed tempus cursus aliquet. Duis congue metus non arcu egestas, vitae lacinia enim interdum. Morbi porttitor arcu eget mattis egestas. Morbi sagittis tortor ex, sit amet vehicula metus mattis id. Nam quis lobortis leo. Nullam vel tristique urna. Nullam nisl dolor, vestibulum sit amet luctus in, sodales quis felis. Sed fermentum eget ex eget porttitor</p>",
+        "style": "normal"
+      },
+      {
+        "type": "text",
+        "width": "half",
+        "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec nisl diam, gravida non laoreet ac, pulvinar vel nisi. Suspendisse tincidunt, nulla et varius venenatis, odio ante dapibus massa, vel feugiat risus orci et neque. Suspendisse in porta augue. Praesent vehicula est turpis, in pharetra ante rhoncus eget. Quisque maximus quam a dapibus rhoncus. Aliquam a nisl dapibus, ultrices odio non, tempor nunc. Phasellus placerat neque mi, ut eleifend nulla feugiat vitae. Morbi molestie tellus ut dictum vulputate. Sed tempus cursus aliquet. Duis congue metus non arcu egestas, vitae lacinia enim interdum. Morbi porttitor arcu eget mattis egestas. Morbi sagittis tortor ex, sit amet vehicula metus mattis id. Nam quis lobortis leo. Nullam vel tristique urna. Nullam nisl dolor, vestibulum sit amet luctus in, sodales quis felis. Sed fermentum eget ex eget porttitor</p>",
+        "style": "normal"
+      },
+      {
+        "type": "columns",
+        "left": [
+          {
+            "type": "text",
+            "width": "full",
+            "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec nisl diam, gravida non laoreet ac, pulvinar vel nisi. Suspendisse tincidunt, nulla et varius venenatis, odio ante dapibus massa, vel feugiat risus orci et neque. Suspendisse in porta augue. Praesent vehicula est turpis, in pharetra ante rhoncus eget. Quisque maximus quam a dapibus rhoncus. Aliquam a nisl dapibus, ultrices odio non, tempor nunc. Phasellus placerat neque mi, ut eleifend nulla feugiat vitae. Morbi molestie tellus ut dictum vulputate. Sed tempus cursus aliquet. Duis congue metus non arcu egestas, vitae lacinia enim interdum. Morbi porttitor arcu eget mattis egestas. Morbi sagittis tortor ex, sit amet vehicula metus mattis id. Nam quis lobortis leo. Nullam vel tristique urna. Nullam nisl dolor, vestibulum sit amet luctus in, sodales quis felis. Sed fermentum eget ex eget porttitor</p>"
+          }
+        ],
+        "right": [
+          {
+            "type": "text",
+            "width": "full",
+            "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec nisl diam, gravida non laoreet ac, pulvinar vel nisi. Suspendisse tincidunt, nulla et varius venenatis, odio ante dapibus massa, vel feugiat risus orci et neque. Suspendisse in porta augue. Praesent vehicula est turpis, in pharetra ante rhoncus eget. Quisque maximus quam a dapibus rhoncus. Aliquam a nisl dapibus, ultrices odio non, tempor nunc. Phasellus placerat neque mi, ut eleifend nulla feugiat vitae. Morbi molestie tellus ut dictum vulputate. Sed tempus cursus aliquet. Duis congue metus non arcu egestas, vitae lacinia enim interdum. Morbi porttitor arcu eget mattis egestas. Morbi sagittis tortor ex, sit amet vehicula metus mattis id. Nam quis lobortis leo. Nullam vel tristique urna. Nullam nisl dolor, vestibulum sit amet luctus in, sodales quis felis. Sed fermentum eget ex eget porttitor</p>"
+          }
+        ]
       }
     ],
     "section": "video",
-    "parent": "",
     "draft": false,
     "narrow": false,
     "card_image": "/images/14s_1.webp",
-    "description": ""
+    "description": "",
+    "parent": ""
   },
   "en": {
     "order": 28,
     "title": "Test",
     "blocks": [
       {
-        "type": "text",
-        "width": "full",
-        "text": "<p>Test</p>"
-      },
-      {
         "type": "video",
         "urls": [
           "https://youtu.be/h1BsKIP4uYM?si=nz_F3FKJdrE8McXM"
@@ -63,15 +77,39 @@
           "/images/14s_1.webp",
           "/images/15s_1.webp"
         ],
-        "layout": "mosaic",
-        "columns": 3,
+        "layout": "row",
+        "columns": 1,
         "place": "left",
         "square": false
       },
       {
         "type": "text",
         "width": "full",
-        "text": ""
+        "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec nisl diam, gravida non laoreet ac, pulvinar vel nisi. Suspendisse tincidunt, nulla et varius venenatis, odio ante dapibus massa, vel feugiat risus orci et neque. Suspendisse in porta augue. Praesent vehicula est turpis, in pharetra ante rhoncus eget. Quisque maximus quam a dapibus rhoncus. Aliquam a nisl dapibus, ultrices odio non, tempor nunc. Phasellus placerat neque mi, ut eleifend nulla feugiat vitae. Morbi molestie tellus ut dictum vulputate. Sed tempus cursus aliquet. Duis congue metus non arcu egestas, vitae lacinia enim interdum. Morbi porttitor arcu eget mattis egestas. Morbi sagittis tortor ex, sit amet vehicula metus mattis id. Nam quis lobortis leo. Nullam vel tristique urna. Nullam nisl dolor, vestibulum sit amet luctus in, sodales quis felis. Sed fermentum eget ex eget porttitor</p>",
+        "style": "normal"
+      },
+      {
+        "type": "text",
+        "width": "half",
+        "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec nisl diam, gravida non laoreet ac, pulvinar vel nisi. Suspendisse tincidunt, nulla et varius venenatis, odio ante dapibus massa, vel feugiat risus orci et neque. Suspendisse in porta augue. Praesent vehicula est turpis, in pharetra ante rhoncus eget. Quisque maximus quam a dapibus rhoncus. Aliquam a nisl dapibus, ultrices odio non, tempor nunc. Phasellus placerat neque mi, ut eleifend nulla feugiat vitae. Morbi molestie tellus ut dictum vulputate. Sed tempus cursus aliquet. Duis congue metus non arcu egestas, vitae lacinia enim interdum. Morbi porttitor arcu eget mattis egestas. Morbi sagittis tortor ex, sit amet vehicula metus mattis id. Nam quis lobortis leo. Nullam vel tristique urna. Nullam nisl dolor, vestibulum sit amet luctus in, sodales quis felis. Sed fermentum eget ex eget porttitor</p>",
+        "style": "normal"
+      },
+      {
+        "type": "columns",
+        "left": [
+          {
+            "type": "text",
+            "width": "full",
+            "text": ""
+          }
+        ],
+        "right": [
+          {
+            "type": "text",
+            "width": "full",
+            "text": ""
+          }
+        ]
       }
     ],
     "description": ""
