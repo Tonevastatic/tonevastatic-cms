@@ -122,10 +122,127 @@
           }
         };
 
+        // ---- Section tree in the Pages and Sections lists
+        // The sections (name, parent, order) are read from GitHub, so a section shows here as
+        // soon as it is saved. Pages list: groups in tree order, sub-sections indented, empty
+        // sections shown too. Sections list: the same order, sub-sections indented.
+        let tree = null; // [{ slug, title, depth, pos }] in tree order
+        let treeLoading = false;
+        let treeFor = '';
+        const loadTree = async () => {
+          if (treeLoading) return;
+          treeLoading = true;
+          try {
+            const token = JSON.parse(localStorage.getItem('sveltia-cms.user') || '{}').token;
+            const res = await fetch('https://api.github.com/graphql', {
+              method: 'POST',
+              cache: 'no-store',
+              headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+              body: JSON.stringify({
+                query: '{ repository(owner: "Tonevastatic", name: "tonevastatic-cms") { object(expression: "main:content/sections") { ... on Tree { entries { name object { ... on Blob { text } } } } } } }',
+              }),
+            });
+            const entries = (await res.json()).data.repository.object.entries;
+            const all = entries
+              .filter((e) => e.name.endsWith('.json'))
+              .map((e) => {
+                const d = JSON.parse(e.object.text);
+                return { slug: e.name.slice(0, -5), title: d.bg?.title || e.name, parent: d.bg?.parent || null, order: d.bg?.order ?? 999 };
+              });
+            const bySlug = new Map(all.map((x) => [x.slug, x]));
+            const kids = (slug) => all.filter((x) => (bySlug.has(x.parent) && x.parent !== x.slug ? x.parent : null) === slug).sort((a, b) => a.order - b.order);
+            const out = [];
+            const walk = (slug, depth, seen) => {
+              for (const x of kids(slug)) {
+                if (seen.has(x.slug)) continue;
+                out.push({ ...x, depth, pos: out.length });
+                walk(x.slug, depth + 1, new Set([...seen, x.slug]));
+              }
+            };
+            walk(null, 0, new Set());
+            for (const x of all) if (!out.some((y) => y.slug === x.slug)) out.push({ ...x, depth: 0, pos: out.length }); // in a loop
+            tree = out;
+          } catch {
+            tree = tree || [];
+          } finally {
+            treeLoading = false;
+            showTree();
+          }
+        };
+
+        const listOf = (collection) => {
+          const m = location.hash.match(/^#\/collections\/([^/?]+)\/?(\?.*)?$/);
+          return m && m[1] === collection ? document.querySelector('[role="grid"][aria-label="Entries"]') : null;
+        };
+
+        const setAttr = (el, name, value) => {
+          if (el.getAttribute(name) !== value) el.setAttribute(name, value);
+        };
+
+        const showTree = () => {
+          const pagesList = listOf('pages');
+          const sectionsList = listOf('sections');
+          const list = pagesList || sectionsList;
+          // the editor reuses the same list for every collection: clean up after the Pages list
+          if (!pagesList) for (const e of document.querySelectorAll('.tv-empty')) e.remove();
+          if (!list) {
+            for (const e of document.querySelectorAll('[data-tv-tree]')) e.removeAttribute('data-tv-tree');
+            treeFor = '';
+            return;
+          }
+          // read the sections again each time a list is opened
+          const key = location.hash.split('?')[0];
+          if (treeFor !== key) {
+            treeFor = key;
+            loadTree();
+          }
+          if (!tree) return;
+          setAttr(list, 'data-tv-tree', '');
+          const byTitle = new Map(tree.map((x) => [x.title, x]));
+
+          if (pagesList) {
+            const shown = new Set();
+            for (const group of list.querySelectorAll(':scope > [role="rowgroup"]:not(.tv-empty)')) {
+              const label = group.querySelector('.row-group-caption [data-label]')?.dataset.label;
+              const x = byTitle.get(label);
+              if (x) shown.add(x.slug);
+              setAttr(group, 'style', `order: ${x ? x.pos : 9999}`);
+              setAttr(group, 'data-tv-depth', String(x ? x.depth : 0));
+            }
+            // sections without pages
+            for (const x of tree) {
+              let empty = list.querySelector(`:scope > .tv-empty[data-slug="${x.slug}"]`);
+              if (shown.has(x.slug)) {
+                empty?.remove();
+                continue;
+              }
+              if (!empty) {
+                empty = document.createElement('div');
+                empty.className = 'tv-empty';
+                empty.dataset.slug = x.slug;
+                empty.innerHTML = '<div class="tv-empty-title"></div><div class="tv-empty-note">No pages yet</div>';
+                list.append(empty);
+              }
+              const title = empty.querySelector('.tv-empty-title');
+              if (title.textContent !== x.title) title.textContent = x.title; // only real changes: no endless loop
+              setAttr(empty, 'style', `order: ${x.pos}`);
+              setAttr(empty, 'data-tv-depth', String(x.depth));
+            }
+          } else {
+            for (const group of list.querySelectorAll(':scope > [role="rowgroup"]')) setAttr(group, 'data-tv-rows', '');
+            for (const row of list.querySelectorAll('[role="row"][aria-label]')) {
+              const x = byTitle.get(row.getAttribute('aria-label'));
+              setAttr(row, 'style', `order: ${x ? x.pos : 9999}`);
+              setAttr(row, 'data-tv-depth', String(x ? x.depth : 0));
+            }
+          }
+        };
+
         const updateAll = () => {
           update();
           textToolbars();
           keepOpen();
+          showTree();
         };
         new MutationObserver(updateAll).observe(document.body, { childList: true, subtree: true, characterData: true });
         addEventListener('hashchange', updateAll);
@@ -167,6 +284,16 @@
       button[aria-expanded][aria-label="Expand"] > .material-symbols-outlined { display: none; }
       /* Text block: no line between Width and the text */
       section.field[data-typed-key-path$="<text>.width"]::after { display: none !important; }
+      /* Section tree in the Pages and Sections lists */
+      [data-tv-tree], [data-tv-tree] > [data-tv-rows] { display: flex !important; flex-direction: column; }
+      [data-tv-tree] [data-tv-depth="1"] { margin-left: 28px; }
+      [data-tv-tree] [data-tv-depth="2"] { margin-left: 56px; }
+      [data-tv-tree] [data-tv-depth="3"] { margin-left: 84px; }
+      [data-tv-tree] [data-tv-depth]:not([data-tv-depth="0"]) .row-group-caption .label .truncated-text::before,
+      [data-tv-tree] [role="row"][data-tv-depth]:not([data-tv-depth="0"]) .grid-cell.title bdi::before,
+      [data-tv-tree] .tv-empty:not([data-tv-depth="0"]) .tv-empty-title::before { content: "↳ "; opacity: 0.6; }
+      .tv-empty-title { padding: 8px 12px 8px 40px; border: 1px solid rgba(127, 127, 127, 0.3); background: rgba(127, 127, 127, 0.1); font-size: 14px; }
+      .tv-empty-note { padding: 12px 12px 12px 56px; font-size: 13px; opacity: 0.6; font-style: italic; }
       .tv-block-buttons { display: inline-flex; margin-left: 4px; }
       /* while a toolbar button picks a style, the style menu stays out of sight */
       body.tv-silent-menu .content.menu { visibility: hidden !important; }

@@ -56,9 +56,11 @@ collections:
     summary: "{{title}}{{draft | ternary(' · draft', '')}}"
     sortable_fields: [title, order]
     view_groups:
-      - name: section
-        label: Section
-        field: section
+      default: section # always grouped by section
+      groups:
+        - name: section
+          label: Section
+          field: section
     view_filters:
       - name: drafts
         label: Drafts
