@@ -5,7 +5,7 @@
     "blocks": [
       {
         "type": "video",
-        "size": "medium",
+        "size": "large",
         "urls": [
           "https://youtu.be/h1BsKIP4uYM?si=nz_F3FKJdrE8McXM"
         ]
@@ -179,7 +179,7 @@
     "blocks": [
       {
         "type": "video",
-        "size": "medium",
+        "size": "large",
         "urls": [
           "https://youtu.be/h1BsKIP4uYM?si=nz_F3FKJdrE8McXM"
         ]
