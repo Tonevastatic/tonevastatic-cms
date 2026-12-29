@@ -1325,8 +1325,12 @@ a.card:focus-visible .card-title h3 {
     display: none;
   }
 }
+/* the banner sits above the header: everything below moves down by its height */
 body.is-preview {
-  padding-top: 36px;
+  padding-top: calc(var(--hdr-h) + 36px);
+}
+body.is-preview .fullscreen-link {
+  top: calc(var(--hdr-h) + 36px) !important;
 }
 body.is-preview .section-header {
   top: 36px;

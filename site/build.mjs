@@ -289,29 +289,42 @@ async function build() {
         const here = `${lang}/p/${page.slug}/`;
         write(here, t.redirect(link(here, target), inLang(page, lang).title || page.slug, { fresh: true }));
       }
-    }
-  }
-
-  // ---- Optimism and Circle used to be series: their parts had addresses inside them.
-  // The old addresses forward to the parts' own pages, so old links keep working.
-  const FORMER_SERIES = { optimism: ['o-01', 'o-02', 'o-03', 'o-04', 'o-05'], circle: ['c-01', 'c-02', 'c-03', 'c-04'] };
-  for (const [series, parts] of Object.entries(FORMER_SERIES)) {
-    const home = bySlug.get(series);
-    if (!home || !pages.includes(home)) continue;
-    for (const lang of LANGS) {
-      for (const slug of parts) {
-        const page = bySlug.get(slug);
-        if (!page || !pages.includes(page) || !inLang(page, lang).hasLang) continue;
-        const old = `${urls.page(lang, home).replace(/index\.html$/, '')}${slug}/index.html`;
-        if (old === urls.page(lang, page)) continue;
-        write(old, t.redirect(link(old, urls.page(lang, page)), inLang(page, lang).title || slug));
+      // hidden sections: say why, instead of "not found"
+      for (const sec of allSections.filter((x) => !sections.includes(x))) {
+        write(urls.section(lang, sec.slug), t.message(inLang(sec, lang).title || sec.slug, 'This section is not on the website: it, or a section above it, is hidden. Turn Hidden off in Sections to show it.'));
+      }
+      // pages that are not built: say why, instead of "not found"
+      for (const page of allPages.filter((p) => !pages.includes(p))) {
+        const sec = sectionBySlug.get(page.bg?.section);
+        const why = !sec
+          ? 'it has no section, or its section was deleted. Choose a section in its Settings.'
+          : 'its section (' + (inLang(sec, 'bg').title || sec.slug) + '), or a section above it, is hidden. Turn Hidden off in Sections to show it.';
+        write(`${lang}/p/${page.slug}/`, t.message(inLang(page, lang).title || page.slug, 'This page is not on the website: ' + why));
       }
     }
   }
 
-    // ---- the site's root address goes to the Bulgarian home page
+  // ---- Every page's address when the site moved to this editor (site/former-addresses.json).
+  // A page that has moved since (another section, or no longer inside Optimism / Circle)
+  // keeps a page at its old address that forwards to the new one, so old links keep working.
+  const former = JSON.parse(fs.readFileSync(path.join(ROOT, 'site', 'former-addresses.json'), 'utf8'));
+  const taken = new Set(pages.flatMap((p) => LANGS.map((l) => urls.page(l, p))));
+  for (const [slug, oldPath] of Object.entries(former)) {
+    const page = bySlug.get(slug);
+    if (!page || !pages.includes(page)) continue;
+    for (const lang of LANGS) {
+      if (!inLang(page, lang).hasLang) continue;
+      const old = `${lang}/${oldPath}/`;
+      if (old === urls.page(lang, page) || taken.has(old)) continue;
+      write(old, t.redirect(link(old, urls.page(lang, page)), inLang(page, lang).title || slug));
+    }
+  }
+
+  // ---- the site's root address goes to the Bulgarian home page
   write('index.html', t.redirect('bg/', t.words.bg.name));
-  write('404.html', t.notFound());
+  // GitHub Pages serves the site at /<repository name>/
+  const siteRepo = (LIVE ? process.env.SITE_REPO : process.env.GITHUB_REPOSITORY) || '';
+  write('404.html', t.notFound(siteRepo ? `/${siteRepo.split('/')[1]}/` : '/'));
 
   console.log(`Built the ${LIVE ? 'live site' : 'preview'}: ${written} pages, ${imageCache.size} pictures.`);
   if (problems.length) console.log('Check:\n  ' + [...new Set(problems)].join('\n  '));

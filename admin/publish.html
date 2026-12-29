@@ -86,7 +86,7 @@
           status('Published. The live site shows it within a minute or two (Ctrl+F5 to refresh).', 'ok');
           refresh();
         } else {
-          status('Publishing failed. Details: ' + run.html_url, 'err');
+          status('Publishing failed. If the live site\'s key (the secret LIVE_SITE_TOKEN) is not set up yet, that is the reason. Details: ' + run.html_url, 'err');
         }
         $('publish').disabled = false;
         return;

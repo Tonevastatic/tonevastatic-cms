@@ -149,7 +149,7 @@
               .filter((e) => e.name.endsWith('.json'))
               .map((e) => {
                 const d = JSON.parse(e.object.text);
-                return { slug: e.name.slice(0, -5), title: d.bg?.title || e.name, parent: d.bg?.parent || null, order: d.bg?.order ?? 999 };
+                return { slug: e.name.slice(0, -5), title: d.bg?.title || e.name, parent: d.bg?.parent || null, order: d.bg?.order ?? 999, hidden: Boolean(d.bg?.hidden) };
               });
             const bySlug = new Map(all.map((x) => [x.slug, x]));
             const kids = (slug) => all.filter((x) => (bySlug.has(x.parent) && x.parent !== x.slug ? x.parent : null) === slug).sort((a, b) => a.order - b.order);
@@ -162,6 +162,16 @@
               }
             };
             walk(null, 0, new Set());
+            // hidden: the section itself or one above it
+            for (const x of out) {
+              let up = x;
+              const seen = new Set();
+              while (up && !seen.has(up.slug)) {
+                if (up.hidden) x.off = true;
+                seen.add(up.slug);
+                up = bySlug.get(up.parent);
+              }
+            }
             for (const x of all) if (!out.some((y) => y.slug === x.slug)) out.push({ ...x, depth: 0, pos: out.length }); // in a loop
             tree = out;
           } catch {
@@ -184,9 +194,11 @@
         const showTree = () => {
           const pagesList = listOf('pages');
           const sectionsList = listOf('sections');
-          const list = pagesList || sectionsList;
+          // while reordering, the editor shows its own plain list: leave it alone
+          const reordering = Boolean(document.querySelector('button[aria-label="Done Reordering Entries"]'));
+          const list = reordering ? null : pagesList || sectionsList;
           // the editor reuses the same list for every collection: clean up after the Pages list
-          if (!pagesList) for (const e of document.querySelectorAll('.tv-empty')) e.remove();
+          if (!pagesList || reordering) for (const e of document.querySelectorAll('.tv-empty')) e.remove();
           if (!list) {
             for (const e of document.querySelectorAll('[data-tv-tree]')) e.removeAttribute('data-tv-tree');
             treeFor = '';
@@ -210,6 +222,7 @@
               if (x) shown.add(x.slug);
               setAttr(group, 'style', `order: ${x ? x.pos : 9999}`);
               setAttr(group, 'data-tv-depth', String(x ? x.depth : 0));
+              setAttr(group, 'data-tv-off', String(Boolean(x?.off)));
             }
             // sections without pages
             for (const x of tree) {
@@ -229,6 +242,7 @@
               if (title.textContent !== x.title) title.textContent = x.title; // only real changes: no endless loop
               setAttr(empty, 'style', `order: ${x.pos}`);
               setAttr(empty, 'data-tv-depth', String(x.depth));
+              setAttr(empty, 'data-tv-off', String(Boolean(x.off)));
             }
           } else {
             for (const group of list.querySelectorAll(':scope > [role="rowgroup"]')) setAttr(group, 'data-tv-rows', '');
@@ -236,6 +250,7 @@
               const x = byTitle.get(row.getAttribute('aria-label'));
               setAttr(row, 'style', `order: ${x ? x.pos : 9999}`);
               setAttr(row, 'data-tv-depth', String(x ? x.depth : 0));
+              setAttr(row, 'data-tv-off', String(Boolean(x?.off)));
             }
           }
         };
@@ -294,6 +309,9 @@
       [data-tv-tree] [data-tv-depth]:not([data-tv-depth="0"]) .row-group-caption .label .truncated-text::before,
       [data-tv-tree] [role="row"][data-tv-depth]:not([data-tv-depth="0"]) .grid-cell.title bdi::before,
       [data-tv-tree] .tv-empty:not([data-tv-depth="0"]) .tv-empty-title::before { content: "↳ "; opacity: 0.6; }
+      [data-tv-off="true"] .row-group-caption .label .truncated-text::after,
+      [role="row"][data-tv-off="true"] .grid-cell.title bdi::after,
+      .tv-empty[data-tv-off="true"] .tv-empty-title::after { content: " · hidden"; opacity: 0.6; font-style: italic; }
       .tv-empty-title { padding: 8px 12px 8px 40px; border: 1px solid rgba(127, 127, 127, 0.3); background: rgba(127, 127, 127, 0.1); font-size: 14px; }
       .tv-empty-note { padding: 12px 12px 12px 56px; font-size: 13px; opacity: 0.6; font-style: italic; }
       /* Dropdown lists: fit on the screen, with a scrollbar that is always visible */

@@ -426,11 +426,28 @@ export function redirect(to, title, { fresh = false } = {}) {
 `;
 }
 
-export function notFound() {
+/** A plain page with one message (preview only). */
+export function message(title, text) {
+  return `<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>${esc(title)}</title></head>
+<body style="font-family:sans-serif;text-align:center;padding:4em 1em;line-height:1.8">
+	<h1 style="font-size:1.4em">${esc(title)}</h1>
+	<p>${esc(text)}</p>
+</body>
+</html>
+`;
+}
+
+/** Shown by GitHub Pages for any address that does not exist, at any depth: links use the site's own root. */
+export function notFound(base = '/') {
   return `<!DOCTYPE html>
 <html lang="bg">
-<head><meta charset="UTF-8"><title>404</title></head>
-<body style="font-family:sans-serif;text-align:center;padding:4em">Страницата не е намерена · Page not found</body>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>404</title></head>
+<body style="font-family:sans-serif;text-align:center;padding:4em 1em;line-height:1.8">
+	<p>Страницата не е намерена · Page not found</p>
+	<p><a href="${base}bg/">Към началната страница</a> · <a href="${base}en/">Go to the home page</a></p>
+</body>
 </html>
 `;
 }
