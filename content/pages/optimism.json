@@ -2,7 +2,7 @@
   "bg": {
     "title": "Трудно обясним оптимизъм",
     "section": "portraits",
-    "order": 2,
+    "order": 6,
     "draft": false,
     "narrow": false,
     "card_image": "/images/optimism-series-cover.webp",
@@ -11,9 +11,6 @@
       {
         "type": "text",
         "text": "<p>Серия портретни скици от натура и придружаващи фотографии, създадени в периода октомври-ноември 2022.<br/>\nС благодарност към Сашо, Снежина, Добрина, Васи и Кандо.</p>"
-      },
-      {
-        "type": "cards"
       },
       {
         "type": "image",
@@ -31,9 +28,6 @@
       {
         "type": "text",
         "text": "<p>A series of portrait life drawings and accompanying photographs, created in the period October–November 2022.<br/>\nWith gratitude to Sasho, Snejina, Dobrina, Vasi, and Kando.</p>"
-      },
-      {
-        "type": "cards"
       },
       {
         "type": "image",

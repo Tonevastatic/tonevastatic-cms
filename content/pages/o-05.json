@@ -2,8 +2,7 @@
   "bg": {
     "title": "5",
     "section": "portraits",
-    "parent": "optimism",
-    "order": 5,
+    "order": 11,
     "draft": false,
     "narrow": true,
     "card_image": "/images/mm2-gallery.jpg",

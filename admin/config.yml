@@ -131,9 +131,6 @@ collections:
                 fields: *video_fields
               - name: separator
                 label: Divider
-              - name: cards
-                label: Sub-page cards
-                hint: For a page that has pages inside it (a series). Shows their cards here. Without this block, the cards are shown at the end of the page.
               - name: html
                 label: HTML code (advanced)
                 fields:
@@ -148,8 +145,6 @@ collections:
             value_field: "{{slug}}"
             display_fields: [title]
             search_fields: [title]
-          # Not shown: keeps the series (Optimism, Circle) of the pages that are in one
-          - { name: parent, label: Part of a series, widget: hidden }
           - name: draft
             label: Draft
             hint: While this is on, the page is not shown on the website.
@@ -157,7 +152,7 @@ collections:
             default: true
           - name: narrow
             label: Narrow layout
-            hint: "A narrower page with Section / Series above the title (for drawings and pages in a series)."
+            hint: "A narrower page with the section name above the title (as on the drawing pages)."
             widget: boolean
             default: false
           - name: card_image

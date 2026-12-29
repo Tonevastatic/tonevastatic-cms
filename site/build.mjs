@@ -272,7 +272,24 @@ async function build() {
     }
   }
 
-  // ---- the site's root address goes to the Bulgarian home page
+  // ---- Optimism and Circle used to be series: their parts had addresses inside them.
+  // The old addresses forward to the parts' own pages, so old links keep working.
+  const FORMER_SERIES = { optimism: ['o-01', 'o-02', 'o-03', 'o-04', 'o-05'], circle: ['c-01', 'c-02', 'c-03', 'c-04'] };
+  for (const [series, parts] of Object.entries(FORMER_SERIES)) {
+    const home = bySlug.get(series);
+    if (!home || !pages.includes(home)) continue;
+    for (const lang of LANGS) {
+      for (const slug of parts) {
+        const page = bySlug.get(slug);
+        if (!page || !pages.includes(page) || !inLang(page, lang).hasLang) continue;
+        const old = `${urls.page(lang, home).replace(/index\.html$/, '')}${slug}/index.html`;
+        if (old === urls.page(lang, page)) continue;
+        write(old, t.redirect(link(old, urls.page(lang, page)), inLang(page, lang).title || slug));
+      }
+    }
+  }
+
+    // ---- the site's root address goes to the Bulgarian home page
   write('index.html', t.redirect('bg/', t.words.bg.name));
   write('404.html', t.notFound());
 
