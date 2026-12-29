@@ -148,15 +148,8 @@ collections:
             value_field: "{{slug}}"
             display_fields: [title]
             search_fields: [title]
-          - name: parent
-            label: Part of a series (optional)
-            hint: "Only for pages inside a series, such as Optimism. Otherwise leave empty."
-            widget: relation
-            collection: pages
-            value_field: "{{slug}}"
-            display_fields: [title]
-            search_fields: [title]
-            required: false
+          # Not shown: keeps the series (Optimism, Circle) of the pages that are in one
+          - { name: parent, label: Part of a series, widget: hidden }
           - name: draft
             label: Draft
             hint: While this is on, the page is not shown on the website.
