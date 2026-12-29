@@ -5,8 +5,8 @@
     "blocks": [
       {
         "type": "gallery",
-        "layout": "mosaic",
         "size": "medium",
+        "layout": "mosaic",
         "pictures": [
           {
             "image": "/images/mm2-featured.webp"
@@ -38,7 +38,7 @@
         ]
       }
     ],
-    "section": "test-sektsia",
+    "section": "portraits",
     "draft": false,
     "card_image": "/images/mm2-gallery.jpg",
     "description": ""
@@ -48,8 +48,8 @@
     "blocks": [
       {
         "type": "gallery",
-        "layout": "mosaic",
         "size": "medium",
+        "layout": "mosaic",
         "pictures": [
           {
             "image": "/images/mm2-featured.webp"
